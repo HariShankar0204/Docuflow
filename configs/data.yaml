@@ -4,6 +4,13 @@
 dataset:
   name: rvl-cdip
   source: chainyo/rvl-cdip
+  revision: 66f430a1252ea1732413a80a56a1b6e8bc74264e
+  hf_card_license: other
+  licence_note: >-
+    Subset of IIT-CDIP 1.0 / Legacy Tobacco Document Library (UCSF Industry Documents Library).
+    No standard open-source licence; original creators may still hold copyright.
+    Research/educational use only.
+  oversample_per_class: 1200
   images_per_class: 1000
   seed: 42
   classes:
@@ -48,6 +55,9 @@ dedup:
 
 splits:
   golden_per_class: 50
+  # After cleaning, dedup exclusions, and golden review, cap each class at 1,000 total
+  # (50 golden preserved + up to 950 randomly sampled for train/val/test with `seed`).
+  cap_per_class_after_clean: 1000
   train_ratio: 0.70
   val_ratio: 0.15
   test_ratio: 0.15

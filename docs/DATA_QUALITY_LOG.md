@@ -55,9 +55,9 @@ personal identifiers, or personal text are recorded here.**
   image, shadow mode via replay of a fixed held-out set.
 
 ## 3. Subset Download Summary
-| Date | Source | Revision / Split | Images/Class | Total | Corrupt Dropped | Notes |
+| Date | Source | Revision / Split | Sampled/Class | Post-Clean Cap/Class | Corrupt Dropped | HF Licence |
 |---|---|---|---|---|---|---|
-| _pending Colab run_ | `chainyo/rvl-cdip` | _pending_ | 1000 | 16000 | _pending_ | — |
+| _pending Colab run_ | `chainyo/rvl-cdip` | `66f430a1252ea1732413a80a56a1b6e8bc74264e` / `train` | 1200 | 1000 | _pending_ | `other` (UCSF IDL archival terms) |
 
 ## 4. Exact & Near-Duplicate Audit Log
 | Date | Method | Threshold | Candidate Pairs | Reviewed Contact Sheet | Approved Exclusions | Reason |

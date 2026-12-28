@@ -142,3 +142,21 @@ def test_validate_splits_catches_sha256_leakage(tmp_path: Path) -> None:
     splits["train"].loc[0, "sha256"] = leaked_sha
     errors = validate_splits(splits, expected_classes=TEST_CLASSES, golden_min_per_class=2)
     assert any("SHA-256 leakage" in err for err in errors)
+
+
+def test_split_caps_each_class_after_clean_preserving_golden(tmp_path: Path) -> None:
+    _write_synthetic_dataset(tmp_path / "raw", per_class=12)
+    cfg_path = _write_config(tmp_path)
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    cfg["splits"]["golden_per_class"] = 2
+    cfg["splits"]["cap_per_class_after_clean"] = 6
+    cfg_path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+
+    run_audit(cfg_path, skip_sheets=True)
+    splits = run_split(cfg_path, skip_sheets=True)
+    all_df = pd.concat(splits.values(), ignore_index=True)
+
+    counts = all_df["label"].value_counts().to_dict()
+    assert counts == dict.fromkeys(TEST_CLASSES, 6)
+    golden_counts = splits["golden"]["label"].value_counts().to_dict()
+    assert golden_counts == dict.fromkeys(TEST_CLASSES, 2)

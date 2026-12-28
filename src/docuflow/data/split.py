@@ -110,11 +110,18 @@ def create_splits(
     val_ratio: float,
     test_ratio: float,
     seed: int,
+    cap_per_class_after_clean: int | None = None,
 ) -> dict[str, pd.DataFrame]:
-    """Carve out golden set first, then stratified train/val/test on the remainder."""
+    """Carve out golden first, cap each class after cleaning, then split train/val/test."""
     total_ratio = train_ratio + val_ratio + test_ratio
     if not math.isclose(total_ratio, 1.0, abs_tol=1e-6):
         raise ValueError(f"train+val+test ratios must sum to 1.0, got {total_ratio:.6f}")
+
+    if cap_per_class_after_clean is not None and cap_per_class_after_clean < golden_per_class:
+        raise ValueError(
+            f"cap_per_class_after_clean ({cap_per_class_after_clean}) "
+            f"must be >= golden_per_class ({golden_per_class})."
+        )
 
     # 1. Golden carve-out FIRST (strictly disjoint from train/val/test).
     rng = np.random.default_rng(seed)
@@ -132,9 +139,33 @@ def create_splits(
     golden_df = clean_df.loc[golden_mask].copy()
     golden_df["split"] = "golden"
 
-    remainder = clean_df.loc[~golden_mask].reset_index(drop=True)
+    remainder = clean_df.loc[~golden_mask].copy()
 
-    # 2. Stratified split of remainder into train / (val + test), then val / test.
+    # 2. Optional per-class cap after cleaning & golden carve-out (same seed, deterministic order).
+    if cap_per_class_after_clean is not None:
+        max_rem_per_class = cap_per_class_after_clean - golden_per_class
+        kept_indices: list[int] = []
+        cap_rng = np.random.default_rng(seed)
+        dropped_total = 0
+        for _, grp in remainder.groupby("label", sort=True):
+            idx_arr = np.sort(grp.index.to_numpy())
+            if len(idx_arr) > max_rem_per_class:
+                chosen = cap_rng.choice(idx_arr, size=max_rem_per_class, replace=False)
+                kept_indices.extend(chosen.tolist())
+                dropped_total += len(idx_arr) - max_rem_per_class
+            else:
+                kept_indices.extend(idx_arr.tolist())
+        if dropped_total > 0:
+            print(
+                f"Capped classes at {cap_per_class_after_clean}/class total "
+                f"(golden={golden_per_class} + up to {max_rem_per_class} remainder): "
+                f"dropped {dropped_total} excess rows with seed={seed}."
+            )
+        remainder = remainder.loc[remainder.index.isin(kept_indices)].reset_index(drop=True)
+    else:
+        remainder = remainder.reset_index(drop=True)
+
+    # 3. Stratified split of remainder into train / (val + test), then val / test.
     holdout_ratio = val_ratio + test_ratio
     sss1 = StratifiedShuffleSplit(n_splits=1, test_size=holdout_ratio, random_state=seed)
     train_idx, holdout_idx = next(sss1.split(remainder, remainder["label"]))
@@ -256,6 +287,7 @@ def run_split(
     clean_df = _deduplicate_exact_groups(clean_df)
 
     sp = cfg["splits"]
+    cap_raw = sp.get("cap_per_class_after_clean")
     splits = create_splits(
         clean_df,
         golden_per_class=int(sp["golden_per_class"]),
@@ -263,6 +295,7 @@ def run_split(
         val_ratio=float(sp["val_ratio"]),
         test_ratio=float(sp["test_ratio"]),
         seed=int(sp["seed"]),
+        cap_per_class_after_clean=int(cap_raw) if cap_raw is not None else None,
     )
 
     out_map = {
