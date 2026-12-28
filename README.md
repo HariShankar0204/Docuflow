@@ -42,7 +42,10 @@ pip install -e . --no-deps
 cp .env.example .env
 dvc remote add --local -d localstore /mnt/d/docuflow-dvc-store
 dvc pull
+dvc pull data/raw/rvl_cdip.dvc
 dvc repro
+# To re-run only the baseline without touching the frozen golden set:
+# dvc repro --single-item --force train_baseline
 make lint
 make test
 ```
