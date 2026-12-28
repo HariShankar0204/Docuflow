@@ -1,0 +1,25 @@
+{
+  "frozen": true,
+  "frozen_at_utc": "2026-12-28T12:16:05.018550+00:00",
+  "golden_manifest": "data/manifests/golden.csv",
+  "golden_csv_sha256": "4895a5fac8a50096bc92b6933db6d4cfe4f2a386c0a5a67d5733784a618a1ba8",
+  "total_samples": 800,
+  "counts_per_class": {
+    "advertisement": 50,
+    "budget": 50,
+    "email": 50,
+    "file folder": 50,
+    "form": 50,
+    "handwritten": 50,
+    "invoice": 50,
+    "letter": 50,
+    "memo": 50,
+    "news article": 50,
+    "presentation": 50,
+    "questionnaire": 50,
+    "resume": 50,
+    "scientific publication": 50,
+    "scientific report": 50,
+    "specification": 50
+  }
+}

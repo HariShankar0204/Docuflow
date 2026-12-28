@@ -1,0 +1,6 @@
+outs:
+- md5: 0c6106a85794c9b571783b406edab9aa.dir
+  size: 1973129959
+  nfiles: 19200
+  hash: md5
+  path: rvl_cdip

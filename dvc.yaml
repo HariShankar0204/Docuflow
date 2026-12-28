@@ -32,14 +32,19 @@ stages:
     outs:
       - data/manifests/golden.csv:
           cache: false
+          persist: true
       - data/manifests/train.csv:
           cache: false
+          persist: true
       - data/manifests/val.csv:
           cache: false
+          persist: true
       - data/manifests/test.csv:
           cache: false
+          persist: true
       - data/manifests/all_splits.csv:
           cache: false
+          persist: true
 
   check_data:
     cmd: .venv/bin/python -m docuflow.data.checks --config configs/data.yaml --gate-config configs/gate.yaml

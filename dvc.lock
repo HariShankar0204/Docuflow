@@ -1,0 +1,181 @@
+schema: '2.0'
+stages:
+  audit_data:
+    cmd: .venv/bin/python -m docuflow.data.dedup --config configs/data.yaml
+    deps:
+    - path: configs/data.yaml
+      hash: md5
+      md5: 73fd140f113ec7d96c654eeeb089681b
+      size: 2770
+      isexec: true
+    - path: data/manifests/approved_exclusions.csv
+      hash: md5
+      md5: 1ac36b2764e57dbb333c73dd34222ee8
+      size: 1590
+    - path: data/raw/rvl_cdip
+      hash: md5
+      md5: 0c6106a85794c9b571783b406edab9aa.dir
+      size: 1973129959
+      nfiles: 19200
+    - path: src/docuflow/data/dedup.py
+      hash: md5
+      md5: 59b8d2e2bf89cc567065df7d87a0af8f
+      size: 21048
+      isexec: true
+    - path: src/docuflow/data/preprocessing.py
+      hash: md5
+      md5: 1c6097be226914d32a11ef5b0e34a6e7
+      size: 2295
+      isexec: true
+    outs:
+    - path: data/manifests/confirmed_groups.csv
+      hash: md5
+      md5: c7a8b7cfb9e3b4e660f9910e60a0e5c6
+      size: 829426
+    - path: data/manifests/confirmed_phash_pairs.csv
+      hash: md5
+      md5: 9adce51ffde54f8518c2c7327fae815b
+      size: 947322
+    - path: data/manifests/duplicate_candidates.csv
+      hash: md5
+      md5: 57eda0788a31e9d4d09e9845c09a75d2
+      size: 861258
+    - path: data/manifests/raw_inventory.csv
+      hash: md5
+      md5: 7eb6dc0fe2567d0cb3e5e637da1ee936
+      size: 3401647
+  split_data:
+    cmd: .venv/bin/python -m docuflow.data.split --config configs/data.yaml
+    deps:
+    - path: configs/data.yaml
+      hash: md5
+      md5: 73fd140f113ec7d96c654eeeb089681b
+      size: 2770
+      isexec: true
+    - path: data/manifests/approved_exclusions.csv
+      hash: md5
+      md5: 1ac36b2764e57dbb333c73dd34222ee8
+      size: 1590
+    - path: data/manifests/confirmed_groups.csv
+      hash: md5
+      md5: c7a8b7cfb9e3b4e660f9910e60a0e5c6
+      size: 829426
+    - path: data/manifests/golden_review_decisions.csv
+      hash: md5
+      md5: 6b57c7f26a26955c6dd529e0dc8279f6
+      size: 328
+    - path: data/manifests/raw_inventory.csv
+      hash: md5
+      md5: 7eb6dc0fe2567d0cb3e5e637da1ee936
+      size: 3401647
+    - path: src/docuflow/data/split.py
+      hash: md5
+      md5: 4969585d038723416da446a98c0b1169
+      size: 24561
+      isexec: true
+    outs:
+    - path: data/manifests/all_splits.csv
+      hash: md5
+      md5: 1d1d891d671c9e8076412d3c0ff759ff
+      size: 3344744
+    - path: data/manifests/golden.csv
+      hash: md5
+      md5: 785c44bb3f294c335317f2ff7a4c4dce
+      size: 168432
+    - path: data/manifests/test.csv
+      hash: md5
+      md5: 3517865a3265056ca672af22d4885537
+      size: 473606
+    - path: data/manifests/train.csv
+      hash: md5
+      md5: 01213d78d2fe5a78d91cd2d50db70adb
+      size: 2228343
+    - path: data/manifests/val.csv
+      hash: md5
+      md5: 091d57d1d68dd1a304beb65fd1fc5a35
+      size: 474756
+  check_data:
+    cmd: .venv/bin/python -m docuflow.data.checks --config configs/data.yaml 
+      --gate-config configs/gate.yaml
+    deps:
+    - path: configs/data.yaml
+      hash: md5
+      md5: 73fd140f113ec7d96c654eeeb089681b
+      size: 2770
+      isexec: true
+    - path: configs/gate.yaml
+      hash: md5
+      md5: 78073bea6c28baa729f5fa28c7e8a573
+      size: 489
+      isexec: true
+    - path: data/manifests/golden.csv
+      hash: md5
+      md5: 785c44bb3f294c335317f2ff7a4c4dce
+      size: 168432
+    - path: data/manifests/test.csv
+      hash: md5
+      md5: 3517865a3265056ca672af22d4885537
+      size: 473606
+    - path: data/manifests/train.csv
+      hash: md5
+      md5: 01213d78d2fe5a78d91cd2d50db70adb
+      size: 2228343
+    - path: data/manifests/val.csv
+      hash: md5
+      md5: 091d57d1d68dd1a304beb65fd1fc5a35
+      size: 474756
+    - path: src/docuflow/data/checks.py
+      hash: md5
+      md5: f4d08bfe951876e798eab633cc9c379a
+      size: 6662
+      isexec: true
+  train_baseline:
+    cmd: .venv/bin/python -m docuflow.models.train_baseline --data-config 
+      configs/data.yaml --baseline-config configs/baseline.yaml
+    deps:
+    - path: configs/baseline.yaml
+      hash: md5
+      md5: bbb3f229cb7f0de328898e22ad26b8a3
+      size: 674
+      isexec: true
+    - path: configs/data.yaml
+      hash: md5
+      md5: 73fd140f113ec7d96c654eeeb089681b
+      size: 2770
+      isexec: true
+    - path: data/manifests/train.csv
+      hash: md5
+      md5: 01213d78d2fe5a78d91cd2d50db70adb
+      size: 2228343
+    - path: data/manifests/val.csv
+      hash: md5
+      md5: 091d57d1d68dd1a304beb65fd1fc5a35
+      size: 474756
+    - path: data/raw/rvl_cdip
+      hash: md5
+      md5: 0c6106a85794c9b571783b406edab9aa.dir
+      size: 1973129959
+      nfiles: 19200
+    - path: src/docuflow/data/preprocessing.py
+      hash: md5
+      md5: 1c6097be226914d32a11ef5b0e34a6e7
+      size: 2295
+      isexec: true
+    - path: src/docuflow/models/train_baseline.py
+      hash: md5
+      md5: 429204b01c977e416288867ce8459b96
+      size: 11347
+      isexec: true
+    outs:
+    - path: data/processed/baseline_model.joblib
+      hash: md5
+      md5: 1d45aedc213854975f2fddec57cc1742
+      size: 66824
+    - path: reports/baseline_val_metrics.json
+      hash: md5
+      md5: e400373be40429a0964e1434de3950f4
+      size: 3140
+    - path: reports/figures/baseline_val_confusion_matrix.png
+      hash: md5
+      md5: b95e60faef67384dccfc64f5cc18adf4
+      size: 145049

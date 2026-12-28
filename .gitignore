@@ -28,8 +28,12 @@ mlflow.db-wal
 *.h5
 
 # Data & review images — NEVER commit dataset images or PII
-data/raw/
-data/processed/
+data/raw/*
+!data/raw/*.dvc
+!data/raw/.gitignore
+data/processed/*
+!data/processed/*.dvc
+!data/processed/.gitignore
 reports/review/
 data/**/*.png
 data/**/*.jpg

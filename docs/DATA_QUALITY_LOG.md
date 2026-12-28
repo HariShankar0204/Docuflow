@@ -102,4 +102,7 @@ non-PII reason (never copy personal names, addresses, numbers, or images).
 | 2026-12-28 | `form__001065` | `replace` | `form` | excluded (replaced) | nearly blank measurement slip |
 | 2026-12-28 | `form__001019` | `replace` | `form` | excluded (replaced) | unclear between form, memo and handwritten |
 
-Replacement IDs added (pending visual approval before freeze): `form__000388`, `form__000463`, `form__000710`, `resume__000254`, `resume__001151`.
+Replacement IDs added and approved: `form__000388`, `form__000463`, `form__000710`, `resume__000254`, `resume__001151`.
+
+- **Golden set frozen:** `2026-12-28` (`data/manifests/golden_lock.json`, `800` samples, `50`/class, `golden_csv_sha256`: `4895a5fac8a50096bc92b6933db6d4cfe4f2a386c0a5a67d5733784a618a1ba8`).
+- **Phase 1 baseline (val only):** `macro_f1=0.3570`, `accuracy=0.3654`, MLflow run `8cd57d088b9a4a75a73c92ee5698b1fe` (`sqlite:///mlflow.db`). Note: `lbfgs` raised `ConvergenceWarning` after `max_iter=1000`.
