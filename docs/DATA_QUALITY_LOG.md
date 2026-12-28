@@ -94,6 +94,8 @@ personal identifiers, or personal text are recorded here.**
 Record only `sample_id`, action (`corrected` or `replaced`), old/new label, and brief
 non-PII reason (never copy personal names, addresses, numbers, or images).
 
+**Review scope performed:** thumbnail sheets (all 16 classes, 50 images/class), plus full-size checks of golden resumes.
+
 | Date | Sample ID | Action | Original Label | Final Label | Reason |
 |---|---|---|---|---|---|
 | 2026-12-28 | `resume__000963` | `replace` | `resume` | excluded (replaced) | political directory page, not a resume |
@@ -101,8 +103,23 @@ non-PII reason (never copy personal names, addresses, numbers, or images).
 | 2026-12-28 | `form__000285` | `replace` | `form` | excluded (replaced) | unclear between form and letter |
 | 2026-12-28 | `form__001065` | `replace` | `form` | excluded (replaced) | nearly blank measurement slip |
 | 2026-12-28 | `form__001019` | `replace` | `form` | excluded (replaced) | unclear between form, memo and handwritten |
+| 2026-12-28 | `resume__000254` | `replace` | `resume` | excluded (replaced) | contains government ID number (PII) — number not recorded |
+| 2026-12-28 | `resume__001195` | `replace` | `resume` | excluded (replaced) | contains government ID number (PII) — number not recorded |
 
-Replacement IDs added and approved: `form__000388`, `form__000463`, `form__000710`, `resume__000254`, `resume__001151`.
+Replacement IDs kept in final frozen golden set: `form__000388`, `form__000463`, `form__000710`, `resume__001151`, `resume__001194` (new replacement `resume__001194` checked at full size; no government ID number; no personal details transcribed).
 
-- **Golden set frozen:** `2026-12-28` (`data/manifests/golden_lock.json`, `800` samples, `50`/class, `golden_csv_sha256`: `4895a5fac8a50096bc92b6933db6d4cfe4f2a386c0a5a67d5733784a618a1ba8`).
-- **Phase 1 baseline (val only):** `macro_f1=0.3570`, `accuracy=0.3654`, MLflow run `8cd57d088b9a4a75a73c92ee5698b1fe` (`sqlite:///mlflow.db`). Note: `lbfgs` raised `ConvergenceWarning` after `max_iter=1000`.
+### Golden Freeze History & One-Time PII Unfreeze
+- **No model had been scored on `golden`** when `golden` was unfrozen to remove PII.
+- Initial freeze (`2026-12-28T12:16:05Z`): `golden_csv_sha256` = `4895a5fac8a50096bc92b6933db6d4cfe4f2a386c0a5a67d5733784a618a1ba8`.
+- Unfrozen once for `resume__000254` -> drew `resume__001195` (intermediate `golden_csv_sha256` = `33395076a74ac76cd1ff6aed4516d9d20bbe6a6f141af55a93372b8b68e3c94b`), which also showed a government ID number on full-size inspection and was excluded before finalizing.
+- Final re-freeze (`2026-12-28T13:07:41Z`, `data/manifests/golden_lock.json`, `800` samples, `50`/class): **`golden_csv_sha256` = `c11f3e6eeca0d40b7f1e3063613d39c348da3784dfc6ffad6b80c0ff81a08093`**.
+- **Note on raw archive:** `resume__000254` and `resume__001195` are excluded from **all** splits via `golden_review_decisions.csv` (never used in train/val/test/golden); the raw DVC archive stays unchanged.
+
+### Privacy Limitations
+- **`train`, `val`, and `test` were not screened for personal data and may contain ID numbers.**
+- **Never show dataset images in the README, demo, Docker image, or a public store.**
+
+### Phase 1 Baseline (Val Only — Updated After Train Split Changed)
+- `train=10,640` (`sha256`: `d84cf512fbeab28ab361e1568174a01dd5000f1e678dc7d0b92dd129b8a274f3`), `val=2,288` (`sha256`: `f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd`).
+- `macro_f1=0.3577`, `accuracy=0.3663`, MLflow run `1fccda9c77314343b6321410943f7128` (`sqlite:///mlflow.db`).
+- Note: `lbfgs` raised `ConvergenceWarning` after `max_iter=1000`. Prior pre-PII-fix run was `8cd57d088b9a4a75a73c92ee5698b1fe` (`macro_f1=0.3570`, `accuracy=0.3654`).

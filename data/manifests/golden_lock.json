@@ -1,8 +1,8 @@
 {
   "frozen": true,
-  "frozen_at_utc": "2026-12-28T12:16:05.018550+00:00",
+  "frozen_at_utc": "2026-12-28T13:07:41.455619+00:00",
   "golden_manifest": "data/manifests/golden.csv",
-  "golden_csv_sha256": "4895a5fac8a50096bc92b6933db6d4cfe4f2a386c0a5a67d5733784a618a1ba8",
+  "golden_csv_sha256": "c11f3e6eeca0d40b7f1e3063613d39c348da3784dfc6ffad6b80c0ff81a08093",
   "total_samples": 800,
   "counts_per_class": {
     "advertisement": 50,

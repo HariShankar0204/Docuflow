@@ -4,3 +4,5 @@ resume__000943,replace,,"job description, not a resume"
 form__000285,replace,,unclear between form and letter
 form__001065,replace,,nearly blank measurement slip
 form__001019,replace,,"unclear between form, memo and handwritten"
+resume__000254,replace,,contains government ID number (PII)
+resume__001195,replace,,contains government ID number (PII)
