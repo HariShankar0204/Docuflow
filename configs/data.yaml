@@ -1,0 +1,59 @@
+# DocuFlow data configuration (Phase 1)
+# RVL-CDIP balanced subset downloaded on Colab (see scripts/colab_download_rvl_cdip.py).
+
+dataset:
+  name: rvl-cdip
+  source: chainyo/rvl-cdip
+  images_per_class: 1000
+  seed: 42
+  classes:
+    - advertisement
+    - budget
+    - email
+    - file folder
+    - form
+    - handwritten
+    - invoice
+    - letter
+    - memo
+    - news article
+    - presentation
+    - questionnaire
+    - resume
+    - scientific publication
+    - scientific report
+    - specification
+
+paths:
+  raw_dir: data/raw/rvl_cdip
+  manifests_dir: data/manifests
+  raw_inventory: data/manifests/raw_inventory.csv
+  duplicate_candidates: data/manifests/duplicate_candidates.csv
+  approved_exclusions: data/manifests/approved_exclusions.csv
+  golden_review_decisions: data/manifests/golden_review_decisions.csv
+  golden_manifest: data/manifests/golden.csv
+  golden_lock: data/manifests/golden_lock.json
+  train_manifest: data/manifests/train.csv
+  val_manifest: data/manifests/val.csv
+  test_manifest: data/manifests/test.csv
+  all_splits_manifest: data/manifests/all_splits.csv
+  review_dir: reports/review
+
+dedup:
+  # Audit mode reports candidate matches and saves local contact sheets for human review.
+  # Nothing is removed until sample_ids are added to approved_exclusions.csv.
+  phash_size: 8
+  phash_max_distance: 6
+  samples_per_bucket: 20
+
+splits:
+  golden_per_class: 50
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+known_limits:
+  citation: "Larson, Lim, and Leach (2023), On Evaluation of Document Classification using RVL-CDIP (arXiv:2306.12550)"
+  estimated_label_noise: 0.081
+  min_test_duplicate_or_shared_template: 0.32

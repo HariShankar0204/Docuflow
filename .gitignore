@@ -1,0 +1,67 @@
+# Python / virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+.dvc/config.local
+
+# DVC / MLflow local artifacts
+mlruns/
+mlartifacts/
+*.joblib
+*.keras
+*.h5
+
+# Data & review images — NEVER commit dataset images or PII
+data/raw/
+data/processed/
+reports/review/
+data/**/*.png
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.tif
+data/**/*.tiff
+data/**/*.bmp
+data/**/*.webp
+reports/review/**/*.png
+reports/review/**/*.jpg
+reports/review/**/*.jpeg
+reports/review/**/*.tif
+reports/review/**/*.tiff
+*.tar.gz
+*.zip
+
+# Keep placeholder files and manifest metadata
+!data/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/manifests/*.csv
+!data/manifests/*.json
+!reports/figures/*.png
+
+# Keep spec/reference docs local only (never commit docs/00..07; keep DATA_QUALITY_LOG.md)
+docs/00_README.md
+docs/01_VISION_AND_REQUIREMENTS.md
+docs/02_ARCHITECTURE.md
+docs/03_DATA_AND_MODEL_PLAN.md
+docs/04_MLOPS_PLAN.md
+docs/05_PHASE_PLAN.md
+docs/06_RISKS_GOVERNANCE_MODEL_CARD.md
+docs/07_INTERVIEW_AND_RESUME_GUIDE.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

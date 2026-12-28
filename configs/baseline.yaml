@@ -1,0 +1,26 @@
+# Classical baseline configuration (Phase 1)
+# Scored on validation split ONLY — never test or golden.
+# scikit-learn 1.10 uses `alpha` (1/C) for regularization; `C` is deprecated.
+
+model:
+  type: logistic_regression
+  image_size: 32
+  grayscale: true
+  alpha: 1.0
+  l1_ratio: 0.0
+  max_iter: 1000
+  solver: lbfgs
+  seed: 42
+
+evaluation:
+  eval_split: val
+
+mlflow:
+  experiment_name: docuflow-phase1-baseline
+  run_name: logreg-32x32-baseline
+
+outputs:
+  model_path: data/processed/baseline_model.joblib
+  metrics_json: reports/baseline_val_metrics.json
+  report_md: reports/baseline_val_report.md
+  confusion_matrix_png: reports/figures/baseline_val_confusion_matrix.png

@@ -1,0 +1,15 @@
+# Golden-set promotion gate configuration (Correction 4)
+# Numbers live in config, never hard-coded in scripts.
+
+golden_set:
+  min_per_class: 50
+  expected_num_classes: 16
+  min_total: 800
+
+gate:
+  # Candidate macro-F1 must be >= champion macro-F1 + min_macro_f1_delta.
+  min_macro_f1_delta: 0.0
+  # No single class F1 may drop by more than 0.05 (5 percentage points).
+  max_per_class_drop: 0.05
+  # Deferred until real CPU latency is measured in Phase 2/3.
+  max_cpu_p95_latency_ms: null

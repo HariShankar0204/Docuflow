@@ -1,0 +1,66 @@
+# Reproducible Phase 1 DVC pipeline (at repo root per approved decision #6).
+# Run `dvc repro` after placing data/raw/rvl_cdip/ (or pulling from private DagsHub remote).
+
+stages:
+  audit_data:
+    cmd: .venv/bin/python -m docuflow.data.dedup --config configs/data.yaml
+    deps:
+      - configs/data.yaml
+      - data/raw/rvl_cdip
+      - src/docuflow/data/dedup.py
+      - src/docuflow/data/preprocessing.py
+    outs:
+      - data/manifests/raw_inventory.csv:
+          cache: false
+      - data/manifests/duplicate_candidates.csv:
+          cache: false
+
+  split_data:
+    cmd: .venv/bin/python -m docuflow.data.split --config configs/data.yaml
+    deps:
+      - configs/data.yaml
+      - data/manifests/raw_inventory.csv
+      - data/manifests/approved_exclusions.csv
+      - data/manifests/golden_review_decisions.csv
+      - src/docuflow/data/split.py
+    outs:
+      - data/manifests/golden.csv:
+          cache: false
+      - data/manifests/train.csv:
+          cache: false
+      - data/manifests/val.csv:
+          cache: false
+      - data/manifests/test.csv:
+          cache: false
+      - data/manifests/all_splits.csv:
+          cache: false
+
+  check_data:
+    cmd: .venv/bin/python -m docuflow.data.checks --config configs/data.yaml --gate-config configs/gate.yaml
+    deps:
+      - configs/data.yaml
+      - configs/gate.yaml
+      - data/manifests/golden.csv
+      - data/manifests/train.csv
+      - data/manifests/val.csv
+      - data/manifests/test.csv
+      - src/docuflow/data/checks.py
+
+  train_baseline:
+    cmd: .venv/bin/python -m docuflow.models.train_baseline --data-config configs/data.yaml --baseline-config configs/baseline.yaml
+    deps:
+      - configs/data.yaml
+      - configs/baseline.yaml
+      - data/raw/rvl_cdip
+      - data/manifests/train.csv
+      - data/manifests/val.csv
+      - src/docuflow/models/train_baseline.py
+      - src/docuflow/data/preprocessing.py
+    outs:
+      - data/processed/baseline_model.joblib
+    metrics:
+      - reports/baseline_val_metrics.json:
+          cache: false
+    plots:
+      - reports/figures/baseline_val_confusion_matrix.png:
+          cache: false

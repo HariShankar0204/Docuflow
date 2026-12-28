@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: block-dataset-images
+        name: Block dataset or review images from Git
+        entry: bash -c 'for f in "$@"; do echo "Blocked image/data path: $f"; done; exit 1' --
+        language: system
+        files: ^(data/|reports/review/).*\.(png|jpe?g|tiff?|bmp|webp)$
+      - id: block-env-files
+        name: Block .env secret files from Git
+        entry: bash -c 'echo "Blocked secret env file: $@"; exit 1' --
+        language: system
+        files: (^|/)\.env($|\.(?!example$))
