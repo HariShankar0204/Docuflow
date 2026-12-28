@@ -1,5 +1,5 @@
 # Reproducible Phase 1 DVC pipeline (at repo root per approved decision #6).
-# Run `dvc repro` after placing data/raw/rvl_cdip/ (or pulling from private DagsHub remote).
+# Run `dvc repro` after placing data/raw/rvl_cdip/ (or pulling from the local remote in .dvc/config.local).
 
 stages:
   audit_data:

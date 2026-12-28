@@ -19,6 +19,10 @@ build/
 # DVC / MLflow local artifacts
 mlruns/
 mlartifacts/
+mlflow.db
+mlflow.db-journal
+mlflow.db-shm
+mlflow.db-wal
 *.joblib
 *.keras
 *.h5

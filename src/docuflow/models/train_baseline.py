@@ -227,7 +227,7 @@ def train_and_evaluate(
         tracking_uri = mlflow_uri or os.getenv("MLFLOW_TRACKING_URI")
         if not tracking_uri:
             raise RuntimeError(
-                "MLFLOW_TRACKING_URI is not set. Configure .env (private DagsHub) "
+                "MLFLOW_TRACKING_URI is not set. Configure .env (e.g. sqlite:///mlflow.db) "
                 "or pass --mlflow-uri explicitly."
             )
         mlflow.set_tracking_uri(tracking_uri)

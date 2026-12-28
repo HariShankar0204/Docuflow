@@ -38,8 +38,11 @@ personal identifiers, or personal text are recorded here.**
 
 ## 2. Locked Design Decisions (from Phase 1 approval)
 - Repo lives in WSL Ubuntu at `~/projects/docuflow`; GitHub repo is public (code only).
-- Private DagsHub hosts the DVC remote and MLflow server; README cites saved reports in
-  `reports/` instead of private MLflow links.
+- DagsHub registration is closed, so Phases 1-3 use local storage: DVC default remote at
+  `/mnt/d/docuflow-dvc-store` (in gitignored `.dvc/config.local`, not `.dvc/config`) and
+  MLflow at `sqlite:///mlflow.db` (gitignored). A hosted option will be proposed before
+  Phase 4. README cites saved reports in `reports/` and notes "fresh clone" is tested on
+  this laptop only for now.
 - RVL-CDIP subset: 1,000 images/class (16,000 total), downloaded and subset on Colab
   after checking free disk space.
 - Deduplication with `imagehash` runs in audit mode first; sample matches are reviewed
