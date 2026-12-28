@@ -36,6 +36,8 @@ paths:
   manifests_dir: data/manifests
   raw_inventory: data/manifests/raw_inventory.csv
   duplicate_candidates: data/manifests/duplicate_candidates.csv
+  confirmed_pairs: data/manifests/confirmed_phash_pairs.csv
+  confirmed_groups: data/manifests/confirmed_groups.csv
   approved_exclusions: data/manifests/approved_exclusions.csv
   golden_review_decisions: data/manifests/golden_review_decisions.csv
   golden_manifest: data/manifests/golden.csv
@@ -52,11 +54,20 @@ dedup:
   phash_size: 8
   phash_max_distance: 6
   samples_per_bucket: 20
+  # Second-stage confirmation check (two-pass white/dark border trim + inner rim crop + 64x64 NCC).
+  # Confirmed pairs form connected components (group_id) that stay together inside one split.
+  confirm_size: 64
+  confirm_interior_ncc: 0.65
+  border_max_fraction: 0.15
+  inner_rim_top_lr: 0.08
+  inner_rim_bottom: 0.12
 
 splits:
   golden_per_class: 50
+  # Confirmed groups with size > max_holdout_group_size go to train ONLY (never golden/val/test).
+  max_holdout_group_size: 3
   # After cleaning, dedup exclusions, and golden review, cap each class at 1,000 total
-  # (50 golden preserved + up to 950 randomly sampled for train/val/test with `seed`).
+  # (50 golden preserved + up to 950 remainder using whole groups with `seed`).
   cap_per_class_after_clean: 1000
   train_ratio: 0.70
   val_ratio: 0.15

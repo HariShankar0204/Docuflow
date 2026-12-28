@@ -63,9 +63,32 @@ personal identifiers, or personal text are recorded here.**
 | _pending Colab run_ | `chainyo/rvl-cdip` | `66f430a1252ea1732413a80a56a1b6e8bc74264e` / `train` | 1200 | 1000 | _pending_ | `other` (UCSF IDL archival terms) |
 
 ## 4. Exact & Near-Duplicate Audit Log
-| Date | Method | Threshold | Candidate Pairs | Reviewed Contact Sheet | Approved Exclusions | Reason |
-|---|---|---|---|---|---|---|
-| _pending data_ | SHA-256 + pHash (8x8) | `<= 6` (initial) | _pending_ | local `reports/review/` | _pending_ | Review before removing (forms can match falsely) |
+- **Exact SHA-256 audit (19,200 images, 0 corrupt):** 90 pairs (28 unique images across 6 groups):
+  - 18 `"IMAGE NOT AVAILABLE ONLINE"` placeholders (2 SHA-256 groups of 12 and 6) — **excluded** (`approved_exclusions.csv`).
+  - 4 conflicting-label copies of one internal document (`invoice`/`presentation`/`questionnaire`/`specification`) — **excluded**.
+  - 3 same-class `scientific publication` exact-duplicate pairs — **1 extra copy removed per pair (3 excluded, 3 kept)**.
+  - Total approved exact exclusions: **26 rows** (25 exact-SHA rows + `advertisement__000251`).
+- **Placeholder near-copy scan:**
+  - `pHash <= 14` against the 2 exact placeholder hashes found **1 additional placeholder** (`advertisement__000251`, shorter `"IMAGE NOT AVAILABLE"` text without `"ONLINE"`) — **approved and excluded** (the other `pHash <= 14` hit `form__000925` is a real document).
+  - Checking `pHash <= 12` around `advertisement__000251` returned 6 real documents (0 additional placeholders).
+- **Near-duplicate confirmation method, threshold & routing rule:**
+  - Candidates: `pHash` (8x8, 64-bit) with Hamming distance `<= 6` -> **13,584 pairs** remaining after exact exclusions (raw `pHash` produced many false matches on white-margin emails and black scanner borders).
+  - Second check (`interior_ncc`): two-pass crop stripping outer white margins (`< 230`) and dark scanner borders/Bates bars (up to 15% per side while dark fraction `> 0.35` or mean `< 165`), then trimming an inner rim (8% top/left/right, 12% bottom), resizing to `64x64`, and computing zero-mean normalized cross-correlation (NCC).
+  - Threshold: **approved `interior_ncc >= 0.65`** (config-driven in `configs/data.yaml`).
+  - Result (after 25 exact exclusions): **1,390 confirmed pairs** (45 cross-class), **219 multi-image groups** covering **777 images**; top 10 group sizes `[73, 56, 35, 33, 31, 24, 13, 10, 8, 5]`.
+  - Earlier single-pass crop without rim removal produced a false 139-image group (970 cross-class pairs at `T=0.80`) driven by black scanner frames + bottom Bates bars; the two-pass trim + inner rim cut that to 45 cross-class pairs at `T=0.65`.
+  - **Holdout protection rule:** confirmed groups with **`size > 3`** are routed to **`train` only** (never `golden`, `val`, or `test`), enforced in both `split.py` and `checks.py` (`max_holdout_group_size: 3`).
+- **Known limits of this method (explicit):**
+  - **Holdout representation limit:** because confirmed groups larger than 3 are routed to **`train` only**, **`val`, `test`, and `golden` under-represent repeated templates** (they reflect more unique/singleton layouts than a stream with heavy template repetition).
+  - **Manual sample audit:** in 20 randomly sampled rejected pairs (`interior_ncc < 0.65`, `seed=42`), **4 of 20 looked like missed shared templates** shifted slightly by a few pixels (`specification__000366` vs `000471` at `0.360`, `specification__000765` vs `001149` at `-0.001`, `specification__000552` vs `000622` at `0.034`, and `budget__000098` vs `000877` at `0.532`).
+  - Pixel NCC is **shift-sensitive**; `pHash <= 6` misses rotated, heavily cropped, or degraded shared templates.
+  - Sparse white `email` headers can still cluster together (`Group #1: size=73`, reviewed manually).
+  - **Bottom line:** group-aware splitting reduces template leakage substantially compared to random splitting, **but will still miss some shared templates**.
+
+| Date | Stage | Method | Threshold | Pairs | Groups | Images in Groups | Status |
+|---|---|---|---|---:|---:|---:|---|
+| 2026-12-28 | Exact audit + placeholder | SHA-256 + `pHash <= 14` | exact + visual | 90 | 6 (+1) | 29 | 26 rows excluded |
+| 2026-12-28 | Near-dup confirm | pHash `<=6` + 2-pass interior NCC | `>= 0.65` | 1,390 | 219 | 777 | Approved; groups `>3` -> `train` only |
 
 ## 5. Golden-Set Manual Review Log
 Record only `sample_id`, action (`corrected` or `replaced`), old/new label, and brief
@@ -73,4 +96,10 @@ non-PII reason (never copy personal names, addresses, numbers, or images).
 
 | Date | Sample ID | Action | Original Label | Final Label | Reason |
 |---|---|---|---|---|---|
-| _pending review_ | — | — | — | — | — |
+| 2026-12-28 | `resume__000963` | `replace` | `resume` | excluded (replaced) | political directory page, not a resume |
+| 2026-12-28 | `resume__000943` | `replace` | `resume` | excluded (replaced) | job description, not a resume |
+| 2026-12-28 | `form__000285` | `replace` | `form` | excluded (replaced) | unclear between form and letter |
+| 2026-12-28 | `form__001065` | `replace` | `form` | excluded (replaced) | nearly blank measurement slip |
+| 2026-12-28 | `form__001019` | `replace` | `form` | excluded (replaced) | unclear between form, memo and handwritten |
+
+Replacement IDs added (pending visual approval before freeze): `form__000388`, `form__000463`, `form__000710`, `resume__000254`, `resume__001151`.

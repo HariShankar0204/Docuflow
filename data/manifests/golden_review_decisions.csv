@@ -1,0 +1,6 @@
+sample_id,action,new_label,reason
+resume__000963,replace,,"political directory page, not a resume"
+resume__000943,replace,,"job description, not a resume"
+form__000285,replace,,unclear between form and letter
+form__001065,replace,,nearly blank measurement slip
+form__001019,replace,,"unclear between form, memo and handwritten"

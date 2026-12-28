@@ -7,6 +7,7 @@ stages:
     deps:
       - configs/data.yaml
       - data/raw/rvl_cdip
+      - data/manifests/approved_exclusions.csv
       - src/docuflow/data/dedup.py
       - src/docuflow/data/preprocessing.py
     outs:
@@ -14,12 +15,17 @@ stages:
           cache: false
       - data/manifests/duplicate_candidates.csv:
           cache: false
+      - data/manifests/confirmed_phash_pairs.csv:
+          cache: false
+      - data/manifests/confirmed_groups.csv:
+          cache: false
 
   split_data:
     cmd: .venv/bin/python -m docuflow.data.split --config configs/data.yaml
     deps:
       - configs/data.yaml
       - data/manifests/raw_inventory.csv
+      - data/manifests/confirmed_groups.csv
       - data/manifests/approved_exclusions.csv
       - data/manifests/golden_review_decisions.csv
       - src/docuflow/data/split.py

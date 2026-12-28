@@ -36,6 +36,8 @@ def _setup_synthetic_project(tmp_path: Path, eval_split: str = "val") -> tuple[P
             "manifests_dir": str(tmp_path / "manifests"),
             "raw_inventory": str(tmp_path / "manifests" / "raw_inventory.csv"),
             "duplicate_candidates": str(tmp_path / "manifests" / "duplicate_candidates.csv"),
+            "confirmed_pairs": str(tmp_path / "manifests" / "confirmed_phash_pairs.csv"),
+            "confirmed_groups": str(tmp_path / "manifests" / "confirmed_groups.csv"),
             "approved_exclusions": str(tmp_path / "manifests" / "approved_exclusions.csv"),
             "golden_review_decisions": str(tmp_path / "manifests" / "golden_review_decisions.csv"),
             "golden_manifest": str(tmp_path / "manifests" / "golden.csv"),

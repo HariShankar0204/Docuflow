@@ -55,6 +55,18 @@ CANDIDATE_COLUMNS = [
 
 EXCLUSION_COLUMNS = ["sample_id", "reason"]
 
+CONFIRMED_PAIR_COLUMNS = [
+    "sample_a",
+    "label_a",
+    "sample_b",
+    "label_b",
+    "hamming_distance",
+    "interior_ncc",
+    "confirmed",
+]
+
+GROUP_COLUMNS = ["sample_id", "group_id", "group_size"]
+
 _POPCOUNT_LUT = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
 
 
@@ -278,35 +290,251 @@ def save_duplicate_contact_sheets(
     return written
 
 
+def trim_white_and_dark_border(
+    gray_arr: np.ndarray,
+    border_max_fraction: float = 0.15,
+    inner_rim_top_lr: float = 0.08,
+    inner_rim_bottom: float = 0.12,
+) -> np.ndarray:
+    """Two-pass trim: strip white margins, dark scanner frames/Bates bars, then thin outer rim."""
+    cur = gray_arr
+    for _ in range(2):
+        ys, xs = np.where(cur < 230)
+        if len(ys) < 20:
+            return cur
+        y0, y1 = int(ys.min()), int(ys.max()) + 1
+        x0, x1 = int(xs.min()), int(xs.max()) + 1
+        if (y1 - y0) >= 16 and (x1 - x0) >= 16:
+            cur = cur[y0:y1, x0:x1]
+
+        h, w = cur.shape
+        top, bot, left, right = 0, h, 0, w
+        max_h = max(1, int(border_max_fraction * h))
+        max_w = max(1, int(border_max_fraction * w))
+        while top < max_h and (
+            (cur[top, left:right] < 100).mean() > 0.35 or cur[top, left:right].mean() < 165
+        ):
+            top += 1
+        while h - bot < max_h and (
+            (cur[bot - 1, left:right] < 100).mean() > 0.35 or cur[bot - 1, left:right].mean() < 165
+        ):
+            bot -= 1
+        while left < max_w and (
+            (cur[top:bot, left] < 100).mean() > 0.35 or cur[top:bot, left].mean() < 165
+        ):
+            left += 1
+        while w - right < max_w and (
+            (cur[top:bot, right - 1] < 100).mean() > 0.35 or cur[top:bot, right - 1].mean() < 165
+        ):
+            right -= 1
+        if (bot - top) >= 16 and (right - left) >= 16:
+            cur = cur[top:bot, left:right]
+
+    h, w = cur.shape
+    y0 = int(inner_rim_top_lr * h)
+    y1 = int((1.0 - inner_rim_bottom) * h)
+    x0 = int(inner_rim_top_lr * w)
+    x1 = int((1.0 - inner_rim_top_lr) * w)
+    if (y1 - y0) >= 16 and (x1 - x0) >= 16:
+        cur = cur[y0:y1, x0:x1]
+    return cur
+
+
+def compute_interior_vector(
+    img: Image.Image,
+    size: int = 64,
+    border_max_fraction: float = 0.15,
+    inner_rim_top_lr: float = 0.08,
+    inner_rim_bottom: float = 0.12,
+) -> np.ndarray:
+    """Return unit-norm zero-mean flattened vector of the border-trimmed document interior."""
+    gray = img if img.mode == "L" else img.convert("L")
+    arr = np.asarray(gray, dtype=np.uint8)
+    cropped = trim_white_and_dark_border(
+        arr,
+        border_max_fraction=border_max_fraction,
+        inner_rim_top_lr=inner_rim_top_lr,
+        inner_rim_bottom=inner_rim_bottom,
+    )
+    small = np.asarray(
+        Image.fromarray(cropped, mode="L").resize((size, size), Image.Resampling.BILINEAR),
+        dtype=np.float32,
+    ).reshape(-1)
+    small -= small.mean()
+    norm = float(np.linalg.norm(small))
+    return small / norm if norm > 1e-6 else np.zeros_like(small)
+
+
+def confirm_phash_candidates(
+    candidates_df: pd.DataFrame,
+    inventory_df: pd.DataFrame,
+    raw_dir: Path,
+    excluded_ids: set[str] | None = None,
+    confirm_size: int = 64,
+    ncc_threshold: float = 0.65,
+    border_max_fraction: float = 0.15,
+    inner_rim_top_lr: float = 0.08,
+    inner_rim_bottom: float = 0.12,
+) -> pd.DataFrame:
+    """Score pHash candidate pairs with interior-trimmed pixel NCC and flag confirmed pairs."""
+    excl = excluded_ids or set()
+    sub = candidates_df.loc[
+        (candidates_df["match_type"] == "phash")
+        & (~candidates_df["sample_a"].astype(str).isin(excl))
+        & (~candidates_df["sample_b"].astype(str).isin(excl))
+    ].reset_index(drop=True)
+    if sub.empty:
+        return pd.DataFrame(columns=CONFIRMED_PAIR_COLUMNS)
+
+    path_map = dict(
+        zip(
+            inventory_df["sample_id"].astype(str),
+            inventory_df["rel_path"].astype(str),
+            strict=True,
+        )
+    )
+    unique_sids = sorted(set(sub["sample_a"].astype(str)) | set(sub["sample_b"].astype(str)))
+    vec_cache: dict[str, np.ndarray] = {}
+    for sid in unique_sids:
+        img = load_grayscale_image(raw_dir / path_map[sid])
+        vec_cache[sid] = compute_interior_vector(
+            img,
+            size=confirm_size,
+            border_max_fraction=border_max_fraction,
+            inner_rim_top_lr=inner_rim_top_lr,
+            inner_rim_bottom=inner_rim_bottom,
+        )
+
+    nccs = [
+        float(np.dot(vec_cache[str(row.sample_a)], vec_cache[str(row.sample_b)]))
+        for row in sub.itertuples(index=False)
+    ]
+    out = pd.DataFrame(
+        {
+            "sample_a": sub["sample_a"].astype(str),
+            "label_a": sub["label_a"].astype(str),
+            "sample_b": sub["sample_b"].astype(str),
+            "label_b": sub["label_b"].astype(str),
+            "hamming_distance": sub["hamming_distance"].astype(int),
+            "interior_ncc": np.round(np.asarray(nccs, dtype=np.float32), 4),
+        }
+    )
+    out["confirmed"] = out["interior_ncc"] >= ncc_threshold
+    return out[CONFIRMED_PAIR_COLUMNS]
+
+
+def build_confirmed_groups(
+    inventory_df: pd.DataFrame,
+    confirmed_pairs_df: pd.DataFrame,
+    excluded_ids: set[str] | None = None,
+) -> pd.DataFrame:
+    """Assign deterministic connected-component group_id to every valid non-excluded image."""
+    excl = excluded_ids or set()
+    valid = inventory_df.loc[
+        (~inventory_df["is_corrupt"].astype(bool))
+        & (~inventory_df["sample_id"].astype(str).isin(excl))
+    ]
+    all_ids = sorted(valid["sample_id"].astype(str).tolist())
+    parent: dict[str, str] = {sid: sid for sid in all_ids}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            return
+        if ra < rb:
+            parent[rb] = ra
+        else:
+            parent[ra] = rb
+
+    if not confirmed_pairs_df.empty:
+        confirmed = confirmed_pairs_df.loc[confirmed_pairs_df["confirmed"].astype(bool)]
+        for row in confirmed.itertuples(index=False):
+            sa, sb = str(row.sample_a), str(row.sample_b)
+            if sa in parent and sb in parent:
+                union(sa, sb)
+
+    roots = [find(sid) for sid in all_ids]
+    sizes: dict[str, int] = {}
+    for root in roots:
+        sizes[root] = sizes.get(root, 0) + 1
+
+    return pd.DataFrame(
+        {
+            "sample_id": all_ids,
+            "group_id": [f"g__{root}" if sizes[root] > 1 else f"s__{root}" for root in roots],
+            "group_size": [sizes[root] for root in roots],
+        },
+        columns=GROUP_COLUMNS,
+    )
+
+
 def run_audit(
-    config_path: str | Path, skip_sheets: bool = False
+    config_path: str | Path,
+    skip_sheets: bool = False,
+    confirm_only: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Run inventory scan, duplicate candidate audit, and contact sheet generation."""
+    """Run inventory scan, duplicate candidate audit, interior-NCC confirmation, and grouping."""
     cfg = load_yaml(config_path)
     raw_dir = Path(cfg["paths"]["raw_dir"])
     classes = list(cfg["dataset"]["classes"])
-    phash_size = int(cfg["dedup"]["phash_size"])
-    max_distance = int(cfg["dedup"]["phash_max_distance"])
-    samples_per_bucket = int(cfg["dedup"]["samples_per_bucket"])
+    dedup_cfg = cfg["dedup"]
+    phash_size = int(dedup_cfg["phash_size"])
+    max_distance = int(dedup_cfg["phash_max_distance"])
+    samples_per_bucket = int(dedup_cfg["samples_per_bucket"])
 
     inventory_path = Path(cfg["paths"]["raw_inventory"])
     candidates_path = Path(cfg["paths"]["duplicate_candidates"])
+    confirmed_pairs_path = Path(cfg["paths"]["confirmed_pairs"])
+    confirmed_groups_path = Path(cfg["paths"]["confirmed_groups"])
     exclusions_path = Path(cfg["paths"]["approved_exclusions"])
     review_dir = Path(cfg["paths"]["review_dir"])
 
     inventory_path.parent.mkdir(parents=True, exist_ok=True)
     _ensure_template_csv(exclusions_path, EXCLUSION_COLUMNS)
 
-    inventory_df = build_raw_inventory(raw_dir, classes, phash_size=phash_size)
-    inventory_df.to_csv(inventory_path, index=False)
+    if confirm_only:
+        inventory_df = pd.read_csv(inventory_path)
+        candidates_df = pd.read_csv(candidates_path)
+    else:
+        inventory_df = build_raw_inventory(raw_dir, classes, phash_size=phash_size)
+        inventory_df.to_csv(inventory_path, index=False)
+        candidates_df = find_duplicate_candidates(
+            inventory_df, phash_size=phash_size, max_distance=max_distance
+        )
+        candidates_df.to_csv(candidates_path, index=False)
 
-    candidates_df = find_duplicate_candidates(
-        inventory_df, phash_size=phash_size, max_distance=max_distance
+    excl_df = pd.read_csv(exclusions_path, dtype=str).fillna("")
+    excluded_ids = {sid.strip() for sid in excl_df["sample_id"] if sid.strip()}
+
+    ncc_threshold = float(dedup_cfg.get("confirm_interior_ncc", 0.65))
+    confirmed_pairs_df = confirm_phash_candidates(
+        candidates_df=candidates_df,
+        inventory_df=inventory_df,
+        raw_dir=raw_dir,
+        excluded_ids=excluded_ids,
+        confirm_size=int(dedup_cfg.get("confirm_size", 64)),
+        ncc_threshold=ncc_threshold,
+        border_max_fraction=float(dedup_cfg.get("border_max_fraction", 0.15)),
+        inner_rim_top_lr=float(dedup_cfg.get("inner_rim_top_lr", 0.08)),
+        inner_rim_bottom=float(dedup_cfg.get("inner_rim_bottom", 0.12)),
     )
-    candidates_df.to_csv(candidates_path, index=False)
+    confirmed_pairs_df.to_csv(confirmed_pairs_path, index=False)
+
+    groups_df = build_confirmed_groups(
+        inventory_df=inventory_df,
+        confirmed_pairs_df=confirmed_pairs_df,
+        excluded_ids=excluded_ids,
+    )
+    groups_df.to_csv(confirmed_groups_path, index=False)
 
     sheets: list[Path] = []
-    if not skip_sheets and not candidates_df.empty:
+    if not skip_sheets and not confirm_only and not candidates_df.empty:
         sheets = save_duplicate_contact_sheets(
             candidates_df,
             inventory_df,
@@ -318,9 +546,17 @@ def run_audit(
     n_corrupt = int(inventory_df["is_corrupt"].sum())
     n_exact = int((candidates_df["match_type"] == "exact_sha256").sum())
     n_phash = int((candidates_df["match_type"] == "phash").sum())
+    n_confirmed = int(confirmed_pairs_df["confirmed"].sum()) if not confirmed_pairs_df.empty else 0
+    multi_groups = groups_df.loc[groups_df["group_size"] > 1].drop_duplicates("group_id")
+    n_multi = len(multi_groups)
+    n_in_multi = int((groups_df["group_size"] > 1).sum())
     print(
         f"Inventory saved: {len(inventory_df)} files ({n_corrupt} corrupt). "
         f"Candidates: {n_exact} exact_sha256 pairs, {n_phash} phash pairs (<= {max_distance})."
+    )
+    print(
+        f"Confirmation (interior_ncc >= {ncc_threshold:.2f}): {n_confirmed} confirmed pairs, "
+        f"{n_multi} multi-image groups ({n_in_multi} images in groups)."
     )
     if sheets:
         print(f"Review contact sheets saved locally (gitignored): {[str(p) for p in sheets]}")
@@ -336,8 +572,13 @@ def main() -> None:
     parser.add_argument(
         "--skip-sheets", action="store_true", help="Skip generating local contact sheets."
     )
+    parser.add_argument(
+        "--confirm-only",
+        action="store_true",
+        help="Reuse saved inventory/candidates and re-run interior-NCC confirmation and grouping.",
+    )
     args = parser.parse_args()
-    run_audit(args.config, skip_sheets=args.skip_sheets)
+    run_audit(args.config, skip_sheets=args.skip_sheets, confirm_only=args.confirm_only)
 
 
 if __name__ == "__main__":
