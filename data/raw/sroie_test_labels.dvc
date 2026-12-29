@@ -1,0 +1,6 @@
+outs:
+- md5: 3a1bde93a1a208329925e7f7871d410e.dir
+  size: 76220
+  nfiles: 1
+  hash: md5
+  path: sroie_test_labels

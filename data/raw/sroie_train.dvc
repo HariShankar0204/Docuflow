@@ -1,0 +1,6 @@
+outs:
+- md5: 009b2c7d561c39844e58f29a86f65348.dir
+  size: 275177261
+  nfiles: 627
+  hash: md5
+  path: sroie_train

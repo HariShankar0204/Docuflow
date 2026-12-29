@@ -1,0 +1,18 @@
+{
+  "source_repo": "rth/sroie-2019-v2",
+  "revision": "ede4bd3cd7e687bd5580d0e3f52cda1b4e9bac1c",
+  "split": "test_labels_only",
+  "parquet_file": "data/test-00000-of-00001.parquet",
+  "parquet_sha256": "695057e834bc72fdd84c2f09d0a7e93ecdd439cbda16318bc17eb1d0a5e9a893",
+  "matches_sroie_test_meta_sha256": true,
+  "download_bytes": 182810878,
+  "label_rows": 347,
+  "non_empty_field_counts": {
+    "company": 347,
+    "date": 347,
+    "address": 347,
+    "total": 347
+  },
+  "hf_card_license": "cc-by-2.0",
+  "created_at_utc": "2026-12-29T12:16:19.638220+00:00"
+}
