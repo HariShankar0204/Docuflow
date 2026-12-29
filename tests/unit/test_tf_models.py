@@ -17,6 +17,7 @@ from docuflow.models.cnn import (  # noqa: E402
     build_small_cnn,
 )
 from docuflow.models.dataset_tf import _decode_and_resize  # noqa: E402
+from docuflow.models.train_cnn import rebuild_efficientnet_for_size  # noqa: E402
 
 
 def test_pad_to_square_uses_white_padding_and_keeps_range(tmp_path: Path) -> None:
@@ -63,3 +64,44 @@ def test_efficientnet_stage_b_keeps_batchnorm_frozen() -> None:
     unfrozen = apply_backbone_freeze_policy(backbone, trainable_backbone=True, unfreeze_top_n=30)
     assert unfrozen > 0
     assert all(not layer.trainable for layer in bn_layers)
+
+
+def test_rebuild_efficientnet_320_preserves_rescaling_and_save_load_parity(tmp_path: Path) -> None:
+    weights_cache = Path.home() / ".keras" / "models" / "efficientnetb0_notop.h5"
+    if not weights_cache.exists():
+        pytest.skip("ImageNet weights not cached locally")
+
+    init_model = build_efficientnet_b0(
+        num_classes=16,
+        image_size=224,
+        weights="imagenet",
+        trainable_backbone=False,
+        unfreeze_top_n=0,
+    )
+    rebuilt, unfrozen = rebuild_efficientnet_for_size(
+        init_model=init_model,
+        num_classes=16,
+        image_size=320,
+        dropout=0.3,
+        trainable_backbone=True,
+        unfreeze_top_n=30,
+    )
+    init_bb = next(layer for layer in init_model.layers if isinstance(layer, keras.Model))
+    new_bb = next(layer for layer in rebuilt.layers if isinstance(layer, keras.Model))
+    assert len(new_bb.layers) == len(init_bb.layers)
+    assert unfrozen > 0
+    assert all(
+        not layer.trainable
+        for layer in new_bb.layers
+        if isinstance(layer, keras.layers.BatchNormalization)
+    )
+    # Confirm post-Normalization Rescaling layer is present.
+    assert sum(isinstance(layer, keras.layers.Rescaling) for layer in new_bb.layers) == 2
+
+    x = tf.random.uniform((2, 320, 320, 3), 0.0, 255.0)
+    before = rebuilt(x, training=False).numpy()
+    ckpt = tmp_path / "rebuilt_320.keras"
+    rebuilt.save(ckpt)
+    loaded = keras.models.load_model(ckpt)
+    after = loaded(x, training=False).numpy()
+    np.testing.assert_allclose(before, after, atol=1e-4, rtol=1e-4)

@@ -164,6 +164,80 @@ def _resolve_resize_mode(exp_cfg: dict[str, object], prep_cfg: dict[str, object]
     return mode
 
 
+def rebuild_efficientnet_for_size(
+    init_model: keras.Model,
+    num_classes: int,
+    image_size: int,
+    dropout: float,
+    trainable_backbone: bool,
+    unfreeze_top_n: int,
+) -> tuple[keras.Model, int]:
+    """Rebuild EfficientNetB0 at a new input size using weights='imagenet' to keep rescaling_1.
+
+    In Keras 3.16, EfficientNetB0(weights=None) omits the post-Normalization Rescaling layer
+    (237 vs 238 layers) and leaves Normalization.mean/variance un-finalized at 0/1 during fit()
+    even after set_weights(). Building with weights='imagenet' preserves exact layer topology
+    and Normalization constants before overwriting trainable/transfer weights.
+    """
+    init_backbone = next(
+        layer
+        for layer in init_model.layers
+        if isinstance(layer, keras.Model) and "efficientnet" in layer.name
+    )
+    model = build_efficientnet_b0(
+        num_classes=num_classes,
+        image_size=image_size,
+        dropout=dropout,
+        weights="imagenet",
+        trainable_backbone=trainable_backbone,
+        unfreeze_top_n=unfreeze_top_n,
+    )
+    backbone = next(
+        layer
+        for layer in model.layers
+        if isinstance(layer, keras.Model) and "efficientnet" in layer.name
+    )
+    if len(backbone.layers) != len(init_backbone.layers):
+        raise RuntimeError(
+            f"EfficientNetB0 topology mismatch on resize rebuild: "
+            f"init has {len(init_backbone.layers)} layers, rebuilt has {len(backbone.layers)}"
+        )
+    model.set_weights(init_model.get_weights())
+    init_norms = [
+        layer for layer in init_backbone.layers if isinstance(layer, keras.layers.Normalization)
+    ]
+    new_norms = [
+        layer for layer in backbone.layers if isinstance(layer, keras.layers.Normalization)
+    ]
+    for init_n, new_n in zip(init_norms, new_norms, strict=True):
+        if (
+            init_n.mean is not None
+            and new_n.mean is not None
+            and not np.allclose(
+                np.asarray(init_n.mean, dtype=np.float32),
+                np.asarray(new_n.mean, dtype=np.float32),
+                atol=1e-3,
+            )
+        ):
+            raise RuntimeError(f"Normalization mean mismatch on {new_n.name}")
+        if (
+            init_n.variance is not None
+            and new_n.variance is not None
+            and not np.allclose(
+                np.asarray(init_n.variance, dtype=np.float32),
+                np.asarray(new_n.variance, dtype=np.float32),
+                atol=1e-3,
+            )
+        ):
+            raise RuntimeError(f"Normalization variance mismatch on {new_n.name}")
+    unfrozen = apply_backbone_freeze_policy(
+        backbone,
+        trainable_backbone=trainable_backbone,
+        unfreeze_top_n=unfreeze_top_n,
+    )
+    return model, unfrozen
+
+
 def _build_or_load_model(
     exp_cfg: dict[str, object],
     num_classes: int,
@@ -198,7 +272,22 @@ def _build_or_load_model(
             if not init_best.exists():
                 raise FileNotFoundError(f"Missing init_from checkpoint: {init_best}")
             print(f"Loading Stage A best weights from {init_best}...")
-            model = keras.models.load_model(init_best)
+            init_model = keras.models.load_model(init_best)
+            init_size = int(init_model.input_shape[1])
+            if init_size != image_size:
+                print(
+                    f"Rebuilding EfficientNetB0 at image_size={image_size} "
+                    f"(transferring weights from {init_size}px checkpoint)..."
+                )
+                return rebuild_efficientnet_for_size(
+                    init_model=init_model,
+                    num_classes=num_classes,
+                    image_size=image_size,
+                    dropout=dropout,
+                    trainable_backbone=trainable_bb,
+                    unfreeze_top_n=unfreeze_top_n,
+                )
+            model = init_model
             backbone = next(
                 layer
                 for layer in model.layers
@@ -241,7 +330,7 @@ def run_experiment(
     exp_cfg = dict(cfg["experiments"][experiment])
     prep_cfg = dict(cfg["preprocessing"])
     resize_mode = _resolve_resize_mode(exp_cfg, prep_cfg)
-    image_size = int(prep_cfg["image_size"])
+    image_size = int(exp_cfg.get("image_size", prep_cfg["image_size"]))
     channels = int(prep_cfg["channels"])
     seed = int(exp_cfg["seed"])
     batch_size = int(batch_size_override or exp_cfg["batch_size"])
@@ -319,6 +408,7 @@ def run_experiment(
         "experiment": experiment,
         "arch": str(exp_cfg["arch"]),
         "resize_mode": resize_mode,
+        "image_size": image_size,
         "batch_size": batch_size,
         "epochs": epochs,
         "learning_rate": lr,
@@ -383,6 +473,20 @@ def run_experiment(
     best_row = hdf.loc[hdf["val_loss"].idxmin()]
     best_epoch = int(best_row["epoch"]) + 1
     best_val_loss = float(best_row["val_loss"])
+    fit_best_val_acc = float(best_row["val_accuracy"])
+
+    # Guard against silent save/load or preprocessing state drift (e.g., Normalization constants).
+    logits_f64 = val_logits.astype(np.float64)
+    shifted = logits_f64 - np.max(logits_f64, axis=1, keepdims=True)
+    probs = np.exp(shifted) / np.sum(np.exp(shifted), axis=1, keepdims=True)
+    chosen_p = np.clip(probs[np.arange(len(val_labels)), val_labels], 1e-12, 1.0)
+    reloaded_val_nll = float(-np.mean(np.log(chosen_p)))
+    if abs(reloaded_val_nll - best_val_loss) > 0.015 or abs(val_accuracy - fit_best_val_acc) > 0.01:
+        raise RuntimeError(
+            f"Reloaded best.keras diverges from fit() history at epoch {best_epoch}: "
+            f"fit=(loss={best_val_loss:.4f}, acc={fit_best_val_acc:.4f}) vs "
+            f"reloaded=(loss={reloaded_val_nll:.4f}, acc={val_accuracy:.4f})"
+        )
 
     np.save(art_dir / "val_logits.npy", val_logits)
     np.save(art_dir / "val_labels.npy", val_labels)
@@ -469,6 +573,7 @@ def run_experiment(
         "experiment": experiment,
         "arch": str(exp_cfg["arch"]),
         "resize_mode": resize_mode,
+        "image_size": image_size,
         "eval_split": "val",
         "batch_size": batch_size,
         "epochs_completed": int(len(hdf)),

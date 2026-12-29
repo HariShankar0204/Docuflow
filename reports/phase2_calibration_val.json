@@ -1,318 +1,211 @@
 {
-  "experiment": "effnetb0_stage_b",
-  "temperature": 1.1003854087497662,
+  "experiment": "effnetb0_stage_b_40ep_320",
+  "temperature": 1.1639650455321349,
   "n_bins": 15,
-  "nll_before": 1.12095164965607,
-  "nll_after": 1.1156496472233275,
-  "ece_before": 0.033093340706313264,
-  "ece_after": 0.03651767053190251,
-  "val_accuracy": 0.6691433566433567,
-  "val_macro_f1": 0.6655236213738299,
+  "nll_before": 0.9422298705518216,
+  "nll_after": 0.9298760297744361,
+  "ece_before": 0.03193051176913612,
+  "ece_after": 0.03535220720810662,
+  "val_accuracy": 0.7307692307692307,
+  "val_macro_f1": 0.7310827743138755,
+  "target_auto_accuracy": 0.95,
   "val_manifest_sha256": "f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd",
   "coverage_table": [
     {
       "threshold": 0.5,
-      "auto_count": 1463,
+      "auto_count": 1662,
       "total_count": 2288,
-      "coverage": 0.6394,
-      "review_rate": 0.3606,
-      "auto_accuracy": 0.8407,
-      "auto_macro_f1": 0.8076,
-      "wrong_auto_count": 233,
+      "coverage": 0.7264,
+      "review_rate": 0.2736,
+      "auto_accuracy": 0.8478,
+      "auto_macro_f1": 0.8283,
+      "wrong_auto_count": 253,
       "per_class": {
         "advertisement": {
           "support": 143,
-          "auto_count": 125,
-          "coverage": 0.8741,
-          "auto_accuracy": 0.912
+          "auto_count": 129,
+          "coverage": 0.9021,
+          "auto_accuracy": 0.8992
         },
         "budget": {
           "support": 143,
-          "auto_count": 66,
-          "coverage": 0.4615,
-          "auto_accuracy": 0.697
+          "auto_count": 86,
+          "coverage": 0.6014,
+          "auto_accuracy": 0.686
         },
         "email": {
           "support": 143,
-          "auto_count": 104,
-          "coverage": 0.7273,
-          "auto_accuracy": 0.9615
+          "auto_count": 119,
+          "coverage": 0.8322,
+          "auto_accuracy": 0.9664
         },
         "file folder": {
           "support": 143,
-          "auto_count": 132,
-          "coverage": 0.9231,
-          "auto_accuracy": 0.9848
+          "auto_count": 129,
+          "coverage": 0.9021,
+          "auto_accuracy": 0.9922
         },
         "form": {
           "support": 143,
-          "auto_count": 72,
-          "coverage": 0.5035,
-          "auto_accuracy": 0.6528
+          "auto_count": 92,
+          "coverage": 0.6434,
+          "auto_accuracy": 0.8587
         },
         "handwritten": {
           "support": 143,
           "auto_count": 124,
           "coverage": 0.8671,
-          "auto_accuracy": 0.9758
+          "auto_accuracy": 0.9435
         },
         "invoice": {
           "support": 143,
-          "auto_count": 88,
-          "coverage": 0.6154,
-          "auto_accuracy": 0.8182
+          "auto_count": 97,
+          "coverage": 0.6783,
+          "auto_accuracy": 0.7423
         },
         "letter": {
           "support": 143,
-          "auto_count": 73,
-          "coverage": 0.5105,
-          "auto_accuracy": 0.7397
+          "auto_count": 81,
+          "coverage": 0.5664,
+          "auto_accuracy": 0.7901
         },
         "memo": {
           "support": 143,
-          "auto_count": 75,
-          "coverage": 0.5245,
-          "auto_accuracy": 0.8267
+          "auto_count": 104,
+          "coverage": 0.7273,
+          "auto_accuracy": 0.8173
         },
         "news article": {
           "support": 143,
-          "auto_count": 113,
-          "coverage": 0.7902,
-          "auto_accuracy": 0.7522
+          "auto_count": 110,
+          "coverage": 0.7692,
+          "auto_accuracy": 0.8455
         },
         "presentation": {
           "support": 143,
-          "auto_count": 80,
-          "coverage": 0.5594,
-          "auto_accuracy": 0.8875
+          "auto_count": 94,
+          "coverage": 0.6573,
+          "auto_accuracy": 0.8511
         },
         "questionnaire": {
           "support": 143,
-          "auto_count": 45,
-          "coverage": 0.3147,
-          "auto_accuracy": 0.5556
+          "auto_count": 82,
+          "coverage": 0.5734,
+          "auto_accuracy": 0.6829
         },
         "resume": {
           "support": 143,
-          "auto_count": 120,
-          "coverage": 0.8392,
-          "auto_accuracy": 0.9083
+          "auto_count": 131,
+          "coverage": 0.9161,
+          "auto_accuracy": 0.9313
         },
         "scientific publication": {
           "support": 143,
-          "auto_count": 123,
-          "coverage": 0.8601,
-          "auto_accuracy": 0.9675
+          "auto_count": 122,
+          "coverage": 0.8531,
+          "auto_accuracy": 0.9508
         },
         "scientific report": {
           "support": 143,
-          "auto_count": 47,
-          "coverage": 0.3287,
-          "auto_accuracy": 0.4681
+          "auto_count": 62,
+          "coverage": 0.4336,
+          "auto_accuracy": 0.4355
         },
         "specification": {
           "support": 143,
-          "auto_count": 76,
-          "coverage": 0.5315,
-          "auto_accuracy": 0.6974
+          "auto_count": 100,
+          "coverage": 0.6993,
+          "auto_accuracy": 0.8
         }
       }
     },
     {
       "threshold": 0.55,
-      "auto_count": 1342,
+      "auto_count": 1534,
       "total_count": 2288,
-      "coverage": 0.5865,
-      "review_rate": 0.4135,
-      "auto_accuracy": 0.8592,
-      "auto_macro_f1": 0.8207,
-      "wrong_auto_count": 189,
+      "coverage": 0.6705,
+      "review_rate": 0.3295,
+      "auto_accuracy": 0.8709,
+      "auto_macro_f1": 0.8464,
+      "wrong_auto_count": 198,
       "per_class": {
         "advertisement": {
           "support": 143,
-          "auto_count": 122,
-          "coverage": 0.8531,
-          "auto_accuracy": 0.918
+          "auto_count": 123,
+          "coverage": 0.8601,
+          "auto_accuracy": 0.9106
         },
         "budget": {
           "support": 143,
-          "auto_count": 61,
-          "coverage": 0.4266,
-          "auto_accuracy": 0.6885
+          "auto_count": 79,
+          "coverage": 0.5524,
+          "auto_accuracy": 0.7215
         },
         "email": {
           "support": 143,
-          "auto_count": 101,
-          "coverage": 0.7063,
-          "auto_accuracy": 0.9802
-        },
-        "file folder": {
-          "support": 143,
-          "auto_count": 130,
-          "coverage": 0.9091,
-          "auto_accuracy": 0.9846
-        },
-        "form": {
-          "support": 143,
-          "auto_count": 57,
-          "coverage": 0.3986,
-          "auto_accuracy": 0.7018
-        },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 120,
-          "coverage": 0.8392,
-          "auto_accuracy": 0.975
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 81,
-          "coverage": 0.5664,
-          "auto_accuracy": 0.8395
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 52,
-          "coverage": 0.3636,
-          "auto_accuracy": 0.7115
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 66,
-          "coverage": 0.4615,
-          "auto_accuracy": 0.8636
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 104,
-          "coverage": 0.7273,
-          "auto_accuracy": 0.7596
-        },
-        "presentation": {
-          "support": 143,
-          "auto_count": 69,
-          "coverage": 0.4825,
-          "auto_accuracy": 0.913
-        },
-        "questionnaire": {
-          "support": 143,
-          "auto_count": 34,
-          "coverage": 0.2378,
-          "auto_accuracy": 0.5882
-        },
-        "resume": {
-          "support": 143,
-          "auto_count": 115,
-          "coverage": 0.8042,
-          "auto_accuracy": 0.9217
-        },
-        "scientific publication": {
-          "support": 143,
-          "auto_count": 120,
-          "coverage": 0.8392,
-          "auto_accuracy": 0.975
-        },
-        "scientific report": {
-          "support": 143,
-          "auto_count": 40,
-          "coverage": 0.2797,
-          "auto_accuracy": 0.45
-        },
-        "specification": {
-          "support": 143,
-          "auto_count": 70,
-          "coverage": 0.4895,
-          "auto_accuracy": 0.7143
-        }
-      }
-    },
-    {
-      "threshold": 0.6,
-      "auto_count": 1232,
-      "total_count": 2288,
-      "coverage": 0.5385,
-      "review_rate": 0.4615,
-      "auto_accuracy": 0.8823,
-      "auto_macro_f1": 0.8435,
-      "wrong_auto_count": 145,
-      "per_class": {
-        "advertisement": {
-          "support": 143,
-          "auto_count": 120,
-          "coverage": 0.8392,
-          "auto_accuracy": 0.9167
-        },
-        "budget": {
-          "support": 143,
-          "auto_count": 55,
-          "coverage": 0.3846,
-          "auto_accuracy": 0.6909
-        },
-        "email": {
-          "support": 143,
-          "auto_count": 100,
-          "coverage": 0.6993,
-          "auto_accuracy": 0.98
+          "auto_count": 114,
+          "coverage": 0.7972,
+          "auto_accuracy": 0.9737
         },
         "file folder": {
           "support": 143,
           "auto_count": 125,
           "coverage": 0.8741,
-          "auto_accuracy": 0.992
+          "auto_accuracy": 1.0
         },
         "form": {
           "support": 143,
-          "auto_count": 45,
-          "coverage": 0.3147,
-          "auto_accuracy": 0.7556
+          "auto_count": 87,
+          "coverage": 0.6084,
+          "auto_accuracy": 0.8736
         },
         "handwritten": {
           "support": 143,
-          "auto_count": 115,
-          "coverage": 0.8042,
-          "auto_accuracy": 0.9739
+          "auto_count": 119,
+          "coverage": 0.8322,
+          "auto_accuracy": 0.958
         },
         "invoice": {
           "support": 143,
-          "auto_count": 72,
-          "coverage": 0.5035,
-          "auto_accuracy": 0.8472
+          "auto_count": 86,
+          "coverage": 0.6014,
+          "auto_accuracy": 0.7791
         },
         "letter": {
           "support": 143,
-          "auto_count": 45,
-          "coverage": 0.3147,
-          "auto_accuracy": 0.7333
+          "auto_count": 70,
+          "coverage": 0.4895,
+          "auto_accuracy": 0.8286
         },
         "memo": {
           "support": 143,
-          "auto_count": 49,
-          "coverage": 0.3427,
-          "auto_accuracy": 0.9184
+          "auto_count": 89,
+          "coverage": 0.6224,
+          "auto_accuracy": 0.809
         },
         "news article": {
           "support": 143,
-          "auto_count": 97,
-          "coverage": 0.6783,
-          "auto_accuracy": 0.7938
+          "auto_count": 107,
+          "coverage": 0.7483,
+          "auto_accuracy": 0.8598
         },
         "presentation": {
           "support": 143,
-          "auto_count": 61,
-          "coverage": 0.4266,
-          "auto_accuracy": 0.918
+          "auto_count": 83,
+          "coverage": 0.5804,
+          "auto_accuracy": 0.8675
         },
         "questionnaire": {
           "support": 143,
-          "auto_count": 27,
-          "coverage": 0.1888,
-          "auto_accuracy": 0.6667
+          "auto_count": 71,
+          "coverage": 0.4965,
+          "auto_accuracy": 0.7183
         },
         "resume": {
           "support": 143,
-          "auto_count": 111,
-          "coverage": 0.7762,
-          "auto_accuracy": 0.955
+          "auto_count": 126,
+          "coverage": 0.8811,
+          "auto_accuracy": 0.9444
         },
         "scientific publication": {
           "support": 143,
@@ -322,369 +215,693 @@
         },
         "scientific report": {
           "support": 143,
-          "auto_count": 28,
-          "coverage": 0.1958,
-          "auto_accuracy": 0.4286
+          "auto_count": 44,
+          "coverage": 0.3077,
+          "auto_accuracy": 0.4091
         },
         "specification": {
-          "support": 143,
-          "auto_count": 64,
-          "coverage": 0.4476,
-          "auto_accuracy": 0.75
-        }
-      }
-    },
-    {
-      "threshold": 0.65,
-      "auto_count": 1114,
-      "total_count": 2288,
-      "coverage": 0.4869,
-      "review_rate": 0.5131,
-      "auto_accuracy": 0.9057,
-      "auto_macro_f1": 0.8627,
-      "wrong_auto_count": 105,
-      "per_class": {
-        "advertisement": {
-          "support": 143,
-          "auto_count": 113,
-          "coverage": 0.7902,
-          "auto_accuracy": 0.9646
-        },
-        "budget": {
-          "support": 143,
-          "auto_count": 47,
-          "coverage": 0.3287,
-          "auto_accuracy": 0.7021
-        },
-        "email": {
-          "support": 143,
-          "auto_count": 95,
-          "coverage": 0.6643,
-          "auto_accuracy": 0.9789
-        },
-        "file folder": {
-          "support": 143,
-          "auto_count": 120,
-          "coverage": 0.8392,
-          "auto_accuracy": 0.9917
-        },
-        "form": {
-          "support": 143,
-          "auto_count": 37,
-          "coverage": 0.2587,
-          "auto_accuracy": 0.8108
-        },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 110,
-          "coverage": 0.7692,
-          "auto_accuracy": 0.9818
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 64,
-          "coverage": 0.4476,
-          "auto_accuracy": 0.9062
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 34,
-          "coverage": 0.2378,
-          "auto_accuracy": 0.7647
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 41,
-          "coverage": 0.2867,
-          "auto_accuracy": 0.9268
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 87,
-          "coverage": 0.6084,
-          "auto_accuracy": 0.8046
-        },
-        "presentation": {
-          "support": 143,
-          "auto_count": 51,
-          "coverage": 0.3566,
-          "auto_accuracy": 0.9216
-        },
-        "questionnaire": {
-          "support": 143,
-          "auto_count": 26,
-          "coverage": 0.1818,
-          "auto_accuracy": 0.6538
-        },
-        "resume": {
-          "support": 143,
-          "auto_count": 103,
-          "coverage": 0.7203,
-          "auto_accuracy": 0.9709
-        },
-        "scientific publication": {
-          "support": 143,
-          "auto_count": 116,
-          "coverage": 0.8112,
-          "auto_accuracy": 0.9828
-        },
-        "scientific report": {
-          "support": 143,
-          "auto_count": 18,
-          "coverage": 0.1259,
-          "auto_accuracy": 0.3889
-        },
-        "specification": {
-          "support": 143,
-          "auto_count": 52,
-          "coverage": 0.3636,
-          "auto_accuracy": 0.7692
-        }
-      }
-    },
-    {
-      "threshold": 0.7,
-      "auto_count": 1022,
-      "total_count": 2288,
-      "coverage": 0.4467,
-      "review_rate": 0.5533,
-      "auto_accuracy": 0.9159,
-      "auto_macro_f1": 0.8656,
-      "wrong_auto_count": 86,
-      "per_class": {
-        "advertisement": {
-          "support": 143,
-          "auto_count": 110,
-          "coverage": 0.7692,
-          "auto_accuracy": 0.9727
-        },
-        "budget": {
-          "support": 143,
-          "auto_count": 41,
-          "coverage": 0.2867,
-          "auto_accuracy": 0.6829
-        },
-        "email": {
           "support": 143,
           "auto_count": 93,
           "coverage": 0.6503,
-          "auto_accuracy": 0.9785
-        },
-        "file folder": {
+          "auto_accuracy": 0.828
+        }
+      }
+    },
+    {
+      "threshold": 0.6,
+      "auto_count": 1439,
+      "total_count": 2288,
+      "coverage": 0.6289,
+      "review_rate": 0.3711,
+      "auto_accuracy": 0.8902,
+      "auto_macro_f1": 0.86,
+      "wrong_auto_count": 158,
+      "per_class": {
+        "advertisement": {
           "support": 143,
-          "auto_count": 117,
-          "coverage": 0.8182,
-          "auto_accuracy": 1.0
+          "auto_count": 116,
+          "coverage": 0.8112,
+          "auto_accuracy": 0.9569
         },
-        "form": {
+        "budget": {
           "support": 143,
-          "auto_count": 28,
-          "coverage": 0.1958,
-          "auto_accuracy": 0.7857
+          "auto_count": 71,
+          "coverage": 0.4965,
+          "auto_accuracy": 0.7324
         },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 106,
-          "coverage": 0.7413,
-          "auto_accuracy": 0.9906
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 57,
-          "coverage": 0.3986,
-          "auto_accuracy": 0.9123
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 31,
-          "coverage": 0.2168,
-          "auto_accuracy": 0.7419
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 35,
-          "coverage": 0.2448,
-          "auto_accuracy": 0.9143
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 81,
-          "coverage": 0.5664,
-          "auto_accuracy": 0.8272
-        },
-        "presentation": {
-          "support": 143,
-          "auto_count": 40,
-          "coverage": 0.2797,
-          "auto_accuracy": 0.925
-        },
-        "questionnaire": {
-          "support": 143,
-          "auto_count": 21,
-          "coverage": 0.1469,
-          "auto_accuracy": 0.6667
-        },
-        "resume": {
-          "support": 143,
-          "auto_count": 92,
-          "coverage": 0.6434,
-          "auto_accuracy": 0.9674
-        },
-        "scientific publication": {
+        "email": {
           "support": 143,
           "auto_count": 113,
           "coverage": 0.7902,
           "auto_accuracy": 0.9823
         },
+        "file folder": {
+          "support": 143,
+          "auto_count": 123,
+          "coverage": 0.8601,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 82,
+          "coverage": 0.5734,
+          "auto_accuracy": 0.9024
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 116,
+          "coverage": 0.8112,
+          "auto_accuracy": 0.9655
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 80,
+          "coverage": 0.5594,
+          "auto_accuracy": 0.8
+        },
+        "letter": {
+          "support": 143,
+          "auto_count": 60,
+          "coverage": 0.4196,
+          "auto_accuracy": 0.8333
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 81,
+          "coverage": 0.5664,
+          "auto_accuracy": 0.8395
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 99,
+          "coverage": 0.6923,
+          "auto_accuracy": 0.8687
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 77,
+          "coverage": 0.5385,
+          "auto_accuracy": 0.8831
+        },
+        "questionnaire": {
+          "support": 143,
+          "auto_count": 63,
+          "coverage": 0.4406,
+          "auto_accuracy": 0.7302
+        },
+        "resume": {
+          "support": 143,
+          "auto_count": 123,
+          "coverage": 0.8601,
+          "auto_accuracy": 0.9593
+        },
+        "scientific publication": {
+          "support": 143,
+          "auto_count": 114,
+          "coverage": 0.7972,
+          "auto_accuracy": 0.9825
+        },
         "scientific report": {
           "support": 143,
-          "auto_count": 13,
-          "coverage": 0.0909,
-          "auto_accuracy": 0.3846
+          "auto_count": 34,
+          "coverage": 0.2378,
+          "auto_accuracy": 0.3529
         },
         "specification": {
           "support": 143,
-          "auto_count": 44,
-          "coverage": 0.3077,
-          "auto_accuracy": 0.8182
+          "auto_count": 87,
+          "coverage": 0.6084,
+          "auto_accuracy": 0.8506
+        }
+      }
+    },
+    {
+      "threshold": 0.65,
+      "auto_count": 1333,
+      "total_count": 2288,
+      "coverage": 0.5826,
+      "review_rate": 0.4174,
+      "auto_accuracy": 0.904,
+      "auto_macro_f1": 0.8713,
+      "wrong_auto_count": 128,
+      "per_class": {
+        "advertisement": {
+          "support": 143,
+          "auto_count": 114,
+          "coverage": 0.7972,
+          "auto_accuracy": 0.9649
+        },
+        "budget": {
+          "support": 143,
+          "auto_count": 62,
+          "coverage": 0.4336,
+          "auto_accuracy": 0.7581
+        },
+        "email": {
+          "support": 143,
+          "auto_count": 109,
+          "coverage": 0.7622,
+          "auto_accuracy": 0.9908
+        },
+        "file folder": {
+          "support": 143,
+          "auto_count": 121,
+          "coverage": 0.8462,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 72,
+          "coverage": 0.5035,
+          "auto_accuracy": 0.9167
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 112,
+          "coverage": 0.7832,
+          "auto_accuracy": 0.9732
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 70,
+          "coverage": 0.4895,
+          "auto_accuracy": 0.8
+        },
+        "letter": {
+          "support": 143,
+          "auto_count": 54,
+          "coverage": 0.3776,
+          "auto_accuracy": 0.8333
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 68,
+          "coverage": 0.4755,
+          "auto_accuracy": 0.8676
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 92,
+          "coverage": 0.6434,
+          "auto_accuracy": 0.8587
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 68,
+          "coverage": 0.4755,
+          "auto_accuracy": 0.8971
+        },
+        "questionnaire": {
+          "support": 143,
+          "auto_count": 49,
+          "coverage": 0.3427,
+          "auto_accuracy": 0.7755
+        },
+        "resume": {
+          "support": 143,
+          "auto_count": 121,
+          "coverage": 0.8462,
+          "auto_accuracy": 0.9669
+        },
+        "scientific publication": {
+          "support": 143,
+          "auto_count": 112,
+          "coverage": 0.7832,
+          "auto_accuracy": 0.9911
+        },
+        "scientific report": {
+          "support": 143,
+          "auto_count": 28,
+          "coverage": 0.1958,
+          "auto_accuracy": 0.3571
+        },
+        "specification": {
+          "support": 143,
+          "auto_count": 81,
+          "coverage": 0.5664,
+          "auto_accuracy": 0.8395
+        }
+      }
+    },
+    {
+      "threshold": 0.7,
+      "auto_count": 1254,
+      "total_count": 2288,
+      "coverage": 0.5481,
+      "review_rate": 0.4519,
+      "auto_accuracy": 0.9187,
+      "auto_macro_f1": 0.8816,
+      "wrong_auto_count": 102,
+      "per_class": {
+        "advertisement": {
+          "support": 143,
+          "auto_count": 114,
+          "coverage": 0.7972,
+          "auto_accuracy": 0.9649
+        },
+        "budget": {
+          "support": 143,
+          "auto_count": 54,
+          "coverage": 0.3776,
+          "auto_accuracy": 0.7407
+        },
+        "email": {
+          "support": 143,
+          "auto_count": 109,
+          "coverage": 0.7622,
+          "auto_accuracy": 0.9908
+        },
+        "file folder": {
+          "support": 143,
+          "auto_count": 121,
+          "coverage": 0.8462,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 66,
+          "coverage": 0.4615,
+          "auto_accuracy": 0.9242
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 110,
+          "coverage": 0.7692,
+          "auto_accuracy": 0.9727
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 61,
+          "coverage": 0.4266,
+          "auto_accuracy": 0.8689
+        },
+        "letter": {
+          "support": 143,
+          "auto_count": 45,
+          "coverage": 0.3147,
+          "auto_accuracy": 0.8444
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 59,
+          "coverage": 0.4126,
+          "auto_accuracy": 0.8983
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 85,
+          "coverage": 0.5944,
+          "auto_accuracy": 0.8941
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 56,
+          "coverage": 0.3916,
+          "auto_accuracy": 0.9286
+        },
+        "questionnaire": {
+          "support": 143,
+          "auto_count": 45,
+          "coverage": 0.3147,
+          "auto_accuracy": 0.8
+        },
+        "resume": {
+          "support": 143,
+          "auto_count": 120,
+          "coverage": 0.8392,
+          "auto_accuracy": 0.9667
+        },
+        "scientific publication": {
+          "support": 143,
+          "auto_count": 111,
+          "coverage": 0.7762,
+          "auto_accuracy": 0.991
+        },
+        "scientific report": {
+          "support": 143,
+          "auto_count": 22,
+          "coverage": 0.1538,
+          "auto_accuracy": 0.3182
+        },
+        "specification": {
+          "support": 143,
+          "auto_count": 76,
+          "coverage": 0.5315,
+          "auto_accuracy": 0.8421
         }
       }
     },
     {
       "threshold": 0.75,
-      "auto_count": 917,
+      "auto_count": 1156,
       "total_count": 2288,
-      "coverage": 0.4008,
-      "review_rate": 0.5992,
-      "auto_accuracy": 0.9291,
-      "auto_macro_f1": 0.8729,
-      "wrong_auto_count": 65,
+      "coverage": 0.5052,
+      "review_rate": 0.4948,
+      "auto_accuracy": 0.9317,
+      "auto_macro_f1": 0.898,
+      "wrong_auto_count": 79,
       "per_class": {
         "advertisement": {
           "support": 143,
-          "auto_count": 105,
-          "coverage": 0.7343,
-          "auto_accuracy": 0.981
+          "auto_count": 110,
+          "coverage": 0.7692,
+          "auto_accuracy": 0.9818
         },
         "budget": {
           "support": 143,
-          "auto_count": 33,
-          "coverage": 0.2308,
-          "auto_accuracy": 0.7273
+          "auto_count": 45,
+          "coverage": 0.3147,
+          "auto_accuracy": 0.7333
         },
         "email": {
           "support": 143,
-          "auto_count": 86,
-          "coverage": 0.6014,
-          "auto_accuracy": 0.9884
+          "auto_count": 105,
+          "coverage": 0.7343,
+          "auto_accuracy": 0.9905
         },
         "file folder": {
           "support": 143,
-          "auto_count": 115,
-          "coverage": 0.8042,
+          "auto_count": 119,
+          "coverage": 0.8322,
           "auto_accuracy": 1.0
         },
         "form": {
           "support": 143,
-          "auto_count": 22,
-          "coverage": 0.1538,
-          "auto_accuracy": 0.7727
+          "auto_count": 60,
+          "coverage": 0.4196,
+          "auto_accuracy": 0.95
         },
         "handwritten": {
           "support": 143,
           "auto_count": 103,
           "coverage": 0.7203,
-          "auto_accuracy": 0.9903
+          "auto_accuracy": 0.9709
         },
         "invoice": {
           "support": 143,
-          "auto_count": 45,
-          "coverage": 0.3147,
-          "auto_accuracy": 0.9556
+          "auto_count": 54,
+          "coverage": 0.3776,
+          "auto_accuracy": 0.8704
         },
         "letter": {
           "support": 143,
-          "auto_count": 23,
-          "coverage": 0.1608,
-          "auto_accuracy": 0.7391
+          "auto_count": 41,
+          "coverage": 0.2867,
+          "auto_accuracy": 0.8537
         },
         "memo": {
           "support": 143,
-          "auto_count": 26,
-          "coverage": 0.1818,
-          "auto_accuracy": 0.8846
+          "auto_count": 50,
+          "coverage": 0.3497,
+          "auto_accuracy": 0.9
         },
         "news article": {
           "support": 143,
-          "auto_count": 70,
-          "coverage": 0.4895,
-          "auto_accuracy": 0.8429
+          "auto_count": 78,
+          "coverage": 0.5455,
+          "auto_accuracy": 0.8846
         },
         "presentation": {
           "support": 143,
-          "auto_count": 35,
-          "coverage": 0.2448,
-          "auto_accuracy": 0.9143
+          "auto_count": 47,
+          "coverage": 0.3287,
+          "auto_accuracy": 0.9362
         },
         "questionnaire": {
           "support": 143,
-          "auto_count": 19,
-          "coverage": 0.1329,
-          "auto_accuracy": 0.6842
+          "auto_count": 37,
+          "coverage": 0.2587,
+          "auto_accuracy": 0.8108
         },
         "resume": {
           "support": 143,
-          "auto_count": 82,
-          "coverage": 0.5734,
-          "auto_accuracy": 0.9756
+          "auto_count": 116,
+          "coverage": 0.8112,
+          "auto_accuracy": 0.9741
         },
         "scientific publication": {
           "support": 143,
-          "auto_count": 110,
-          "coverage": 0.7692,
-          "auto_accuracy": 0.9909
+          "auto_count": 107,
+          "coverage": 0.7483,
+          "auto_accuracy": 0.9907
         },
         "scientific report": {
           "support": 143,
-          "auto_count": 10,
-          "coverage": 0.0699,
-          "auto_accuracy": 0.3
+          "auto_count": 14,
+          "coverage": 0.0979,
+          "auto_accuracy": 0.4286
         },
         "specification": {
           "support": 143,
-          "auto_count": 33,
-          "coverage": 0.2308,
-          "auto_accuracy": 0.8182
+          "auto_count": 70,
+          "coverage": 0.4895,
+          "auto_accuracy": 0.8714
         }
       }
     },
     {
       "threshold": 0.8,
+      "auto_count": 1051,
+      "total_count": 2288,
+      "coverage": 0.4594,
+      "review_rate": 0.5406,
+      "auto_accuracy": 0.941,
+      "auto_macro_f1": 0.9082,
+      "wrong_auto_count": 62,
+      "per_class": {
+        "advertisement": {
+          "support": 143,
+          "auto_count": 108,
+          "coverage": 0.7552,
+          "auto_accuracy": 0.9815
+        },
+        "budget": {
+          "support": 143,
+          "auto_count": 35,
+          "coverage": 0.2448,
+          "auto_accuracy": 0.7714
+        },
+        "email": {
+          "support": 143,
+          "auto_count": 97,
+          "coverage": 0.6783,
+          "auto_accuracy": 0.9897
+        },
+        "file folder": {
+          "support": 143,
+          "auto_count": 114,
+          "coverage": 0.7972,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 48,
+          "coverage": 0.3357,
+          "auto_accuracy": 0.9375
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 97,
+          "coverage": 0.6783,
+          "auto_accuracy": 0.9691
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 45,
+          "coverage": 0.3147,
+          "auto_accuracy": 0.8667
+        },
+        "letter": {
+          "support": 143,
+          "auto_count": 37,
+          "coverage": 0.2587,
+          "auto_accuracy": 0.8378
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 38,
+          "coverage": 0.2657,
+          "auto_accuracy": 0.8947
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 72,
+          "coverage": 0.5035,
+          "auto_accuracy": 0.8889
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 45,
+          "coverage": 0.3147,
+          "auto_accuracy": 0.9333
+        },
+        "questionnaire": {
+          "support": 143,
+          "auto_count": 31,
+          "coverage": 0.2168,
+          "auto_accuracy": 0.8387
+        },
+        "resume": {
+          "support": 143,
+          "auto_count": 111,
+          "coverage": 0.7762,
+          "auto_accuracy": 0.973
+        },
+        "scientific publication": {
+          "support": 143,
+          "auto_count": 102,
+          "coverage": 0.7133,
+          "auto_accuracy": 0.9902
+        },
+        "scientific report": {
+          "support": 143,
+          "auto_count": 8,
+          "coverage": 0.0559,
+          "auto_accuracy": 0.5
+        },
+        "specification": {
+          "support": 143,
+          "auto_count": 63,
+          "coverage": 0.4406,
+          "auto_accuracy": 0.9206
+        }
+      }
+    },
+    {
+      "threshold": 0.85,
+      "auto_count": 945,
+      "total_count": 2288,
+      "coverage": 0.413,
+      "review_rate": 0.587,
+      "auto_accuracy": 0.9534,
+      "auto_macro_f1": 0.9196,
+      "wrong_auto_count": 44,
+      "per_class": {
+        "advertisement": {
+          "support": 143,
+          "auto_count": 104,
+          "coverage": 0.7273,
+          "auto_accuracy": 1.0
+        },
+        "budget": {
+          "support": 143,
+          "auto_count": 28,
+          "coverage": 0.1958,
+          "auto_accuracy": 0.8214
+        },
+        "email": {
+          "support": 143,
+          "auto_count": 89,
+          "coverage": 0.6224,
+          "auto_accuracy": 0.9888
+        },
+        "file folder": {
+          "support": 143,
+          "auto_count": 111,
+          "coverage": 0.7762,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 42,
+          "coverage": 0.2937,
+          "auto_accuracy": 0.9286
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 91,
+          "coverage": 0.6364,
+          "auto_accuracy": 0.978
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 39,
+          "coverage": 0.2727,
+          "auto_accuracy": 0.9231
+        },
+        "letter": {
+          "support": 143,
+          "auto_count": 31,
+          "coverage": 0.2168,
+          "auto_accuracy": 0.8387
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 28,
+          "coverage": 0.1958,
+          "auto_accuracy": 0.8929
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 64,
+          "coverage": 0.4476,
+          "auto_accuracy": 0.875
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 37,
+          "coverage": 0.2587,
+          "auto_accuracy": 0.9189
+        },
+        "questionnaire": {
+          "support": 143,
+          "auto_count": 27,
+          "coverage": 0.1888,
+          "auto_accuracy": 0.8519
+        },
+        "resume": {
+          "support": 143,
+          "auto_count": 103,
+          "coverage": 0.7203,
+          "auto_accuracy": 0.9903
+        },
+        "scientific publication": {
+          "support": 143,
+          "auto_count": 92,
+          "coverage": 0.6434,
+          "auto_accuracy": 0.9891
+        },
+        "scientific report": {
+          "support": 143,
+          "auto_count": 7,
+          "coverage": 0.049,
+          "auto_accuracy": 0.4286
+        },
+        "specification": {
+          "support": 143,
+          "auto_count": 52,
+          "coverage": 0.3636,
+          "auto_accuracy": 0.9808
+        }
+      }
+    },
+    {
+      "threshold": 0.9,
       "auto_count": 799,
       "total_count": 2288,
       "coverage": 0.3492,
       "review_rate": 0.6508,
-      "auto_accuracy": 0.9349,
-      "auto_macro_f1": 0.8702,
-      "wrong_auto_count": 52,
+      "auto_accuracy": 0.9574,
+      "auto_macro_f1": 0.9128,
+      "wrong_auto_count": 34,
       "per_class": {
         "advertisement": {
           "support": 143,
-          "auto_count": 101,
-          "coverage": 0.7063,
-          "auto_accuracy": 0.9802
+          "auto_count": 95,
+          "coverage": 0.6643,
+          "auto_accuracy": 1.0
         },
         "budget": {
           "support": 143,
-          "auto_count": 25,
-          "coverage": 0.1748,
-          "auto_accuracy": 0.64
+          "auto_count": 24,
+          "coverage": 0.1678,
+          "auto_accuracy": 0.7917
         },
         "email": {
           "support": 143,
-          "auto_count": 85,
-          "coverage": 0.5944,
-          "auto_accuracy": 0.9882
+          "auto_count": 83,
+          "coverage": 0.5804,
+          "auto_accuracy": 0.988
         },
         "file folder": {
           "support": 143,
@@ -694,386 +911,170 @@
         },
         "form": {
           "support": 143,
-          "auto_count": 18,
-          "coverage": 0.1259,
-          "auto_accuracy": 0.7778
-        },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 100,
-          "coverage": 0.6993,
-          "auto_accuracy": 0.99
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 36,
-          "coverage": 0.2517,
-          "auto_accuracy": 0.9444
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 14,
-          "coverage": 0.0979,
-          "auto_accuracy": 0.7143
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 11,
-          "coverage": 0.0769,
-          "auto_accuracy": 0.9091
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 60,
-          "coverage": 0.4196,
-          "auto_accuracy": 0.8333
-        },
-        "presentation": {
-          "support": 143,
-          "auto_count": 26,
-          "coverage": 0.1818,
-          "auto_accuracy": 0.8846
-        },
-        "questionnaire": {
-          "support": 143,
-          "auto_count": 13,
-          "coverage": 0.0909,
-          "auto_accuracy": 0.6154
-        },
-        "resume": {
-          "support": 143,
-          "auto_count": 65,
-          "coverage": 0.4545,
-          "auto_accuracy": 0.9692
-        },
-        "scientific publication": {
-          "support": 143,
-          "auto_count": 104,
-          "coverage": 0.7273,
-          "auto_accuracy": 1.0
-        },
-        "scientific report": {
-          "support": 143,
-          "auto_count": 7,
-          "coverage": 0.049,
-          "auto_accuracy": 0.2857
-        },
-        "specification": {
-          "support": 143,
           "auto_count": 25,
           "coverage": 0.1748,
           "auto_accuracy": 0.88
-        }
-      }
-    },
-    {
-      "threshold": 0.85,
-      "auto_count": 690,
-      "total_count": 2288,
-      "coverage": 0.3016,
-      "review_rate": 0.6984,
-      "auto_accuracy": 0.9493,
-      "auto_macro_f1": 0.852,
-      "wrong_auto_count": 35,
-      "per_class": {
-        "advertisement": {
-          "support": 143,
-          "auto_count": 94,
-          "coverage": 0.6573,
-          "auto_accuracy": 0.9894
-        },
-        "budget": {
-          "support": 143,
-          "auto_count": 15,
-          "coverage": 0.1049,
-          "auto_accuracy": 0.5333
-        },
-        "email": {
-          "support": 143,
-          "auto_count": 81,
-          "coverage": 0.5664,
-          "auto_accuracy": 0.9877
-        },
-        "file folder": {
-          "support": 143,
-          "auto_count": 107,
-          "coverage": 0.7483,
-          "auto_accuracy": 1.0
-        },
-        "form": {
-          "support": 143,
-          "auto_count": 14,
-          "coverage": 0.0979,
-          "auto_accuracy": 0.8571
         },
         "handwritten": {
           "support": 143,
-          "auto_count": 95,
-          "coverage": 0.6643,
-          "auto_accuracy": 0.9895
+          "auto_count": 80,
+          "coverage": 0.5594,
+          "auto_accuracy": 0.975
         },
         "invoice": {
           "support": 143,
-          "auto_count": 26,
-          "coverage": 0.1818,
-          "auto_accuracy": 0.9231
+          "auto_count": 29,
+          "coverage": 0.2028,
+          "auto_accuracy": 0.931
         },
         "letter": {
-          "support": 143,
-          "auto_count": 6,
-          "coverage": 0.042,
-          "auto_accuracy": 0.6667
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 8,
-          "coverage": 0.0559,
-          "auto_accuracy": 1.0
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 52,
-          "coverage": 0.3636,
-          "auto_accuracy": 0.8077
-        },
-        "presentation": {
-          "support": 143,
-          "auto_count": 20,
-          "coverage": 0.1399,
-          "auto_accuracy": 0.9
-        },
-        "questionnaire": {
-          "support": 143,
-          "auto_count": 9,
-          "coverage": 0.0629,
-          "auto_accuracy": 0.6667
-        },
-        "resume": {
-          "support": 143,
-          "auto_count": 51,
-          "coverage": 0.3566,
-          "auto_accuracy": 0.9804
-        },
-        "scientific publication": {
-          "support": 143,
-          "auto_count": 94,
-          "coverage": 0.6573,
-          "auto_accuracy": 1.0
-        },
-        "scientific report": {
-          "support": 143,
-          "auto_count": 2,
-          "coverage": 0.014,
-          "auto_accuracy": 0.0
-        },
-        "specification": {
-          "support": 143,
-          "auto_count": 16,
-          "coverage": 0.1119,
-          "auto_accuracy": 0.9375
-        }
-      }
-    },
-    {
-      "threshold": 0.9,
-      "auto_count": 569,
-      "total_count": 2288,
-      "coverage": 0.2487,
-      "review_rate": 0.7513,
-      "auto_accuracy": 0.9543,
-      "auto_macro_f1": 0.8294,
-      "wrong_auto_count": 26,
-      "per_class": {
-        "advertisement": {
-          "support": 143,
-          "auto_count": 83,
-          "coverage": 0.5804,
-          "auto_accuracy": 0.988
-        },
-        "budget": {
-          "support": 143,
-          "auto_count": 8,
-          "coverage": 0.0559,
-          "auto_accuracy": 0.375
-        },
-        "email": {
-          "support": 143,
-          "auto_count": 74,
-          "coverage": 0.5175,
-          "auto_accuracy": 1.0
-        },
-        "file folder": {
-          "support": 143,
-          "auto_count": 94,
-          "coverage": 0.6573,
-          "auto_accuracy": 1.0
-        },
-        "form": {
-          "support": 143,
-          "auto_count": 10,
-          "coverage": 0.0699,
-          "auto_accuracy": 0.9
-        },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 87,
-          "coverage": 0.6084,
-          "auto_accuracy": 0.9885
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 16,
-          "coverage": 0.1119,
-          "auto_accuracy": 0.9375
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 3,
-          "coverage": 0.021,
-          "auto_accuracy": 0.6667
-        },
-        "memo": {
-          "support": 143,
-          "auto_count": 5,
-          "coverage": 0.035,
-          "auto_accuracy": 1.0
-        },
-        "news article": {
-          "support": 143,
-          "auto_count": 40,
-          "coverage": 0.2797,
-          "auto_accuracy": 0.75
-        },
-        "presentation": {
           "support": 143,
           "auto_count": 17,
           "coverage": 0.1189,
-          "auto_accuracy": 0.8824
+          "auto_accuracy": 0.8235
+        },
+        "memo": {
+          "support": 143,
+          "auto_count": 19,
+          "coverage": 0.1329,
+          "auto_accuracy": 0.9474
+        },
+        "news article": {
+          "support": 143,
+          "auto_count": 50,
+          "coverage": 0.3497,
+          "auto_accuracy": 0.9
+        },
+        "presentation": {
+          "support": 143,
+          "auto_count": 32,
+          "coverage": 0.2238,
+          "auto_accuracy": 0.9062
         },
         "questionnaire": {
           "support": 143,
-          "auto_count": 3,
-          "coverage": 0.021,
-          "auto_accuracy": 0.3333
+          "auto_count": 22,
+          "coverage": 0.1538,
+          "auto_accuracy": 0.8182
         },
         "resume": {
           "support": 143,
-          "auto_count": 34,
-          "coverage": 0.2378,
-          "auto_accuracy": 0.9706
+          "auto_count": 89,
+          "coverage": 0.6224,
+          "auto_accuracy": 0.9888
         },
         "scientific publication": {
           "support": 143,
-          "auto_count": 83,
-          "coverage": 0.5804,
+          "auto_count": 78,
+          "coverage": 0.5455,
           "auto_accuracy": 1.0
         },
         "scientific report": {
           "support": 143,
-          "auto_count": 0,
-          "coverage": 0.0,
-          "auto_accuracy": null
+          "auto_count": 6,
+          "coverage": 0.042,
+          "auto_accuracy": 0.3333
         },
         "specification": {
           "support": 143,
-          "auto_count": 12,
-          "coverage": 0.0839,
-          "auto_accuracy": 0.9167
+          "auto_count": 41,
+          "coverage": 0.2867,
+          "auto_accuracy": 1.0
         }
       }
     },
     {
       "threshold": 0.95,
-      "auto_count": 409,
+      "auto_count": 561,
       "total_count": 2288,
-      "coverage": 0.1788,
-      "review_rate": 0.8212,
-      "auto_accuracy": 0.9658,
-      "auto_macro_f1": 0.7419,
-      "wrong_auto_count": 14,
+      "coverage": 0.2452,
+      "review_rate": 0.7548,
+      "auto_accuracy": 0.9733,
+      "auto_macro_f1": 0.8733,
+      "wrong_auto_count": 15,
       "per_class": {
         "advertisement": {
           "support": 143,
-          "auto_count": 68,
-          "coverage": 0.4755,
+          "auto_count": 83,
+          "coverage": 0.5804,
           "auto_accuracy": 1.0
         },
         "budget": {
+          "support": 143,
+          "auto_count": 13,
+          "coverage": 0.0909,
+          "auto_accuracy": 0.8462
+        },
+        "email": {
+          "support": 143,
+          "auto_count": 62,
+          "coverage": 0.4336,
+          "auto_accuracy": 0.9839
+        },
+        "file folder": {
+          "support": 143,
+          "auto_count": 89,
+          "coverage": 0.6224,
+          "auto_accuracy": 1.0
+        },
+        "form": {
+          "support": 143,
+          "auto_count": 14,
+          "coverage": 0.0979,
+          "auto_accuracy": 0.9286
+        },
+        "handwritten": {
+          "support": 143,
+          "auto_count": 66,
+          "coverage": 0.4615,
+          "auto_accuracy": 0.9697
+        },
+        "invoice": {
+          "support": 143,
+          "auto_count": 18,
+          "coverage": 0.1259,
+          "auto_accuracy": 0.8889
+        },
+        "letter": {
           "support": 143,
           "auto_count": 2,
           "coverage": 0.014,
           "auto_accuracy": 0.5
         },
-        "email": {
-          "support": 143,
-          "auto_count": 58,
-          "coverage": 0.4056,
-          "auto_accuracy": 1.0
-        },
-        "file folder": {
-          "support": 143,
-          "auto_count": 76,
-          "coverage": 0.5315,
-          "auto_accuracy": 1.0
-        },
-        "form": {
-          "support": 143,
-          "auto_count": 4,
-          "coverage": 0.028,
-          "auto_accuracy": 0.75
-        },
-        "handwritten": {
-          "support": 143,
-          "auto_count": 76,
-          "coverage": 0.5315,
-          "auto_accuracy": 0.9868
-        },
-        "invoice": {
-          "support": 143,
-          "auto_count": 9,
-          "coverage": 0.0629,
-          "auto_accuracy": 0.8889
-        },
-        "letter": {
-          "support": 143,
-          "auto_count": 3,
-          "coverage": 0.021,
-          "auto_accuracy": 0.6667
-        },
         "memo": {
           "support": 143,
-          "auto_count": 0,
-          "coverage": 0.0,
-          "auto_accuracy": null
+          "auto_count": 8,
+          "coverage": 0.0559,
+          "auto_accuracy": 1.0
         },
         "news article": {
           "support": 143,
-          "auto_count": 24,
-          "coverage": 0.1678,
-          "auto_accuracy": 0.8333
+          "auto_count": 30,
+          "coverage": 0.2098,
+          "auto_accuracy": 0.9
         },
         "presentation": {
           "support": 143,
-          "auto_count": 10,
-          "coverage": 0.0699,
-          "auto_accuracy": 0.8
+          "auto_count": 20,
+          "coverage": 0.1399,
+          "auto_accuracy": 0.95
         },
         "questionnaire": {
           "support": 143,
-          "auto_count": 2,
-          "coverage": 0.014,
-          "auto_accuracy": 0.0
+          "auto_count": 6,
+          "coverage": 0.042,
+          "auto_accuracy": 0.6667
         },
         "resume": {
           "support": 143,
-          "auto_count": 13,
-          "coverage": 0.0909,
-          "auto_accuracy": 0.9231
+          "auto_count": 70,
+          "coverage": 0.4895,
+          "auto_accuracy": 1.0
         },
         "scientific publication": {
           "support": 143,
-          "auto_count": 60,
-          "coverage": 0.4196,
+          "auto_count": 58,
+          "coverage": 0.4056,
           "auto_accuracy": 1.0
         },
         "scientific report": {
@@ -1084,11 +1085,1385 @@
         },
         "specification": {
           "support": 143,
-          "auto_count": 4,
-          "coverage": 0.028,
+          "auto_count": 22,
+          "coverage": 0.1538,
           "auto_accuracy": 1.0
         }
       }
     }
-  ]
+  ],
+  "calibrated_threshold_search": {
+    "target_auto_accuracy": 0.95,
+    "lowest_match": {
+      "threshold": 0.84,
+      "auto_count": 970,
+      "total_count": 2288,
+      "coverage": 0.424,
+      "review_count": 1318,
+      "review_rate": 0.576,
+      "wrong_auto_count": 48,
+      "auto_accuracy": 0.950515
+    },
+    "stays_above_target_for_all_higher": true,
+    "fine_grid": [
+      {
+        "threshold": 0.5,
+        "auto_count": 1662,
+        "total_count": 2288,
+        "coverage": 0.7264,
+        "review_count": 626,
+        "review_rate": 0.2736,
+        "wrong_auto_count": 253,
+        "auto_accuracy": 0.847774
+      },
+      {
+        "threshold": 0.51,
+        "auto_count": 1634,
+        "total_count": 2288,
+        "coverage": 0.7142,
+        "review_count": 654,
+        "review_rate": 0.2858,
+        "wrong_auto_count": 240,
+        "auto_accuracy": 0.853121
+      },
+      {
+        "threshold": 0.52,
+        "auto_count": 1609,
+        "total_count": 2288,
+        "coverage": 0.7032,
+        "review_count": 679,
+        "review_rate": 0.2968,
+        "wrong_auto_count": 227,
+        "auto_accuracy": 0.858919
+      },
+      {
+        "threshold": 0.53,
+        "auto_count": 1590,
+        "total_count": 2288,
+        "coverage": 0.6949,
+        "review_count": 698,
+        "review_rate": 0.3051,
+        "wrong_auto_count": 220,
+        "auto_accuracy": 0.861635
+      },
+      {
+        "threshold": 0.54,
+        "auto_count": 1566,
+        "total_count": 2288,
+        "coverage": 0.6844,
+        "review_count": 722,
+        "review_rate": 0.3156,
+        "wrong_auto_count": 208,
+        "auto_accuracy": 0.867178
+      },
+      {
+        "threshold": 0.55,
+        "auto_count": 1534,
+        "total_count": 2288,
+        "coverage": 0.6705,
+        "review_count": 754,
+        "review_rate": 0.3295,
+        "wrong_auto_count": 198,
+        "auto_accuracy": 0.870926
+      },
+      {
+        "threshold": 0.56,
+        "auto_count": 1507,
+        "total_count": 2288,
+        "coverage": 0.6587,
+        "review_count": 781,
+        "review_rate": 0.3413,
+        "wrong_auto_count": 188,
+        "auto_accuracy": 0.875249
+      },
+      {
+        "threshold": 0.57,
+        "auto_count": 1496,
+        "total_count": 2288,
+        "coverage": 0.6538,
+        "review_count": 792,
+        "review_rate": 0.3462,
+        "wrong_auto_count": 182,
+        "auto_accuracy": 0.878342
+      },
+      {
+        "threshold": 0.58,
+        "auto_count": 1477,
+        "total_count": 2288,
+        "coverage": 0.6455,
+        "review_count": 811,
+        "review_rate": 0.3545,
+        "wrong_auto_count": 175,
+        "auto_accuracy": 0.881517
+      },
+      {
+        "threshold": 0.59,
+        "auto_count": 1460,
+        "total_count": 2288,
+        "coverage": 0.6381,
+        "review_count": 828,
+        "review_rate": 0.3619,
+        "wrong_auto_count": 169,
+        "auto_accuracy": 0.884247
+      },
+      {
+        "threshold": 0.6,
+        "auto_count": 1439,
+        "total_count": 2288,
+        "coverage": 0.6289,
+        "review_count": 849,
+        "review_rate": 0.3711,
+        "wrong_auto_count": 158,
+        "auto_accuracy": 0.890202
+      },
+      {
+        "threshold": 0.61,
+        "auto_count": 1417,
+        "total_count": 2288,
+        "coverage": 0.6193,
+        "review_count": 871,
+        "review_rate": 0.3807,
+        "wrong_auto_count": 150,
+        "auto_accuracy": 0.894143
+      },
+      {
+        "threshold": 0.62,
+        "auto_count": 1399,
+        "total_count": 2288,
+        "coverage": 0.6115,
+        "review_count": 889,
+        "review_rate": 0.3885,
+        "wrong_auto_count": 143,
+        "auto_accuracy": 0.897784
+      },
+      {
+        "threshold": 0.63,
+        "auto_count": 1387,
+        "total_count": 2288,
+        "coverage": 0.6062,
+        "review_count": 901,
+        "review_rate": 0.3938,
+        "wrong_auto_count": 140,
+        "auto_accuracy": 0.899063
+      },
+      {
+        "threshold": 0.64,
+        "auto_count": 1362,
+        "total_count": 2288,
+        "coverage": 0.5953,
+        "review_count": 926,
+        "review_rate": 0.4047,
+        "wrong_auto_count": 132,
+        "auto_accuracy": 0.903084
+      },
+      {
+        "threshold": 0.65,
+        "auto_count": 1333,
+        "total_count": 2288,
+        "coverage": 0.5826,
+        "review_count": 955,
+        "review_rate": 0.4174,
+        "wrong_auto_count": 128,
+        "auto_accuracy": 0.903976
+      },
+      {
+        "threshold": 0.66,
+        "auto_count": 1317,
+        "total_count": 2288,
+        "coverage": 0.5756,
+        "review_count": 971,
+        "review_rate": 0.4244,
+        "wrong_auto_count": 124,
+        "auto_accuracy": 0.905847
+      },
+      {
+        "threshold": 0.67,
+        "auto_count": 1290,
+        "total_count": 2288,
+        "coverage": 0.5638,
+        "review_count": 998,
+        "review_rate": 0.4362,
+        "wrong_auto_count": 116,
+        "auto_accuracy": 0.910078
+      },
+      {
+        "threshold": 0.68,
+        "auto_count": 1282,
+        "total_count": 2288,
+        "coverage": 0.5603,
+        "review_count": 1006,
+        "review_rate": 0.4397,
+        "wrong_auto_count": 112,
+        "auto_accuracy": 0.912637
+      },
+      {
+        "threshold": 0.69,
+        "auto_count": 1270,
+        "total_count": 2288,
+        "coverage": 0.5551,
+        "review_count": 1018,
+        "review_rate": 0.4449,
+        "wrong_auto_count": 110,
+        "auto_accuracy": 0.913386
+      },
+      {
+        "threshold": 0.7,
+        "auto_count": 1254,
+        "total_count": 2288,
+        "coverage": 0.5481,
+        "review_count": 1034,
+        "review_rate": 0.4519,
+        "wrong_auto_count": 102,
+        "auto_accuracy": 0.91866
+      },
+      {
+        "threshold": 0.71,
+        "auto_count": 1236,
+        "total_count": 2288,
+        "coverage": 0.5402,
+        "review_count": 1052,
+        "review_rate": 0.4598,
+        "wrong_auto_count": 97,
+        "auto_accuracy": 0.921521
+      },
+      {
+        "threshold": 0.72,
+        "auto_count": 1216,
+        "total_count": 2288,
+        "coverage": 0.5315,
+        "review_count": 1072,
+        "review_rate": 0.4685,
+        "wrong_auto_count": 90,
+        "auto_accuracy": 0.925987
+      },
+      {
+        "threshold": 0.73,
+        "auto_count": 1196,
+        "total_count": 2288,
+        "coverage": 0.5227,
+        "review_count": 1092,
+        "review_rate": 0.4773,
+        "wrong_auto_count": 82,
+        "auto_accuracy": 0.931438
+      },
+      {
+        "threshold": 0.74,
+        "auto_count": 1174,
+        "total_count": 2288,
+        "coverage": 0.5131,
+        "review_count": 1114,
+        "review_rate": 0.4869,
+        "wrong_auto_count": 80,
+        "auto_accuracy": 0.931857
+      },
+      {
+        "threshold": 0.75,
+        "auto_count": 1156,
+        "total_count": 2288,
+        "coverage": 0.5052,
+        "review_count": 1132,
+        "review_rate": 0.4948,
+        "wrong_auto_count": 79,
+        "auto_accuracy": 0.931661
+      },
+      {
+        "threshold": 0.76,
+        "auto_count": 1134,
+        "total_count": 2288,
+        "coverage": 0.4956,
+        "review_count": 1154,
+        "review_rate": 0.5044,
+        "wrong_auto_count": 73,
+        "auto_accuracy": 0.935626
+      },
+      {
+        "threshold": 0.77,
+        "auto_count": 1113,
+        "total_count": 2288,
+        "coverage": 0.4865,
+        "review_count": 1175,
+        "review_rate": 0.5135,
+        "wrong_auto_count": 72,
+        "auto_accuracy": 0.93531
+      },
+      {
+        "threshold": 0.78,
+        "auto_count": 1091,
+        "total_count": 2288,
+        "coverage": 0.4768,
+        "review_count": 1197,
+        "review_rate": 0.5232,
+        "wrong_auto_count": 67,
+        "auto_accuracy": 0.938588
+      },
+      {
+        "threshold": 0.79,
+        "auto_count": 1073,
+        "total_count": 2288,
+        "coverage": 0.469,
+        "review_count": 1215,
+        "review_rate": 0.531,
+        "wrong_auto_count": 67,
+        "auto_accuracy": 0.937558
+      },
+      {
+        "threshold": 0.8,
+        "auto_count": 1051,
+        "total_count": 2288,
+        "coverage": 0.4594,
+        "review_count": 1237,
+        "review_rate": 0.5406,
+        "wrong_auto_count": 62,
+        "auto_accuracy": 0.941009
+      },
+      {
+        "threshold": 0.81,
+        "auto_count": 1032,
+        "total_count": 2288,
+        "coverage": 0.451,
+        "review_count": 1256,
+        "review_rate": 0.549,
+        "wrong_auto_count": 61,
+        "auto_accuracy": 0.940891
+      },
+      {
+        "threshold": 0.82,
+        "auto_count": 1007,
+        "total_count": 2288,
+        "coverage": 0.4401,
+        "review_count": 1281,
+        "review_rate": 0.5599,
+        "wrong_auto_count": 57,
+        "auto_accuracy": 0.943396
+      },
+      {
+        "threshold": 0.83,
+        "auto_count": 992,
+        "total_count": 2288,
+        "coverage": 0.4336,
+        "review_count": 1296,
+        "review_rate": 0.5664,
+        "wrong_auto_count": 53,
+        "auto_accuracy": 0.946573
+      },
+      {
+        "threshold": 0.84,
+        "auto_count": 970,
+        "total_count": 2288,
+        "coverage": 0.424,
+        "review_count": 1318,
+        "review_rate": 0.576,
+        "wrong_auto_count": 48,
+        "auto_accuracy": 0.950515
+      },
+      {
+        "threshold": 0.85,
+        "auto_count": 945,
+        "total_count": 2288,
+        "coverage": 0.413,
+        "review_count": 1343,
+        "review_rate": 0.587,
+        "wrong_auto_count": 44,
+        "auto_accuracy": 0.953439
+      },
+      {
+        "threshold": 0.86,
+        "auto_count": 918,
+        "total_count": 2288,
+        "coverage": 0.4012,
+        "review_count": 1370,
+        "review_rate": 0.5988,
+        "wrong_auto_count": 42,
+        "auto_accuracy": 0.954248
+      },
+      {
+        "threshold": 0.87,
+        "auto_count": 891,
+        "total_count": 2288,
+        "coverage": 0.3894,
+        "review_count": 1397,
+        "review_rate": 0.6106,
+        "wrong_auto_count": 41,
+        "auto_accuracy": 0.953984
+      },
+      {
+        "threshold": 0.88,
+        "auto_count": 860,
+        "total_count": 2288,
+        "coverage": 0.3759,
+        "review_count": 1428,
+        "review_rate": 0.6241,
+        "wrong_auto_count": 38,
+        "auto_accuracy": 0.955814
+      },
+      {
+        "threshold": 0.89,
+        "auto_count": 834,
+        "total_count": 2288,
+        "coverage": 0.3645,
+        "review_count": 1454,
+        "review_rate": 0.6355,
+        "wrong_auto_count": 37,
+        "auto_accuracy": 0.955635
+      },
+      {
+        "threshold": 0.9,
+        "auto_count": 799,
+        "total_count": 2288,
+        "coverage": 0.3492,
+        "review_count": 1489,
+        "review_rate": 0.6508,
+        "wrong_auto_count": 34,
+        "auto_accuracy": 0.957447
+      },
+      {
+        "threshold": 0.91,
+        "auto_count": 754,
+        "total_count": 2288,
+        "coverage": 0.3295,
+        "review_count": 1534,
+        "review_rate": 0.6705,
+        "wrong_auto_count": 30,
+        "auto_accuracy": 0.960212
+      },
+      {
+        "threshold": 0.92,
+        "auto_count": 713,
+        "total_count": 2288,
+        "coverage": 0.3116,
+        "review_count": 1575,
+        "review_rate": 0.6884,
+        "wrong_auto_count": 25,
+        "auto_accuracy": 0.964937
+      },
+      {
+        "threshold": 0.93,
+        "auto_count": 664,
+        "total_count": 2288,
+        "coverage": 0.2902,
+        "review_count": 1624,
+        "review_rate": 0.7098,
+        "wrong_auto_count": 20,
+        "auto_accuracy": 0.96988
+      },
+      {
+        "threshold": 0.94,
+        "auto_count": 619,
+        "total_count": 2288,
+        "coverage": 0.2705,
+        "review_count": 1669,
+        "review_rate": 0.7295,
+        "wrong_auto_count": 20,
+        "auto_accuracy": 0.96769
+      },
+      {
+        "threshold": 0.95,
+        "auto_count": 561,
+        "total_count": 2288,
+        "coverage": 0.2452,
+        "review_count": 1727,
+        "review_rate": 0.7548,
+        "wrong_auto_count": 15,
+        "auto_accuracy": 0.973262
+      },
+      {
+        "threshold": 0.96,
+        "auto_count": 509,
+        "total_count": 2288,
+        "coverage": 0.2225,
+        "review_count": 1779,
+        "review_rate": 0.7775,
+        "wrong_auto_count": 14,
+        "auto_accuracy": 0.972495
+      },
+      {
+        "threshold": 0.97,
+        "auto_count": 438,
+        "total_count": 2288,
+        "coverage": 0.1914,
+        "review_count": 1850,
+        "review_rate": 0.8086,
+        "wrong_auto_count": 11,
+        "auto_accuracy": 0.974886
+      },
+      {
+        "threshold": 0.98,
+        "auto_count": 346,
+        "total_count": 2288,
+        "coverage": 0.1512,
+        "review_count": 1942,
+        "review_rate": 0.8488,
+        "wrong_auto_count": 6,
+        "auto_accuracy": 0.982659
+      },
+      {
+        "threshold": 0.99,
+        "auto_count": 237,
+        "total_count": 2288,
+        "coverage": 0.1036,
+        "review_count": 2051,
+        "review_rate": 0.8964,
+        "wrong_auto_count": 4,
+        "auto_accuracy": 0.983122
+      }
+    ]
+  },
+  "raw_threshold_search": {
+    "target_auto_accuracy": 0.95,
+    "lowest_match": {
+      "threshold": 0.9,
+      "auto_count": 956,
+      "total_count": 2288,
+      "coverage": 0.4178,
+      "review_count": 1332,
+      "review_rate": 0.5822,
+      "wrong_auto_count": 47,
+      "auto_accuracy": 0.950837
+    },
+    "stays_above_target_for_all_higher": true,
+    "fine_grid": [
+      {
+        "threshold": 0.5,
+        "auto_count": 1791,
+        "total_count": 2288,
+        "coverage": 0.7828,
+        "review_count": 497,
+        "review_rate": 0.2172,
+        "wrong_auto_count": 317,
+        "auto_accuracy": 0.823004
+      },
+      {
+        "threshold": 0.51,
+        "auto_count": 1772,
+        "total_count": 2288,
+        "coverage": 0.7745,
+        "review_count": 516,
+        "review_rate": 0.2255,
+        "wrong_auto_count": 313,
+        "auto_accuracy": 0.823363
+      },
+      {
+        "threshold": 0.52,
+        "auto_count": 1750,
+        "total_count": 2288,
+        "coverage": 0.7649,
+        "review_count": 538,
+        "review_rate": 0.2351,
+        "wrong_auto_count": 303,
+        "auto_accuracy": 0.826857
+      },
+      {
+        "threshold": 0.53,
+        "auto_count": 1729,
+        "total_count": 2288,
+        "coverage": 0.7557,
+        "review_count": 559,
+        "review_rate": 0.2443,
+        "wrong_auto_count": 288,
+        "auto_accuracy": 0.83343
+      },
+      {
+        "threshold": 0.54,
+        "auto_count": 1707,
+        "total_count": 2288,
+        "coverage": 0.7461,
+        "review_count": 581,
+        "review_rate": 0.2539,
+        "wrong_auto_count": 279,
+        "auto_accuracy": 0.836555
+      },
+      {
+        "threshold": 0.55,
+        "auto_count": 1678,
+        "total_count": 2288,
+        "coverage": 0.7334,
+        "review_count": 610,
+        "review_rate": 0.2666,
+        "wrong_auto_count": 264,
+        "auto_accuracy": 0.84267
+      },
+      {
+        "threshold": 0.56,
+        "auto_count": 1657,
+        "total_count": 2288,
+        "coverage": 0.7242,
+        "review_count": 631,
+        "review_rate": 0.2758,
+        "wrong_auto_count": 252,
+        "auto_accuracy": 0.847918
+      },
+      {
+        "threshold": 0.57,
+        "auto_count": 1639,
+        "total_count": 2288,
+        "coverage": 0.7163,
+        "review_count": 649,
+        "review_rate": 0.2837,
+        "wrong_auto_count": 242,
+        "auto_accuracy": 0.852349
+      },
+      {
+        "threshold": 0.58,
+        "auto_count": 1620,
+        "total_count": 2288,
+        "coverage": 0.708,
+        "review_count": 668,
+        "review_rate": 0.292,
+        "wrong_auto_count": 230,
+        "auto_accuracy": 0.858025
+      },
+      {
+        "threshold": 0.59,
+        "auto_count": 1599,
+        "total_count": 2288,
+        "coverage": 0.6989,
+        "review_count": 689,
+        "review_rate": 0.3011,
+        "wrong_auto_count": 223,
+        "auto_accuracy": 0.860538
+      },
+      {
+        "threshold": 0.6,
+        "auto_count": 1582,
+        "total_count": 2288,
+        "coverage": 0.6914,
+        "review_count": 706,
+        "review_rate": 0.3086,
+        "wrong_auto_count": 217,
+        "auto_accuracy": 0.862832
+      },
+      {
+        "threshold": 0.61,
+        "auto_count": 1564,
+        "total_count": 2288,
+        "coverage": 0.6836,
+        "review_count": 724,
+        "review_rate": 0.3164,
+        "wrong_auto_count": 209,
+        "auto_accuracy": 0.866368
+      },
+      {
+        "threshold": 0.62,
+        "auto_count": 1531,
+        "total_count": 2288,
+        "coverage": 0.6691,
+        "review_count": 757,
+        "review_rate": 0.3309,
+        "wrong_auto_count": 194,
+        "auto_accuracy": 0.873285
+      },
+      {
+        "threshold": 0.63,
+        "auto_count": 1511,
+        "total_count": 2288,
+        "coverage": 0.6604,
+        "review_count": 777,
+        "review_rate": 0.3396,
+        "wrong_auto_count": 189,
+        "auto_accuracy": 0.874917
+      },
+      {
+        "threshold": 0.64,
+        "auto_count": 1494,
+        "total_count": 2288,
+        "coverage": 0.653,
+        "review_count": 794,
+        "review_rate": 0.347,
+        "wrong_auto_count": 186,
+        "auto_accuracy": 0.875502
+      },
+      {
+        "threshold": 0.65,
+        "auto_count": 1477,
+        "total_count": 2288,
+        "coverage": 0.6455,
+        "review_count": 811,
+        "review_rate": 0.3545,
+        "wrong_auto_count": 178,
+        "auto_accuracy": 0.879485
+      },
+      {
+        "threshold": 0.66,
+        "auto_count": 1457,
+        "total_count": 2288,
+        "coverage": 0.6368,
+        "review_count": 831,
+        "review_rate": 0.3632,
+        "wrong_auto_count": 167,
+        "auto_accuracy": 0.885381
+      },
+      {
+        "threshold": 0.67,
+        "auto_count": 1437,
+        "total_count": 2288,
+        "coverage": 0.6281,
+        "review_count": 851,
+        "review_rate": 0.3719,
+        "wrong_auto_count": 159,
+        "auto_accuracy": 0.889353
+      },
+      {
+        "threshold": 0.68,
+        "auto_count": 1421,
+        "total_count": 2288,
+        "coverage": 0.6211,
+        "review_count": 867,
+        "review_rate": 0.3789,
+        "wrong_auto_count": 155,
+        "auto_accuracy": 0.890922
+      },
+      {
+        "threshold": 0.69,
+        "auto_count": 1402,
+        "total_count": 2288,
+        "coverage": 0.6128,
+        "review_count": 886,
+        "review_rate": 0.3872,
+        "wrong_auto_count": 145,
+        "auto_accuracy": 0.896576
+      },
+      {
+        "threshold": 0.7,
+        "auto_count": 1381,
+        "total_count": 2288,
+        "coverage": 0.6036,
+        "review_count": 907,
+        "review_rate": 0.3964,
+        "wrong_auto_count": 138,
+        "auto_accuracy": 0.900072
+      },
+      {
+        "threshold": 0.71,
+        "auto_count": 1361,
+        "total_count": 2288,
+        "coverage": 0.5948,
+        "review_count": 927,
+        "review_rate": 0.4052,
+        "wrong_auto_count": 132,
+        "auto_accuracy": 0.903012
+      },
+      {
+        "threshold": 0.72,
+        "auto_count": 1339,
+        "total_count": 2288,
+        "coverage": 0.5852,
+        "review_count": 949,
+        "review_rate": 0.4148,
+        "wrong_auto_count": 125,
+        "auto_accuracy": 0.906647
+      },
+      {
+        "threshold": 0.73,
+        "auto_count": 1320,
+        "total_count": 2288,
+        "coverage": 0.5769,
+        "review_count": 968,
+        "review_rate": 0.4231,
+        "wrong_auto_count": 120,
+        "auto_accuracy": 0.909091
+      },
+      {
+        "threshold": 0.74,
+        "auto_count": 1300,
+        "total_count": 2288,
+        "coverage": 0.5682,
+        "review_count": 988,
+        "review_rate": 0.4318,
+        "wrong_auto_count": 115,
+        "auto_accuracy": 0.911538
+      },
+      {
+        "threshold": 0.75,
+        "auto_count": 1281,
+        "total_count": 2288,
+        "coverage": 0.5599,
+        "review_count": 1007,
+        "review_rate": 0.4401,
+        "wrong_auto_count": 111,
+        "auto_accuracy": 0.913349
+      },
+      {
+        "threshold": 0.76,
+        "auto_count": 1267,
+        "total_count": 2288,
+        "coverage": 0.5538,
+        "review_count": 1021,
+        "review_rate": 0.4462,
+        "wrong_auto_count": 108,
+        "auto_accuracy": 0.914759
+      },
+      {
+        "threshold": 0.77,
+        "auto_count": 1254,
+        "total_count": 2288,
+        "coverage": 0.5481,
+        "review_count": 1034,
+        "review_rate": 0.4519,
+        "wrong_auto_count": 102,
+        "auto_accuracy": 0.91866
+      },
+      {
+        "threshold": 0.78,
+        "auto_count": 1244,
+        "total_count": 2288,
+        "coverage": 0.5437,
+        "review_count": 1044,
+        "review_rate": 0.4563,
+        "wrong_auto_count": 98,
+        "auto_accuracy": 0.921222
+      },
+      {
+        "threshold": 0.79,
+        "auto_count": 1228,
+        "total_count": 2288,
+        "coverage": 0.5367,
+        "review_count": 1060,
+        "review_rate": 0.4633,
+        "wrong_auto_count": 94,
+        "auto_accuracy": 0.923453
+      },
+      {
+        "threshold": 0.8,
+        "auto_count": 1201,
+        "total_count": 2288,
+        "coverage": 0.5249,
+        "review_count": 1087,
+        "review_rate": 0.4751,
+        "wrong_auto_count": 87,
+        "auto_accuracy": 0.92756
+      },
+      {
+        "threshold": 0.81,
+        "auto_count": 1185,
+        "total_count": 2288,
+        "coverage": 0.5179,
+        "review_count": 1103,
+        "review_rate": 0.4821,
+        "wrong_auto_count": 83,
+        "auto_accuracy": 0.929958
+      },
+      {
+        "threshold": 0.82,
+        "auto_count": 1158,
+        "total_count": 2288,
+        "coverage": 0.5061,
+        "review_count": 1130,
+        "review_rate": 0.4939,
+        "wrong_auto_count": 79,
+        "auto_accuracy": 0.931779
+      },
+      {
+        "threshold": 0.83,
+        "auto_count": 1137,
+        "total_count": 2288,
+        "coverage": 0.4969,
+        "review_count": 1151,
+        "review_rate": 0.5031,
+        "wrong_auto_count": 76,
+        "auto_accuracy": 0.933157
+      },
+      {
+        "threshold": 0.84,
+        "auto_count": 1108,
+        "total_count": 2288,
+        "coverage": 0.4843,
+        "review_count": 1180,
+        "review_rate": 0.5157,
+        "wrong_auto_count": 71,
+        "auto_accuracy": 0.935921
+      },
+      {
+        "threshold": 0.85,
+        "auto_count": 1083,
+        "total_count": 2288,
+        "coverage": 0.4733,
+        "review_count": 1205,
+        "review_rate": 0.5267,
+        "wrong_auto_count": 69,
+        "auto_accuracy": 0.936288
+      },
+      {
+        "threshold": 0.86,
+        "auto_count": 1060,
+        "total_count": 2288,
+        "coverage": 0.4633,
+        "review_count": 1228,
+        "review_rate": 0.5367,
+        "wrong_auto_count": 64,
+        "auto_accuracy": 0.939623
+      },
+      {
+        "threshold": 0.87,
+        "auto_count": 1034,
+        "total_count": 2288,
+        "coverage": 0.4519,
+        "review_count": 1254,
+        "review_rate": 0.5481,
+        "wrong_auto_count": 60,
+        "auto_accuracy": 0.941973
+      },
+      {
+        "threshold": 0.88,
+        "auto_count": 1011,
+        "total_count": 2288,
+        "coverage": 0.4419,
+        "review_count": 1277,
+        "review_rate": 0.5581,
+        "wrong_auto_count": 57,
+        "auto_accuracy": 0.94362
+      },
+      {
+        "threshold": 0.89,
+        "auto_count": 993,
+        "total_count": 2288,
+        "coverage": 0.434,
+        "review_count": 1295,
+        "review_rate": 0.566,
+        "wrong_auto_count": 56,
+        "auto_accuracy": 0.943605
+      },
+      {
+        "threshold": 0.9,
+        "auto_count": 956,
+        "total_count": 2288,
+        "coverage": 0.4178,
+        "review_count": 1332,
+        "review_rate": 0.5822,
+        "wrong_auto_count": 47,
+        "auto_accuracy": 0.950837
+      },
+      {
+        "threshold": 0.91,
+        "auto_count": 917,
+        "total_count": 2288,
+        "coverage": 0.4008,
+        "review_count": 1371,
+        "review_rate": 0.5992,
+        "wrong_auto_count": 42,
+        "auto_accuracy": 0.954198
+      },
+      {
+        "threshold": 0.92,
+        "auto_count": 887,
+        "total_count": 2288,
+        "coverage": 0.3877,
+        "review_count": 1401,
+        "review_rate": 0.6123,
+        "wrong_auto_count": 42,
+        "auto_accuracy": 0.952649
+      },
+      {
+        "threshold": 0.93,
+        "auto_count": 850,
+        "total_count": 2288,
+        "coverage": 0.3715,
+        "review_count": 1438,
+        "review_rate": 0.6285,
+        "wrong_auto_count": 37,
+        "auto_accuracy": 0.956471
+      },
+      {
+        "threshold": 0.94,
+        "auto_count": 805,
+        "total_count": 2288,
+        "coverage": 0.3518,
+        "review_count": 1483,
+        "review_rate": 0.6482,
+        "wrong_auto_count": 34,
+        "auto_accuracy": 0.957764
+      },
+      {
+        "threshold": 0.95,
+        "auto_count": 748,
+        "total_count": 2288,
+        "coverage": 0.3269,
+        "review_count": 1540,
+        "review_rate": 0.6731,
+        "wrong_auto_count": 28,
+        "auto_accuracy": 0.962567
+      },
+      {
+        "threshold": 0.96,
+        "auto_count": 684,
+        "total_count": 2288,
+        "coverage": 0.299,
+        "review_count": 1604,
+        "review_rate": 0.701,
+        "wrong_auto_count": 22,
+        "auto_accuracy": 0.967836
+      },
+      {
+        "threshold": 0.97,
+        "auto_count": 613,
+        "total_count": 2288,
+        "coverage": 0.2679,
+        "review_count": 1675,
+        "review_rate": 0.7321,
+        "wrong_auto_count": 18,
+        "auto_accuracy": 0.970636
+      },
+      {
+        "threshold": 0.98,
+        "auto_count": 523,
+        "total_count": 2288,
+        "coverage": 0.2286,
+        "review_count": 1765,
+        "review_rate": 0.7714,
+        "wrong_auto_count": 13,
+        "auto_accuracy": 0.975143
+      },
+      {
+        "threshold": 0.99,
+        "auto_count": 376,
+        "total_count": 2288,
+        "coverage": 0.1643,
+        "review_count": 1912,
+        "review_rate": 0.8357,
+        "wrong_auto_count": 7,
+        "auto_accuracy": 0.981383
+      }
+    ]
+  },
+  "predicted_class_table_calibrated": [
+    {
+      "predicted_class": "advertisement",
+      "true_support": 143,
+      "pred_total": 143,
+      "auto_count": 108,
+      "review_count": 35,
+      "coverage": 0.7552,
+      "wrong_auto_count": 4,
+      "auto_accuracy": 0.963
+    },
+    {
+      "predicted_class": "budget",
+      "true_support": 143,
+      "pred_total": 134,
+      "auto_count": 29,
+      "review_count": 105,
+      "coverage": 0.2164,
+      "wrong_auto_count": 3,
+      "auto_accuracy": 0.8966
+    },
+    {
+      "predicted_class": "email",
+      "true_support": 143,
+      "pred_total": 136,
+      "auto_count": 94,
+      "review_count": 42,
+      "coverage": 0.6912,
+      "wrong_auto_count": 2,
+      "auto_accuracy": 0.9787
+    },
+    {
+      "predicted_class": "file folder",
+      "true_support": 143,
+      "pred_total": 159,
+      "auto_count": 120,
+      "review_count": 39,
+      "coverage": 0.7547,
+      "wrong_auto_count": 7,
+      "auto_accuracy": 0.9417
+    },
+    {
+      "predicted_class": "form",
+      "true_support": 143,
+      "pred_total": 198,
+      "auto_count": 46,
+      "review_count": 152,
+      "coverage": 0.2323,
+      "wrong_auto_count": 7,
+      "auto_accuracy": 0.8478
+    },
+    {
+      "predicted_class": "handwritten",
+      "true_support": 143,
+      "pred_total": 154,
+      "auto_count": 97,
+      "review_count": 57,
+      "coverage": 0.6299,
+      "wrong_auto_count": 8,
+      "auto_accuracy": 0.9175
+    },
+    {
+      "predicted_class": "invoice",
+      "true_support": 143,
+      "pred_total": 114,
+      "auto_count": 42,
+      "review_count": 72,
+      "coverage": 0.3684,
+      "wrong_auto_count": 5,
+      "auto_accuracy": 0.881
+    },
+    {
+      "predicted_class": "letter",
+      "true_support": 143,
+      "pred_total": 132,
+      "auto_count": 27,
+      "review_count": 105,
+      "coverage": 0.2045,
+      "wrong_auto_count": 1,
+      "auto_accuracy": 0.963
+    },
+    {
+      "predicted_class": "memo",
+      "true_support": 143,
+      "pred_total": 161,
+      "auto_count": 26,
+      "review_count": 135,
+      "coverage": 0.1615,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "news article",
+      "true_support": 143,
+      "pred_total": 115,
+      "auto_count": 59,
+      "review_count": 56,
+      "coverage": 0.513,
+      "wrong_auto_count": 1,
+      "auto_accuracy": 0.9831
+    },
+    {
+      "predicted_class": "presentation",
+      "true_support": 143,
+      "pred_total": 206,
+      "auto_count": 38,
+      "review_count": 168,
+      "coverage": 0.1845,
+      "wrong_auto_count": 2,
+      "auto_accuracy": 0.9474
+    },
+    {
+      "predicted_class": "questionnaire",
+      "true_support": 143,
+      "pred_total": 87,
+      "auto_count": 24,
+      "review_count": 63,
+      "coverage": 0.2759,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "resume",
+      "true_support": 143,
+      "pred_total": 161,
+      "auto_count": 103,
+      "review_count": 58,
+      "coverage": 0.6398,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "scientific publication",
+      "true_support": 143,
+      "pred_total": 147,
+      "auto_count": 101,
+      "review_count": 46,
+      "coverage": 0.6871,
+      "wrong_auto_count": 8,
+      "auto_accuracy": 0.9208
+    },
+    {
+      "predicted_class": "scientific report",
+      "true_support": 143,
+      "pred_total": 130,
+      "auto_count": 3,
+      "review_count": 127,
+      "coverage": 0.0231,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "specification",
+      "true_support": 143,
+      "pred_total": 111,
+      "auto_count": 53,
+      "review_count": 58,
+      "coverage": 0.4775,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    }
+  ],
+  "predicted_class_table_raw": [
+    {
+      "predicted_class": "advertisement",
+      "true_support": 143,
+      "pred_total": 143,
+      "auto_count": 106,
+      "review_count": 37,
+      "coverage": 0.7413,
+      "wrong_auto_count": 3,
+      "auto_accuracy": 0.9717
+    },
+    {
+      "predicted_class": "budget",
+      "true_support": 143,
+      "pred_total": 134,
+      "auto_count": 26,
+      "review_count": 108,
+      "coverage": 0.194,
+      "wrong_auto_count": 3,
+      "auto_accuracy": 0.8846
+    },
+    {
+      "predicted_class": "email",
+      "true_support": 143,
+      "pred_total": 136,
+      "auto_count": 92,
+      "review_count": 44,
+      "coverage": 0.6765,
+      "wrong_auto_count": 2,
+      "auto_accuracy": 0.9783
+    },
+    {
+      "predicted_class": "file folder",
+      "true_support": 143,
+      "pred_total": 159,
+      "auto_count": 120,
+      "review_count": 39,
+      "coverage": 0.7547,
+      "wrong_auto_count": 7,
+      "auto_accuracy": 0.9417
+    },
+    {
+      "predicted_class": "form",
+      "true_support": 143,
+      "pred_total": 198,
+      "auto_count": 46,
+      "review_count": 152,
+      "coverage": 0.2323,
+      "wrong_auto_count": 7,
+      "auto_accuracy": 0.8478
+    },
+    {
+      "predicted_class": "handwritten",
+      "true_support": 143,
+      "pred_total": 154,
+      "auto_count": 95,
+      "review_count": 59,
+      "coverage": 0.6169,
+      "wrong_auto_count": 8,
+      "auto_accuracy": 0.9158
+    },
+    {
+      "predicted_class": "invoice",
+      "true_support": 143,
+      "pred_total": 114,
+      "auto_count": 40,
+      "review_count": 74,
+      "coverage": 0.3509,
+      "wrong_auto_count": 5,
+      "auto_accuracy": 0.875
+    },
+    {
+      "predicted_class": "letter",
+      "true_support": 143,
+      "pred_total": 132,
+      "auto_count": 26,
+      "review_count": 106,
+      "coverage": 0.197,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "memo",
+      "true_support": 143,
+      "pred_total": 161,
+      "auto_count": 26,
+      "review_count": 135,
+      "coverage": 0.1615,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "news article",
+      "true_support": 143,
+      "pred_total": 115,
+      "auto_count": 59,
+      "review_count": 56,
+      "coverage": 0.513,
+      "wrong_auto_count": 1,
+      "auto_accuracy": 0.9831
+    },
+    {
+      "predicted_class": "presentation",
+      "true_support": 143,
+      "pred_total": 206,
+      "auto_count": 38,
+      "review_count": 168,
+      "coverage": 0.1845,
+      "wrong_auto_count": 2,
+      "auto_accuracy": 0.9474
+    },
+    {
+      "predicted_class": "questionnaire",
+      "true_support": 143,
+      "pred_total": 87,
+      "auto_count": 23,
+      "review_count": 64,
+      "coverage": 0.2644,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "resume",
+      "true_support": 143,
+      "pred_total": 161,
+      "auto_count": 105,
+      "review_count": 56,
+      "coverage": 0.6522,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    },
+    {
+      "predicted_class": "scientific publication",
+      "true_support": 143,
+      "pred_total": 147,
+      "auto_count": 99,
+      "review_count": 48,
+      "coverage": 0.6735,
+      "wrong_auto_count": 8,
+      "auto_accuracy": 0.9192
+    },
+    {
+      "predicted_class": "scientific report",
+      "true_support": 143,
+      "pred_total": 130,
+      "auto_count": 4,
+      "review_count": 126,
+      "coverage": 0.0308,
+      "wrong_auto_count": 1,
+      "auto_accuracy": 0.75
+    },
+    {
+      "predicted_class": "specification",
+      "true_support": 143,
+      "pred_total": 111,
+      "auto_count": 51,
+      "review_count": 60,
+      "coverage": 0.4595,
+      "wrong_auto_count": 0,
+      "auto_accuracy": 1.0
+    }
+  ],
+  "locked_routing_summary": {
+    "decision_split": "val",
+    "threshold": 0.84,
+    "temperature": 1.1639650455321349,
+    "always_review_predicted_classes": [
+      "form",
+      "invoice",
+      "budget"
+    ],
+    "auto_count": 853,
+    "total_count": 2288,
+    "review_count": 1435,
+    "coverage": 0.3728,
+    "wrong_auto_count": 33,
+    "auto_accuracy": 0.9613,
+    "always_review_class_count": 446,
+    "low_confidence_count": 989
+  }
 }
