@@ -1,0 +1,5 @@
+# GPU training dependencies (WSL Ubuntu / RTX 3050).
+# Kept separate from requirements.txt so GitHub Actions CI stays CPU-only and fast.
+# TensorFlow unit tests skip explicitly when TensorFlow is not installed.
+tensorflow[and-cuda]==2.22.1
+keras==3.16.0

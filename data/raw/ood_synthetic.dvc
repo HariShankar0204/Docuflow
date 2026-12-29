@@ -1,0 +1,6 @@
+outs:
+- md5: 646781c315b26d6c771419e011925d02.dir
+  size: 3311355
+  nfiles: 200
+  hash: md5
+  path: ood_synthetic

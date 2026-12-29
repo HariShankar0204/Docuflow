@@ -1,0 +1,6 @@
+outs:
+- md5: af8ba9951b5ab7e93b35777b2f225f63.dir
+  size: 151344972
+  nfiles: 347
+  hash: md5
+  path: sroie_test

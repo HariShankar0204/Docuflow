@@ -1,0 +1,107 @@
+# Phase 2 configuration: CNNs, EfficientNetB0 transfer learning, calibration, and OOD.
+# Rules:
+# - Tune architecture, settings, temperature T, and threshold on `val` ONLY.
+# - Score `test` and OOD ONCE at the end, after `chosen_threshold` is locked by the user.
+# - NEVER load or touch `golden.csv` in Phase 2 (reserved for Phase 4 release gate).
+
+data:
+  data_config: configs/data.yaml
+  expected_manifest_sha256:
+    train: d84cf512fbeab28ab361e1568174a01dd5000f1e678dc7d0b92dd129b8a274f3
+    val: f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd
+    test: 1c4fcb4a1a9216a75af2b2b64ca36a00d05cdae1365ade8ecbf45ee2a4699265
+
+preprocessing:
+  image_size: 224
+  channels: 3
+  # Set to "stretch" or "pad_to_square" for Stage A/B after comparing small CNN variants on val.
+  winner_resize_mode: stretch
+
+augmentation:
+  # Document-safe augmentation only (NO horizontal flip — mirrors text).
+  rotation_factor: 0.015      # ~ +/- 5.4 degrees
+  zoom_factor: 0.05           # +/- 5%
+  brightness_factor: 0.12     # on [0, 255]
+  contrast_factor: 0.15       # on [0, 255]
+
+experiments:
+  small_cnn_stretch:
+    arch: small_cnn
+    resize_mode: stretch
+    batch_size: 32
+    epochs: 25
+    learning_rate: 0.001
+    dropout: 0.3
+    patience: 6
+    seed: 42
+  small_cnn_pad:
+    arch: small_cnn
+    resize_mode: pad_to_square
+    batch_size: 32
+    epochs: 25
+    learning_rate: 0.001
+    dropout: 0.3
+    patience: 6
+    seed: 42
+  effnetb0_stage_a:
+    arch: efficientnet_b0
+    resize_mode: auto_from_winner
+    trainable_backbone: false
+    unfreeze_top_n: 0
+    batch_size: 32
+    epochs: 12
+    learning_rate: 0.001
+    dropout: 0.3
+    patience: 4
+    seed: 42
+  effnetb0_stage_b:
+    arch: efficientnet_b0
+    resize_mode: auto_from_winner
+    trainable_backbone: true
+    unfreeze_top_n: 30
+    init_from_experiment: effnetb0_stage_a
+    batch_size: 16
+    epochs: 15
+    learning_rate: 0.00003
+    dropout: 0.3
+    patience: 5
+    seed: 42
+
+calibration:
+  n_bins: 15
+  thresholds: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+  # Filled ONLY after the user chooses an accuracy target from the val coverage table.
+  chosen_threshold: null
+  chosen_accuracy_target: null
+  chosen_model_experiment: null
+  temperature: null
+
+ood:
+  sroie:
+    source_repo: rth/sroie-2019-v2
+    revision: ede4bd3cd7e687bd5580d0e3f52cda1b4e9bac1c
+    split: test
+    parquet_file: data/test-00000-of-00001.parquet
+    output_dir: data/raw/sroie_test
+    meta_path: data/manifests/sroie_test_meta.json
+    hf_card_license: cc-by-2.0
+    licence_note: >-
+      Derived from ICDAR 2019 SROIE (https://rrc.cvc.uab.es/?ch=13&com=downloads),
+      deduplicated by Losyash/SROIE-datasetv2. Hosts disagree on terms (official portal
+      minimal text, OpenDataLab non-commercial research only, HF mirror cc-by-2.0).
+      Treated as non-commercial research/learning only; never commit or show images.
+  synthetic:
+    count: 200
+    seed: 42
+    image_size: 224
+    output_dir: data/raw/ood_synthetic
+    meta_path: data/manifests/ood_synthetic_meta.json
+
+mlflow:
+  experiment_name: docuflow-phase2-cnn
+
+paths:
+  artifacts_root: data/processed/phase2
+  reports_dir: reports
+  figures_dir: reports/figures
+  review_dir: reports/review
