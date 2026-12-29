@@ -27,4 +27,7 @@ and are linked here from `docs/`.
   - [../reports/phase3_quality_gate_val.md](../reports/phase3_quality_gate_val.md)
   - [../reports/phase3_quality_gate_val.json](../reports/phase3_quality_gate_val.json)
   - Distribution chart: [../reports/figures/phase3_quality_val_dists.png](../reports/figures/phase3_quality_val_dists.png)
-- SROIE `test` field extraction accuracy report will be linked here once generated.
+- SROIE receipt extraction (tuned on `sroie_train` only, scored once on `sroie_test`):
+  - [../reports/phase3_sroie_train_metrics.json](../reports/phase3_sroie_train_metrics.json)
+  - [../reports/phase3_sroie_extraction.md](../reports/phase3_sroie_extraction.md)
+  - [../reports/phase3_sroie_extraction.json](../reports/phase3_sroie_extraction.json)

@@ -1,0 +1,80 @@
+{
+  "split": "test",
+  "source_repo": "rth/sroie-2019-v2",
+  "revision": "ede4bd3cd7e687bd5580d0e3f52cda1b4e9bac1c",
+  "ocr_rules_version": "sroie-tesseract-rules-v1",
+  "psm": 6,
+  "max_side": 2400,
+  "total_receipts": 347,
+  "per_field": {
+    "company": {
+      "support": 347,
+      "found_count": 332,
+      "found_rate": 0.9568,
+      "exact_match_count": 116,
+      "exact_match_rate": 0.3343,
+      "normalized_match_count": 141,
+      "normalized_match_rate": 0.4063,
+      "exact_when_found_rate": 0.3494,
+      "normalized_when_found_rate": 0.4247
+    },
+    "date": {
+      "support": 347,
+      "found_count": 284,
+      "found_rate": 0.8184,
+      "exact_match_count": 225,
+      "exact_match_rate": 0.6484,
+      "normalized_match_count": 266,
+      "normalized_match_rate": 0.7666,
+      "exact_when_found_rate": 0.7923,
+      "normalized_when_found_rate": 0.9366
+    },
+    "address": {
+      "support": 347,
+      "found_count": 326,
+      "found_rate": 0.9395,
+      "exact_match_count": 42,
+      "exact_match_rate": 0.121,
+      "normalized_match_count": 114,
+      "normalized_match_rate": 0.3285,
+      "exact_when_found_rate": 0.1288,
+      "normalized_when_found_rate": 0.3497
+    },
+    "total": {
+      "support": 347,
+      "found_count": 289,
+      "found_rate": 0.8329,
+      "exact_match_count": 192,
+      "exact_match_rate": 0.5533,
+      "normalized_match_count": 230,
+      "normalized_match_rate": 0.6628,
+      "exact_when_found_rate": 0.6644,
+      "normalized_when_found_rate": 0.7958
+    }
+  },
+  "auto_decision_summary": {
+    "auto_count": 238,
+    "auto_rate": 0.6859,
+    "auto_all_4_exact_count": 12,
+    "auto_all_4_exact_rate": 0.0504,
+    "auto_all_4_normalized_count": 47,
+    "auto_all_4_normalized_rate": 0.1975,
+    "auto_with_gate_count": 238,
+    "auto_with_gate_rate": 0.6859,
+    "auto_with_gate_all_4_norm_count": 47,
+    "auto_with_gate_all_4_norm_rate": 0.1975
+  },
+  "quality_gate_info": {
+    "flagged_count": 3,
+    "flagged_rate": 0.0086,
+    "flag_counts": {
+      "blurry": 3
+    }
+  },
+  "ocr_latency_ms": {
+    "mean": 386.8,
+    "p50": 377.6,
+    "p95": 564.8
+  },
+  "created_at_utc": "2026-12-29T15:09:36.114961+00:00"
+}
