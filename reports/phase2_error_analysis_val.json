@@ -1254,5 +1254,11 @@
       "rotated_90": false,
       "note": "Framed multi-column pamphlet/editorial predicted as scientific publication"
     }
+  ],
+  "reviewer": "AI assistant (not human-reviewed)",
+  "review_scope": "High-confidence val errors only (conf >= 0.811: all 48 with conf >= 0.84 plus the next 12 highest-confidence errors; NOT a random sample of all 616 val mistakes).",
+  "review_limitations": [
+    "Labels/categories were assigned visually by the AI assistant, not by a human domain reviewer.",
+    "Only high-confidence errors (top 60 of 616 val mistakes) were inspected; lower-confidence errors likely contain different proportions of layout confusion and blur/noise."
   ]
 }

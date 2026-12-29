@@ -1,0 +1,5 @@
+outs:
+- md5: 0a5b1620bad7b0246fbc6ad5974d6a79
+  size: 41221154
+  hash: md5
+  path: best.keras

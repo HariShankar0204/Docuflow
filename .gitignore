@@ -34,6 +34,11 @@ data/raw/*
 data/processed/*
 !data/processed/*.dvc
 !data/processed/.gitignore
+!data/processed/phase2/
+data/processed/phase2/*
+!data/processed/phase2/effnetb0_stage_b_40ep_320/
+data/processed/phase2/effnetb0_stage_b_40ep_320/*
+!data/processed/phase2/effnetb0_stage_b_40ep_320/*.dvc
 reports/review/
 data/**/*.png
 data/**/*.jpg

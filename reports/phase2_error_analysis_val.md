@@ -2,7 +2,8 @@
 
 - **Total `val` mistakes:** `616 / 2288` (`26.92%`)
 - **All `val` mistakes by locked route (`thr=0.84`, `T=1.163965`, always-review `form, invoice, budget`):** `33` `AUTO`, `171` `REV:always_review_class`, `412` `REV:low_confidence`
-- **Manually inspected sample:** `60` highest-confidence `val` mistakes — **all `48`** with `conf >= 0.84` (`33` `AUTO` + `15` caught by `always_review_class`) plus the next **`12`** highest-confidence mistakes (`0.811`–`0.839`).
+- **Reviewer:** **AI assistant** *(not human-reviewed)*
+- **Inspected sample scope:** **high-confidence `val` errors only** (`60` of `616` total `val` mistakes, `conf >= 0.811`) — **all `48`** with `conf >= 0.84` (`33` `AUTO` + `15` caught by `always_review_class`) plus the next **`12`** highest-confidence mistakes (`0.811`–`0.839`). Not a random sample; lower-confidence error proportions may differ.
 - **Privacy / hygiene:** Visual inspection used temporary thumbnail sheets outside the repo (deleted afterwards). Zero dataset images and zero personal names/ID numbers are stored here.
 
 ## Failure Mode Grouping (60 Inspected High-Confidence `val` Mistakes)
