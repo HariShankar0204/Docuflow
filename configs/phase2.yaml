@@ -9,7 +9,7 @@ data:
   expected_manifest_sha256:
     train: d84cf512fbeab28ab361e1568174a01dd5000f1e678dc7d0b92dd129b8a274f3
     val: f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd
-    test: 1c4fcb4a1a9216a75af2b2b64ca36a00d5cdae1365ade8ecbf45ee2a4699265
+    test: 1c4fcb4a1a9216a75af2b2b64ca36a00d05cdae1365ade8ecbf45ee2a4699265
 
 preprocessing:
   image_size: 224
