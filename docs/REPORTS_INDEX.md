@@ -23,5 +23,8 @@ and are linked here from `docs/`.
   - OOD confidence histogram: [../reports/figures/phase2_ood_confidence_hist.png](../reports/figures/phase2_ood_confidence_hist.png)
 
 ## Phase 3 — Quality Gate, SROIE Extraction & API *(in progress)*
-- Validation quality-gate derivation report will be linked here once generated.
+- Validation quality-gate candidates (`val` only, pending approval):
+  - [../reports/phase3_quality_gate_val.md](../reports/phase3_quality_gate_val.md)
+  - [../reports/phase3_quality_gate_val.json](../reports/phase3_quality_gate_val.json)
+  - Distribution chart: [../reports/figures/phase3_quality_val_dists.png](../reports/figures/phase3_quality_val_dists.png)
 - SROIE `test` field extraction accuracy report will be linked here once generated.

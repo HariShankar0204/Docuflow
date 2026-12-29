@@ -1,0 +1,250 @@
+{
+  "split": "val",
+  "val_manifest_sha256": "f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd",
+  "val_total": 2288,
+  "note_phase2_test_excludes_gate": "Phase 2 test numbers (0.7362 macro-F1, 35.87% coverage, 0.9693 auto-acc) do NOT include this Phase 3 image-quality gate.",
+  "baseline_val_without_quality_gate": {
+    "auto_count": 853,
+    "coverage": 0.3728,
+    "wrong_auto_count": 33,
+    "auto_accuracy": 0.9613,
+    "degraded_or_sparse_auto_error_ids": [
+      "form__000453",
+      "handwritten__000935",
+      "invoice__000646",
+      "letter__000917",
+      "letter__000928",
+      "memo__000444",
+      "presentation__000784",
+      "presentation__001161"
+    ]
+  },
+  "dimension_floor_note": "min_width=200 and min_height=200 are safety floors for tiny/icon uploads; RVL-CDIP val scans are ~713-864x1000 so quantile floors would falsely reject smaller valid phone scans or receipts.",
+  "distributions": {
+    "width": {
+      "min": 611.0,
+      "p0.5": 672.88,
+      "p1": 724.0,
+      "p2": 754.0,
+      "p5": 754.0,
+      "p25": 754.0,
+      "p50": 762.0,
+      "p75": 777.0,
+      "p95": 802.0,
+      "p98": 814.26,
+      "p99": 845.0,
+      "p99.5": 853.695,
+      "max": 949.0
+    },
+    "height": {
+      "min": 1000.0,
+      "p0.5": 1000.0,
+      "p1": 1000.0,
+      "p2": 1000.0,
+      "p5": 1000.0,
+      "p25": 1000.0,
+      "p50": 1000.0,
+      "p75": 1000.0,
+      "p95": 1000.0,
+      "p98": 1000.0,
+      "p99": 1000.0,
+      "p99.5": 1000.0,
+      "max": 1000.0
+    },
+    "blur_laplacian_var": {
+      "min": 75.6338,
+      "p0.5": 208.1685,
+      "p1": 289.6811,
+      "p2": 409.94,
+      "p5": 710.665,
+      "p25": 2916.4635,
+      "p50": 5238.9446,
+      "p75": 8521.9575,
+      "p95": 15352.4493,
+      "p98": 18719.1251,
+      "p99": 21710.8956,
+      "p99.5": 27132.1633,
+      "max": 46975.6992
+    },
+    "brightness_mean": {
+      "min": 26.9514,
+      "p0.5": 74.7427,
+      "p1": 102.2051,
+      "p2": 131.8373,
+      "p5": 193.7818,
+      "p25": 233.4255,
+      "p50": 242.3987,
+      "p75": 247.7635,
+      "p95": 253.0762,
+      "p98": 254.0293,
+      "p99": 254.2947,
+      "p99.5": 254.5132,
+      "max": 254.8137
+    },
+    "brightness_std": {
+      "min": 6.0343,
+      "p0.5": 9.1886,
+      "p1": 11.1891,
+      "p2": 13.0613,
+      "p5": 18.5686,
+      "p25": 35.5834,
+      "p50": 47.3323,
+      "p75": 61.0703,
+      "p95": 97.7456,
+      "p98": 115.3267,
+      "p99": 120.8828,
+      "p99.5": 123.2141,
+      "max": 126.8913
+    },
+    "near_white_ratio": {
+      "min": 0.1025,
+      "p0.5": 0.2482,
+      "p1": 0.2893,
+      "p2": 0.4427,
+      "p5": 0.6507,
+      "p25": 0.8552,
+      "p50": 0.9117,
+      "p75": 0.9488,
+      "p95": 0.9859,
+      "p98": 0.9923,
+      "p99": 0.9943,
+      "p99.5": 0.9964,
+      "max": 0.9987
+    },
+    "near_black_ratio": {
+      "min": 0.0001,
+      "p0.5": 0.0004,
+      "p1": 0.0005,
+      "p2": 0.0007,
+      "p5": 0.0016,
+      "p25": 0.0074,
+      "p50": 0.0168,
+      "p75": 0.034,
+      "p95": 0.1681,
+      "p98": 0.4062,
+      "p99": 0.5354,
+      "p99.5": 0.6926,
+      "max": 0.8918
+    },
+    "ink_ratio": {
+      "min": 0.001,
+      "p0.5": 0.0027,
+      "p1": 0.0041,
+      "p2": 0.0057,
+      "p5": 0.0106,
+      "p25": 0.0404,
+      "p50": 0.0687,
+      "p75": 0.1147,
+      "p95": 0.286,
+      "p98": 0.5335,
+      "p99": 0.6721,
+      "p99.5": 0.7188,
+      "max": 0.896
+    }
+  },
+  "candidates": [
+    {
+      "profile": "conservative_p0.5_p99.5",
+      "bounds": {
+        "min_width": 200,
+        "min_height": 200,
+        "min_blur_laplacian_var": 208.17,
+        "min_brightness_mean": 74.74,
+        "max_brightness_mean": 254.51,
+        "min_brightness_std": 9.19,
+        "max_near_white_ratio": 0.9964,
+        "max_near_black_ratio": 0.6926
+      },
+      "val_flagged_count": 29,
+      "val_total": 2288,
+      "val_flagged_rate": 0.0127,
+      "flag_counts": {
+        "too_dark": 12,
+        "mostly_black": 12,
+        "too_bright": 12,
+        "blurry": 12,
+        "mostly_blank_white": 12,
+        "low_contrast": 12
+      },
+      "auto_correct_pushed_to_review": 18,
+      "auto_wrong_caught": 0,
+      "caught_error_analysis_blank_sparse_ids": [],
+      "caught_error_analysis_blank_sparse_count": 0,
+      "combined_auto_count": 835,
+      "combined_coverage": 0.3649,
+      "combined_wrong_auto_count": 33,
+      "combined_auto_accuracy": 0.9605
+    },
+    {
+      "profile": "balanced_p1_p99",
+      "bounds": {
+        "min_width": 200,
+        "min_height": 200,
+        "min_blur_laplacian_var": 289.68,
+        "min_brightness_mean": 102.21,
+        "max_brightness_mean": 254.29,
+        "min_brightness_std": 11.19,
+        "max_near_white_ratio": 0.9943,
+        "max_near_black_ratio": 0.5354
+      },
+      "val_flagged_count": 54,
+      "val_total": 2288,
+      "val_flagged_rate": 0.0236,
+      "flag_counts": {
+        "too_bright": 24,
+        "too_dark": 23,
+        "mostly_black": 23,
+        "mostly_blank_white": 23,
+        "blurry": 23,
+        "low_contrast": 23
+      },
+      "auto_correct_pushed_to_review": 34,
+      "auto_wrong_caught": 2,
+      "caught_error_analysis_blank_sparse_ids": [
+        "letter__000928",
+        "presentation__001161"
+      ],
+      "caught_error_analysis_blank_sparse_count": 2,
+      "combined_auto_count": 817,
+      "combined_coverage": 0.3571,
+      "combined_wrong_auto_count": 31,
+      "combined_auto_accuracy": 0.9621
+    },
+    {
+      "profile": "strict_p2_p98",
+      "bounds": {
+        "min_width": 200,
+        "min_height": 200,
+        "min_blur_laplacian_var": 409.94,
+        "min_brightness_mean": 131.84,
+        "max_brightness_mean": 254.03,
+        "min_brightness_std": 13.06,
+        "max_near_white_ratio": 0.9923,
+        "max_near_black_ratio": 0.4062
+      },
+      "val_flagged_count": 119,
+      "val_total": 2288,
+      "val_flagged_rate": 0.052,
+      "flag_counts": {
+        "too_dark": 46,
+        "mostly_black": 46,
+        "blurry": 46,
+        "low_contrast": 46,
+        "mostly_blank_white": 46,
+        "too_bright": 45
+      },
+      "auto_correct_pushed_to_review": 80,
+      "auto_wrong_caught": 2,
+      "caught_error_analysis_blank_sparse_ids": [
+        "letter__000928",
+        "presentation__001161"
+      ],
+      "caught_error_analysis_blank_sparse_count": 2,
+      "combined_auto_count": 771,
+      "combined_coverage": 0.337,
+      "combined_wrong_auto_count": 31,
+      "combined_auto_accuracy": 0.9598
+    }
+  ],
+  "status": "unlocked_pending_user_approval"
+}
