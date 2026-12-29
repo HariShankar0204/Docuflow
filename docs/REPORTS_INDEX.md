@@ -23,7 +23,7 @@ and are linked here from `docs/`.
   - OOD confidence histogram: [../reports/figures/phase2_ood_confidence_hist.png](../reports/figures/phase2_ood_confidence_hist.png)
 
 ## Phase 3 — Quality Gate, SROIE Extraction & API *(in progress)*
-- Validation quality-gate candidates (`val` only, pending approval):
+- Validation quality-gate stress test & locked bounds (`conservative_p0.5_p99.5_blur75`, unusable input only):
   - [../reports/phase3_quality_gate_val.md](../reports/phase3_quality_gate_val.md)
   - [../reports/phase3_quality_gate_val.json](../reports/phase3_quality_gate_val.json)
   - Distribution chart: [../reports/figures/phase3_quality_val_dists.png](../reports/figures/phase3_quality_val_dists.png)

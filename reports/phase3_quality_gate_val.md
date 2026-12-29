@@ -1,9 +1,10 @@
-# Phase 3 Image-Quality Gate Candidates (`val` only — UNLOCKED)
+# Phase 3 Image-Quality Gate (`val` only — LOCKED: `conservative_p0.5_p99.5_blur75`)
 
 > **Important:** Phase 2 `test` numbers (`0.7362` macro-F1, `35.87%` coverage, `0.9693` auto-acc) **do NOT include this Phase 3 quality gate.**
 
 - **Split:** `val` only (`2288` images, SHA-256 `f094846e90e0668aba7ed1921a89605257ad17c2a0481fceaab8fe66130832dd`)
-- **Status:** `unlocked_pending_user_approval` (`configs/phase3.yaml` bounds remain `null`)
+- **Status:** `locked` (`conservative_p0.5_p99.5` with `min_blur_laplacian_var: 75.0` for both `/classify` and `/extract`)
+- **Purpose:** Unusable-input guard only; **do NOT claim it improves accuracy.**
 - **Locked Phase 2 `val` baseline (no quality gate):** `853/2288` (`37.28%` coverage, `0.9613` auto-acc, `33` wrong auto)
 - **Error-analysis blank/sparse `AUTO` errors tracked (`val`):** `8` (`['form__000453', 'handwritten__000935', 'invoice__000646', 'letter__000917', 'letter__000928', 'memo__000444', 'presentation__000784', 'presentation__001161']`)
 - **Dimension floor note:** `min_width=200` and `min_height=200` are safety floors rather than `val` quantiles, so smaller valid receipts/scans are not falsely rejected.
@@ -47,3 +48,28 @@
 - **Per-flag counts on `val`:** `{'too_dark': 46, 'mostly_black': 46, 'blurry': 46, 'low_contrast': 46, 'mostly_blank_white': 46, 'too_bright': 45}`
 - **Caught blank/sparse `AUTO` errors:** `['letter__000928', 'presentation__001161']`
 
+
+## Locked Gate & Pre-Lock Stress Test
+
+- **Locked bounds (`configs/phase3.yaml`):** `min_width=200`, `min_height=200`, `min_blur_laplacian_var=75.0`, `min_brightness_mean=74.74`, `max_brightness_mean=254.51`, `min_brightness_std=9.19`, `max_near_white_ratio=0.9964`, `max_near_black_ratio=0.6926`.
+- **Why `min_blur_laplacian_var=75.0` instead of `208.17`:** At `208.17`, `57/626` (`9.1%`) of `sroie_train` receipts were flagged blurry; at `75.0`, only **`3/626` (`0.48%`)** of `sroie_train` were flagged, while **100%** of blurred `val` copies (`r=2, 3, 5, 8`) were still caught.
+- **Full `val` under locked gate:** `27/2288` (`1.18%`) flagged (`too_dark: 12`, `mostly_black: 12`, `too_bright: 12`, `mostly_blank_white: 12`, `low_contrast: 12`, `blurry: 0`).
+- **Reminder:** Phase 2 `test` numbers (`0.7362` macro-F1, `35.87%` coverage, `0.9693` auto-acc) **do NOT include this gate**, and this gate is for unusable input only (not an accuracy improvement claim).
+
+| Stress-Test Slice | Flagged | Rate | Key Note |
+|---|---:|---:|---|
+| `val_clean_100` | 1/100 | 1.0% | `too_bright`, `low_contrast`, `mostly_blank_white` |
+| `val_blur_r2` | 100/100 | 100.0% | `blur max=65.3` (< 75) |
+| `val_blur_r3` | 100/100 | 100.0% | `blur max=11.1` (< 75) |
+| `val_blur_r5` | 100/100 | 100.0% | `blur max=2.7` (< 75) |
+| `val_blur_r8` | 100/100 | 100.0% | `blur max=1.5` (< 75) |
+| `blank_pure_white_255` | 20/20 | 100.0% | `blurry`, `too_bright`, `low_contrast`, `mostly_blank_white` |
+| `blank_near_white_252+-3` | 20/20 | 100.0% | `low_contrast`, `mostly_blank_white` |
+| `blank_solid_gray_200` | 20/20 | 100.0% | `blurry`, `low_contrast` |
+| `val_dark_x0.35` | 22/100 | 22.0% | bright `p50=85.3` (`low_contrast:14, too_dark:7, blurry:7`) |
+| `val_dark_x0.25` | 100/100 | 100.0% | bright `p50=60.4` (`too_dark:100`) |
+| `val_dark_x0.15` | 100/100 | 100.0% | bright `p50=36.4` (`too_dark:100`) |
+| `sroie_train` (626) | 3/626 | 0.48% | `blurry: 3` only (no other flags) |
+
+### Upload Dimension Observation (`sroie_train`)
+- `sroie_train` includes A4 600-DPI scans up to **`4961×7016` (`34.8 MP`; `p95 height=7016`)**, exceeding the initial `max_height=6000` / `max_pixels=25,000,000` limits in `configs/phase3.yaml`. Flagged for user decision before enabling `/extract` HTTP upload checks.

@@ -246,5 +246,123 @@
       "combined_auto_accuracy": 0.9598
     }
   ],
-  "status": "unlocked_pending_user_approval"
+  "status": "locked",
+  "locked_profile": {
+    "name": "conservative_p0.5_p99.5_blur75",
+    "applies_to_endpoints": [
+      "/classify",
+      "/extract"
+    ],
+    "bounds": {
+      "min_width": 200,
+      "min_height": 200,
+      "min_blur_laplacian_var": 75.0,
+      "min_brightness_mean": 74.74,
+      "max_brightness_mean": 254.51,
+      "min_brightness_std": 9.19,
+      "max_near_white_ratio": 0.9964,
+      "max_near_black_ratio": 0.6926
+    },
+    "rationale": "Conservative val p0.5/p99.5 bounds with min_blur_laplacian_var lowered from 208.17 to 75.0 so smooth/clean receipts are not falsely rejected while clearly blurred, blank, and very dark scans are still caught. Gate is for unusable input only; do not claim it improves accuracy.",
+    "full_val_flagged_count": 27,
+    "full_val_total": 2288,
+    "full_val_flagged_rate": 0.0118,
+    "full_val_flag_counts": {
+      "too_dark": 12,
+      "mostly_black": 12,
+      "too_bright": 12,
+      "mostly_blank_white": 12,
+      "low_contrast": 12
+    }
+  },
+  "stress_test_before_lock": [
+    {
+      "slice": "val_clean_100",
+      "flagged": 1,
+      "total": 100,
+      "rate": 0.01,
+      "flags": {
+        "too_bright": 1,
+        "low_contrast": 1,
+        "mostly_blank_white": 1
+      }
+    },
+    {
+      "slice": "val_blur_r2",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "blur_max": 65.3
+    },
+    {
+      "slice": "val_blur_r3",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "blur_max": 11.1
+    },
+    {
+      "slice": "val_blur_r5",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "blur_max": 2.7
+    },
+    {
+      "slice": "val_blur_r8",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "blur_max": 1.5
+    },
+    {
+      "slice": "blank_pure_white_255",
+      "flagged": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    {
+      "slice": "blank_near_white_252+-3",
+      "flagged": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    {
+      "slice": "blank_solid_gray_200",
+      "flagged": 20,
+      "total": 20,
+      "rate": 1.0
+    },
+    {
+      "slice": "val_dark_x0.35",
+      "flagged": 22,
+      "total": 100,
+      "rate": 0.22,
+      "bright_p50": 85.3
+    },
+    {
+      "slice": "val_dark_x0.25",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "bright_p50": 60.4
+    },
+    {
+      "slice": "val_dark_x0.15",
+      "flagged": 100,
+      "total": 100,
+      "rate": 1.0,
+      "bright_p50": 36.4
+    },
+    {
+      "slice": "sroie_train_626",
+      "flagged": 3,
+      "total": 626,
+      "rate": 0.0048,
+      "flags": {
+        "blurry": 3
+      }
+    }
+  ],
+  "sroie_train_dimension_note": "sroie_train contains receipts up to 4961x7016 (34.8 MP; p95 height=7016), exceeding the initial max_height=6000 / max_pixels=25000000 upload limits in configs/phase3.yaml. Confirm whether to raise upload_limits before enabling /extract HTTP upload checks."
 }

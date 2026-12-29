@@ -32,17 +32,29 @@ upload_limits:
     - WEBP
 
 quality_gate:
-  # Derived from `val` ONLY (never `test` or `golden`). Left unlocked until user approval.
-  locked: false
+  # LOCKED (2026-12-29): conservative val p0.5/p99.5 for both /classify and /extract,
+  # except min_blur_laplacian_var=75.0 (chosen after stress-test on damaged val copies
+  # and sroie_train: 100% of blur r2/r3/r5/r8, blank, and dark x0.25/x0.15 flagged;
+  # 3/626 = 0.48% sroie_train flagged vs 57/626 = 9.1% at p0.5=208.17; 27/2288 = 1.18% val).
+  # Purpose: reject unusable input only. Do NOT claim it improves accuracy.
+  # Phase 2 test numbers (0.7362 macro-F1, 35.87% cov, 0.9693 auto-acc) do NOT include this gate.
+  locked: true
+  profile: conservative_p0.5_p99.5_blur75
   derived_from_split: val
-  min_width: null
-  min_height: null
-  min_blur_laplacian_var: null
-  min_brightness_mean: null
-  max_brightness_mean: null
-  min_brightness_std: null
-  max_near_white_ratio: null
-  max_near_black_ratio: null
+  applies_to_endpoints:
+    - /classify
+    - /extract
+  min_width: 200
+  min_height: 200
+  min_blur_laplacian_var: 75.0
+  min_brightness_mean: 74.74
+  max_brightness_mean: 254.51
+  min_brightness_std: 9.19
+  max_near_white_ratio: 0.9964
+  max_near_black_ratio: 0.6926
+  purpose_note: >-
+    Unusable-input guard only; does not claim to improve model accuracy.
+    Phase 2 test metrics exclude this gate.
 
 extract:
   required_fields:

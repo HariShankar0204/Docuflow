@@ -16,6 +16,7 @@ from docuflow.data.quality import (
     evaluate_quality_gate,
     validate_and_decode_image,
 )
+from docuflow.utils.config import load_yaml
 
 DEFAULT_LIMITS = {
     "max_upload_mb": 10.0,
@@ -125,3 +126,19 @@ def test_quality_gate_flags_blank_blurry_tiny_and_skips_null_bounds() -> None:
         "too_narrow",
         "too_short",
     }
+
+
+def test_phase3_config_locks_quality_gate() -> None:
+    cfg = load_yaml("configs/phase3.yaml")
+    qg = cfg["quality_gate"]
+    assert qg["locked"] is True
+    assert qg["derived_from_split"] == "val"
+    assert qg["applies_to_endpoints"] == ["/classify", "/extract"]
+    assert qg["min_width"] == 200
+    assert qg["min_height"] == 200
+    assert qg["min_blur_laplacian_var"] == pytest.approx(75.0)
+    assert qg["min_brightness_mean"] == pytest.approx(74.74)
+    assert qg["max_brightness_mean"] == pytest.approx(254.51)
+    assert qg["min_brightness_std"] == pytest.approx(9.19)
+    assert qg["max_near_white_ratio"] == pytest.approx(0.9964)
+    assert qg["max_near_black_ratio"] == pytest.approx(0.6926)
