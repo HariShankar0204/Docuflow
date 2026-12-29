@@ -27,7 +27,7 @@ and are linked here from `docs/`.
   - [../reports/phase3_quality_gate_val.md](../reports/phase3_quality_gate_val.md)
   - [../reports/phase3_quality_gate_val.json](../reports/phase3_quality_gate_val.json)
   - Distribution chart: [../reports/figures/phase3_quality_val_dists.png](../reports/figures/phase3_quality_val_dists.png)
-- SROIE receipt extraction (tuned on `sroie_train` only, scored once on `sroie_test`):
+- SROIE receipt extraction (tuned on `sroie_train` only, scored once on `sroie_test`; `/extract` always returns `review` / suggestions only):
   - [../reports/phase3_sroie_train_metrics.json](../reports/phase3_sroie_train_metrics.json)
   - [../reports/phase3_sroie_extraction.md](../reports/phase3_sroie_extraction.md)
   - [../reports/phase3_sroie_extraction.json](../reports/phase3_sroie_extraction.json)

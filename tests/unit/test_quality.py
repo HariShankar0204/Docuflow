@@ -142,3 +142,18 @@ def test_phase3_config_locks_quality_gate() -> None:
     assert qg["min_brightness_std"] == pytest.approx(9.19)
     assert qg["max_near_white_ratio"] == pytest.approx(0.9964)
     assert qg["max_near_black_ratio"] == pytest.approx(0.6926)
+
+
+def test_phase3_config_upload_and_extract_policy() -> None:
+    cfg = load_yaml("configs/phase3.yaml")
+    up = cfg["upload_limits"]
+    assert up["max_upload_mb"] == 10
+    assert up["max_width"] == 6000
+    assert up["max_height"] == 8000
+    assert up["max_pixels"] == 40_000_000
+    assert up["reject_multipage_tiff"] is True
+
+    ex = cfg["extract"]
+    assert ex["always_review"] is True
+    assert ex["decision_policy"] == "always_review"
+    assert ex["writes_to_review_queue"] is False

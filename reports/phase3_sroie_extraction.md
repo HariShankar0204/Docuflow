@@ -23,3 +23,9 @@
 - **End-to-end auto (passes quality gate AND all 4 found):** `238/347` (`68.59%`), fully normalized-correct: `47/238` (`19.75%`)
 
 *`/extract` is for receipt images only (separate from `/classify`). Rules were tuned strictly on `sroie_train`.*
+
+## Serving Policy Decision (OCR Rules Unchanged)
+
+- **`/extract` `decision` is ALWAYS `"review"`** — extracted fields are returned as suggestions only.
+- **Reason:** `"auto"` was removed because only **`16.52%` (`76/460`)** of all-4-found `sroie_train` receipts were fully normalized-correct (**`sroie_test`: `19.75%`, `47/238`**).
+- **OCR rules (`sroie-tesseract-rules-v1`) were NOT changed.**
