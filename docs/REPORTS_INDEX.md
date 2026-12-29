@@ -1,0 +1,27 @@
+# Saved Reports Index
+
+Reports live under `reports/` (metrics and counts-only charts; zero dataset images, zero PII)
+and are linked here from `docs/`.
+
+## Phase 1 — Data Quality & Classical Baseline
+- Data quality log: [DATA_QUALITY_LOG.md](DATA_QUALITY_LOG.md)
+- Baseline report (`val` only): [../reports/baseline_val_metrics.json](../reports/baseline_val_metrics.json)
+- Baseline report (`val` only): [../reports/baseline_val_report.md](../reports/baseline_val_report.md)
+
+## Phase 2 — CNNs, Calibration, Error Analysis & Once-Only Holdout
+- Validation calibration & routing rules (`val` only, locked `thr=0.84`, `T=1.163965`, always-review `form`, `invoice`, `budget`):
+  - [../reports/phase2_calibration_val.md](../reports/phase2_calibration_val.md)
+  - [../reports/phase2_calibration_val.json](../reports/phase2_calibration_val.json)
+  - Reliability diagram: [../reports/figures/phase2_reliability_diagram.png](../reports/figures/phase2_reliability_diagram.png)
+- Validation error analysis (**AI assistant review, high-confidence errors only** — `60` of `616` `val` mistakes):
+  - [../reports/phase2_error_analysis_val.md](../reports/phase2_error_analysis_val.md)
+  - [../reports/phase2_error_analysis_val.json](../reports/phase2_error_analysis_val.json)
+- Once-only holdout evaluation (`test`, SROIE OOD, synthetic OOD — **does NOT include the Phase 3 image-quality gate**):
+  - [../reports/phase2_final_test_and_ood.md](../reports/phase2_final_test_and_ood.md)
+  - [../reports/phase2_final_test_and_ood.json](../reports/phase2_final_test_and_ood.json)
+  - Test confusion matrix: [../reports/figures/phase2_final_test_cm.png](../reports/figures/phase2_final_test_cm.png)
+  - OOD confidence histogram: [../reports/figures/phase2_ood_confidence_hist.png](../reports/figures/phase2_ood_confidence_hist.png)
+
+## Phase 3 — Quality Gate, SROIE Extraction & API *(in progress)*
+- Validation quality-gate derivation report will be linked here once generated.
+- SROIE `test` field extraction accuracy report will be linked here once generated.

@@ -1,0 +1,82 @@
+# Phase 3 configuration: SROIE OCR extraction, image-quality gate, FastAPI, Postgres review queue.
+# Rules:
+# - Phase 2 locked model, T=1.163965, threshold=0.84, and always_review_predicted_classes MUST NOT
+#   change (test set has been used).
+# - `/classify` and `/extract` are separate endpoints (RVL-CDIP has no receipt class).
+# - Quality-gate thresholds are derived from `val` ONLY and left null until user approval.
+# - Phase 2 `test` numbers (0.7362 macro-F1, 35.87% coverage, 0.9693 auto-acc) do NOT include
+#   this Phase 3 quality gate.
+
+phase2_config: configs/phase2.yaml
+
+serving:
+  # Local demo binds to localhost only (no login; document as a known limit).
+  host: 127.0.0.1
+  port: 8000
+  model_version: phase2-effnetb0-320-v1
+  ocr_rules_version: sroie-tesseract-rules-v1
+  classifier_model_path: data/processed/phase2/effnetb0_stage_b_40ep_320/best.keras
+  classifier_model_sha256: b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541
+  device: cpu
+
+upload_limits:
+  max_upload_mb: 10
+  max_width: 6000
+  max_height: 6000
+  max_pixels: 25000000
+  reject_multipage_tiff: true
+  allowed_formats:
+    - PNG
+    - JPEG
+    - TIFF
+    - WEBP
+
+quality_gate:
+  # Derived from `val` ONLY (never `test` or `golden`). Left unlocked until user approval.
+  locked: false
+  derived_from_split: val
+  min_width: null
+  min_height: null
+  min_blur_laplacian_var: null
+  min_brightness_mean: null
+  max_brightness_mean: null
+  min_brightness_std: null
+  max_near_white_ratio: null
+  max_near_black_ratio: null
+
+extract:
+  required_fields:
+    - company
+    - date
+    - address
+    - total
+  # /extract returns decision="auto" ONLY when all 4 fields are found (and quality passes).
+  auto_requires_all_fields: true
+  # Only /classify writes to the Postgres review queue.
+  writes_to_review_queue: false
+
+sroie_extraction:
+  source_repo: rth/sroie-2019-v2
+  revision: ede4bd3cd7e687bd5580d0e3f52cda1b4e9bac1c
+  train_parquet_file: data/train-00000-of-00001.parquet
+  test_parquet_file: data/test-00000-of-00001.parquet
+  train_dir: data/raw/sroie_train
+  test_images_dir: data/raw/sroie_test
+  test_labels_dir: data/raw/sroie_test_labels
+  train_meta_path: data/manifests/sroie_train_meta.json
+  test_labels_meta_path: data/manifests/sroie_test_labels_meta.json
+  hf_card_license: cc-by-2.0
+  licence_note: >-
+    Derived from ICDAR 2019 SROIE (https://rrc.cvc.uab.es/?ch=13&com=downloads),
+    deduplicated by Losyash/SROIE-datasetv2. Hosts disagree on terms (official portal
+    minimal text, OpenDataLab non-commercial research only, HF mirror cc-by-2.0).
+    Treated as non-commercial research/learning only; never commit images or receipt text.
+
+database:
+  url_env: DATABASE_URL
+  default_bind_host: 127.0.0.1
+  default_port: 5432
+
+paths:
+  reports_dir: reports
+  figures_dir: reports/figures

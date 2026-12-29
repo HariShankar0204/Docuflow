@@ -20,6 +20,11 @@ dependencies = [
     "pillow==13.0.0",
     "python-dotenv==1.2.5",
     "pyyaml==6.0.5",
+    "httpx==0.29.0",
+    "prometheus-client==0.27.0",
+    "psycopg==3.3.11",
+    "psycopg-binary==3.3.11",
+    "pytesseract==0.3.13",
     "scikit-learn==1.10.0",
 ]
 
