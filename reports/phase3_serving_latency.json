@@ -1,0 +1,46 @@
+{
+  "environment": "WSL Ubuntu 24.04 CPU-only TF + Tesseract 5.3.4 + Postgres 16 (Docker, 127.0.0.1)",
+  "model_version": "phase2-effnetb0-320-v1",
+  "cold_start_to_ready_s": 6.07,
+  "classify_http_cpu": {
+    "count": 30,
+    "mean_ms": 109.1,
+    "p50_ms": 109.0,
+    "p95_ms": 118.7,
+    "max_ms": 127.3
+  },
+  "classify_bench_decisions": {
+    "auto": 13,
+    "review": 17
+  },
+  "classify_bench_reasons": {
+    "always_review_class": 5,
+    "auto": 13,
+    "low_confidence": 12
+  },
+  "extract_http_cpu": {
+    "count": 30,
+    "mean_ms": 590.3,
+    "p50_ms": 507.5,
+    "p95_ms": 1157.9,
+    "max_ms": 1572.3
+  },
+  "proposed_p95_latency_limits_ms": {
+    "classify_cpu_p95_ms": 200,
+    "extract_cpu_p95_ms": 1800,
+    "note": "Proposed after measuring on local CPU (approx 1.5x measured p95); not locked yet."
+  },
+  "e2e_checks_passed": [
+    "GET /health 200",
+    "GET /ready 200 (model_loaded + database_ready)",
+    "POST /classify 400 corrupt, 413 >10MB",
+    "POST /extract 415 multi-page TIFF",
+    "POST /classify blank -> review (low_image_quality)",
+    "POST /extract real SROIE receipt -> always review (suggestions only)",
+    "GET /reviews excludes /extract and auto items",
+    "POST /reviews/{id} 422 invalid label, 200 valid, 409 duplicate",
+    "GET /metrics exposes all 9 Prometheus metric families",
+    "Uvicorn logs free of source_ref strings"
+  ],
+  "created_at_utc": "2026-12-29T15:23:40.811301+00:00"
+}

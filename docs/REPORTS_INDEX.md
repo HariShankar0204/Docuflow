@@ -22,7 +22,7 @@ and are linked here from `docs/`.
   - Test confusion matrix: [../reports/figures/phase2_final_test_cm.png](../reports/figures/phase2_final_test_cm.png)
   - OOD confidence histogram: [../reports/figures/phase2_ood_confidence_hist.png](../reports/figures/phase2_ood_confidence_hist.png)
 
-## Phase 3 — Quality Gate, SROIE Extraction & API *(in progress)*
+## Phase 3 — Quality Gate, SROIE Extraction & API
 - Validation quality-gate stress test & locked bounds (`conservative_p0.5_p99.5_blur75`, unusable input only):
   - [../reports/phase3_quality_gate_val.md](../reports/phase3_quality_gate_val.md)
   - [../reports/phase3_quality_gate_val.json](../reports/phase3_quality_gate_val.json)
@@ -31,3 +31,6 @@ and are linked here from `docs/`.
   - [../reports/phase3_sroie_train_metrics.json](../reports/phase3_sroie_train_metrics.json)
   - [../reports/phase3_sroie_extraction.md](../reports/phase3_sroie_extraction.md)
   - [../reports/phase3_sroie_extraction.json](../reports/phase3_sroie_extraction.json)
+- End-to-end serving verification & CPU latency benchmark (proposed limits, not locked yet):
+  - [../reports/phase3_serving_latency.md](../reports/phase3_serving_latency.md)
+  - [../reports/phase3_serving_latency.json](../reports/phase3_serving_latency.json)
