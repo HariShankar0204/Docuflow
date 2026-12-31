@@ -51,3 +51,6 @@ and are linked here from `docs/`.
 - In-pod `kind` memory, latency & rollout measurements (limits proposed, not locked yet):
   - [../reports/phase4_k8s_measurements.md](../reports/phase4_k8s_measurements.md)
   - [../reports/phase4_k8s_measurements.json](../reports/phase4_k8s_measurements.json)
+- Step 2 LiLT fine-tuning (`SCUT-DLVCLab/lilt-roberta-en-base`, MIT) on `sroie_train_split.csv` (501 receipts, `ppocrv6_small_1600_cls0` OCR output) judged on `sroie_dev_split.csv` (125 receipts): **`FAIL_KEEP_RULES`** (`+9.60 pts` all-4-norm vs `+15.0` bar; `date` `-13.60 pts` vs `-2.0` bar; size `524.29 MB`, e2e CPU `p95 = 2,485.9 ms`, train `21.75 min`).
+  - [../reports/phase3b_lilt_dev.md](../reports/phase3b_lilt_dev.md)
+  - [../reports/phase3b_lilt_dev.json](../reports/phase3b_lilt_dev.json)

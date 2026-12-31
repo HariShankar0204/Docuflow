@@ -7,10 +7,11 @@
 # - opencv-python-headless==5.1.0.95 (Apache-2.0)
 # - pytesseract==0.3.13 (Apache-2.0)
 #
-# Step 2 packages (NOT installed yet; install only after Step 1 dev table sign-off):
-# - torch==2.16.0 (BSD-3/Apache-2.0/MIT)
-# - transformers==5.27.1 (Apache-2.0)
-# - seqeval==1.2.2 (MIT)
+# Step 2 packages (installed in isolated .venv-3b after Step 1b sign-off):
+torch==2.16.0
+transformers==5.27.1
+seqeval==1.2.2
+safetensors==0.8.0
 rapidocr==3.10.1
 onnxruntime==1.32.0
 opencv-python-headless==5.1.0.95

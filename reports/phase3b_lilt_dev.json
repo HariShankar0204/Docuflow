@@ -1,0 +1,266 @@
+{
+  "phase": "3b_step2_lilt_dev",
+  "model_repo": "SCUT-DLVCLab/lilt-roberta-en-base",
+  "model_revision": "96328faae824978e47bd0e8ea09f66b85efda5f5",
+  "model_license": "MIT",
+  "ocr_config": "ppocrv6_small_1600_cls0",
+  "train_count": 501,
+  "dev_count": 125,
+  "seed": 42,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "lr": 5e-05,
+  "epochs_run": 15,
+  "best_epoch": 10,
+  "train_minutes": 21.75,
+  "peak_gpu_vram_mb": 2500.3,
+  "model_size_mb": 524.29,
+  "lilt_plus_ocr_size_mb": 555.45,
+  "bio_alignment_stats": {
+    "train_matched_rates": {
+      "company": 0.994,
+      "date": 0.9042,
+      "address": 0.988,
+      "total": 0.99
+    },
+    "train_truncated": 3,
+    "dev_truncated": 2
+  },
+  "rules_baseline_dev": {
+    "total_receipts": 125,
+    "per_field": {
+      "company": {
+        "support": 125,
+        "found_count": 124,
+        "found_rate": 0.992,
+        "norm_count": 79,
+        "norm_rate": 0.632
+      },
+      "date": {
+        "support": 125,
+        "found_count": 114,
+        "found_rate": 0.912,
+        "norm_count": 112,
+        "norm_rate": 0.896
+      },
+      "address": {
+        "support": 125,
+        "found_count": 125,
+        "found_rate": 1.0,
+        "norm_count": 61,
+        "norm_rate": 0.488
+      },
+      "total": {
+        "support": 125,
+        "found_count": 119,
+        "found_rate": 0.952,
+        "norm_count": 99,
+        "norm_rate": 0.792
+      }
+    },
+    "all_4_found_count": 108,
+    "all_4_found_rate": 0.864,
+    "all_4_norm_count": 36,
+    "all_4_norm_rate": 0.288,
+    "all_4_norm_of_found_count": 36,
+    "all_4_norm_of_found_rate": 0.3333
+  },
+  "lilt_dev": {
+    "total_receipts": 125,
+    "seqeval_entity_f1": 0.9115,
+    "per_field": {
+      "company": {
+        "support": 125,
+        "found_count": 125,
+        "found_rate": 1.0,
+        "exact_count": 79,
+        "exact_rate": 0.632,
+        "norm_count": 90,
+        "norm_rate": 0.72
+      },
+      "date": {
+        "support": 125,
+        "found_count": 110,
+        "found_rate": 0.88,
+        "exact_count": 89,
+        "exact_rate": 0.712,
+        "norm_count": 95,
+        "norm_rate": 0.76
+      },
+      "address": {
+        "support": 125,
+        "found_count": 125,
+        "found_rate": 1.0,
+        "exact_count": 36,
+        "exact_rate": 0.288,
+        "norm_count": 71,
+        "norm_rate": 0.568
+      },
+      "total": {
+        "support": 125,
+        "found_count": 115,
+        "found_rate": 0.92,
+        "exact_count": 100,
+        "exact_rate": 0.8,
+        "norm_count": 105,
+        "norm_rate": 0.84
+      }
+    },
+    "all_4_found_count": 102,
+    "all_4_found_rate": 0.816,
+    "all_4_exact_count": 22,
+    "all_4_exact_rate": 0.176,
+    "all_4_norm_count": 48,
+    "all_4_norm_rate": 0.384,
+    "all_4_norm_of_found_count": 48,
+    "all_4_norm_of_found_rate": 0.4706
+  },
+  "field_deltas_pts": {
+    "company": 8.8,
+    "date": -13.6,
+    "address": 8.0,
+    "total": 4.8
+  },
+  "all_4_norm_gain_pts": 9.6,
+  "latency_cpu_ms": {
+    "lilt_only_125": {
+      "mean": 687.2,
+      "p50": 687.8,
+      "p95": 724.7
+    },
+    "ocr_cached_125": {
+      "mean": 1292.4,
+      "p50": 1261.0,
+      "p95": 1764.9
+    },
+    "paired_sum_e2e_125": {
+      "mean": 1979.7,
+      "p50": 1949.3,
+      "p95": 2485.9
+    },
+    "live_e2e_30": {
+      "mean": 2220.3,
+      "p50": 2178.2,
+      "p95": 2772.3
+    }
+  },
+  "bar_checks": {
+    "all_4_gain_pass": false,
+    "single_field_pass": false,
+    "worst_field": "date",
+    "worst_field_delta_pts": -13.6,
+    "model_size_pass": true,
+    "cpu_p95_pass": true,
+    "train_time_pass": true
+  },
+  "overall_verdict": "FAIL_KEEP_RULES",
+  "old_rules_dev_bias": "The old rules (sroie-tesseract-rules-v1) were tuned on all 626 sroie_train receipts, including dev, so dev favours them.",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9562,
+      "dev_seqeval_f1": 0.638,
+      "dev_all_4_norm_rate": 0.0,
+      "elapsed_s": 95.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0892,
+      "dev_seqeval_f1": 0.8162,
+      "dev_all_4_norm_rate": 0.208,
+      "elapsed_s": 182.7
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0523,
+      "dev_seqeval_f1": 0.8758,
+      "dev_all_4_norm_rate": 0.344,
+      "elapsed_s": 270.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0357,
+      "dev_seqeval_f1": 0.8711,
+      "dev_all_4_norm_rate": 0.376,
+      "elapsed_s": 357.3
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0278,
+      "dev_seqeval_f1": 0.8945,
+      "dev_all_4_norm_rate": 0.384,
+      "elapsed_s": 443.7
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0195,
+      "dev_seqeval_f1": 0.8916,
+      "dev_all_4_norm_rate": 0.344,
+      "elapsed_s": 532.3
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0142,
+      "dev_seqeval_f1": 0.8931,
+      "dev_all_4_norm_rate": 0.376,
+      "elapsed_s": 617.4
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.013,
+      "dev_seqeval_f1": 0.8963,
+      "dev_all_4_norm_rate": 0.36,
+      "elapsed_s": 703.2
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0116,
+      "dev_seqeval_f1": 0.8925,
+      "dev_all_4_norm_rate": 0.376,
+      "elapsed_s": 788.2
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0078,
+      "dev_seqeval_f1": 0.9115,
+      "dev_all_4_norm_rate": 0.384,
+      "elapsed_s": 871.7
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0072,
+      "dev_seqeval_f1": 0.903,
+      "dev_all_4_norm_rate": 0.392,
+      "elapsed_s": 960.1
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0058,
+      "dev_seqeval_f1": 0.8984,
+      "dev_all_4_norm_rate": 0.408,
+      "elapsed_s": 1046.5
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0046,
+      "dev_seqeval_f1": 0.911,
+      "dev_all_4_norm_rate": 0.408,
+      "elapsed_s": 1132.5
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0042,
+      "dev_seqeval_f1": 0.8943,
+      "dev_all_4_norm_rate": 0.408,
+      "elapsed_s": 1218.7
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0035,
+      "dev_seqeval_f1": 0.9015,
+      "dev_all_4_norm_rate": 0.4,
+      "elapsed_s": 1304.9
+    }
+  ],
+  "created_at_utc": "2026-12-31T08:13:56.876870+00:00"
+}
