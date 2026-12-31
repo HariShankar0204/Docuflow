@@ -42,3 +42,12 @@ and are linked here from `docs/`.
 - Step 1b bounded `PP-OCRv6` speed/accuracy sweep on `sroie_dev_split.csv` (`small`/`tiny` × `2400`/`1600` × `use_cls` on/off; strict `+5.0 pt` bar AND CPU `p95 < 2,500 ms`; winner `ppocrv6_small_1600_cls0` at `+19.00 pts`, `p95 = 1,764.9 ms`):
   - [../reports/phase3b_ocr_speed_sweep_dev.md](../reports/phase3b_ocr_speed_sweep_dev.md)
   - [../reports/phase3b_ocr_speed_sweep_dev.json](../reports/phase3b_ocr_speed_sweep_dev.json)
+
+## Phase 4 — Local MLflow Registry, Golden CI Gate, Docker & `kind`
+- Golden baseline (`docuflow-classifier` `v1` `@champion`, `macro-F1 = 0.7521`, first scoring on frozen `golden.csv`) and deliberate worse-candidate local proof (`v2` 1-epoch `small_cnn`, `macro-F1 = 0.0075`, blocked locally and in GitHub Actions PR `#1` run `52921056039`). **Trust boundary:** CI trusts local prediction scoring and verifies hashes, IDs, and recomputed F1.
+  - [../reports/golden/champion_baseline_golden.json](../reports/golden/champion_baseline_golden.json)
+  - [../reports/golden/champion_predictions.json](../reports/golden/champion_predictions.json)
+  - [../reports/golden/worse_candidate_gate_failure_local.json](../reports/golden/worse_candidate_gate_failure_local.json)
+- In-pod `kind` memory, latency & rollout measurements (limits proposed, not locked yet):
+  - [../reports/phase4_k8s_measurements.md](../reports/phase4_k8s_measurements.md)
+  - [../reports/phase4_k8s_measurements.json](../reports/phase4_k8s_measurements.json)

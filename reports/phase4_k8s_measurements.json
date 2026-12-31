@@ -1,0 +1,149 @@
+{
+  "image_sizes": "docuflow-api:m1=2.94GB\ndocuflow-api:ci-no-model=2.86GB",
+  "cold_start_both_replicas_s_from_deploy": 10,
+  "ready_body": {
+    "status": "ready",
+    "model_loaded": true,
+    "database_ready": true,
+    "model_version": "phase2-effnetb0-320-v1"
+  },
+  "idle_api_pods_mb": {
+    "docuflow-api-d7cf7cdd6-2xgvx": {
+      "cgroup_current_mb": 616.3,
+      "cgroup_peak_mb": 666.9,
+      "pid1_rss_mb": 726.4
+    },
+    "docuflow-api-d7cf7cdd6-5zb52": {
+      "cgroup_current_mb": 431.4,
+      "cgroup_peak_mb": 459.3,
+      "pid1_rss_mb": 730.3
+    }
+  },
+  "idle_postgres_pod_mb": {
+    "docuflow-postgres-9cdbb4fb5-zqfsx": {
+      "cgroup_current_mb": 39.3,
+      "cgroup_peak_mb": 84.4,
+      "pid1_rss_mb": 26.2
+    }
+  },
+  "idle_docker_stat": "docuflow-control-plane mem=2.775GiB / 7.594GiB cpu=14.13%",
+  "idle_host_free_m": "total        used        free      shared  buff/cache   available\nMem:            7775        3445         643          67        4045        4330\nSwap:           2048         143        1904",
+  "classify_seq_30": {
+    "statuses": {
+      "200": 30
+    },
+    "model_versions": [
+      "phase2-effnetb0-320-v1"
+    ],
+    "latency_ms": {
+      "mean": 211.5,
+      "p50": 117.1,
+      "p95": 135.2,
+      "max": 2923.5
+    }
+  },
+  "post_classify_api_pods_mb": {
+    "docuflow-api-d7cf7cdd6-2xgvx": {
+      "cgroup_current_mb": 864.4,
+      "cgroup_peak_mb": 941.9,
+      "pid1_rss_mb": 1016.3
+    },
+    "docuflow-api-d7cf7cdd6-5zb52": {
+      "cgroup_current_mb": 431.6,
+      "cgroup_peak_mb": 459.3,
+      "pid1_rss_mb": 730.3
+    }
+  },
+  "extract_seq_15": {
+    "statuses": {
+      "200": 15
+    },
+    "decisions": [
+      "review"
+    ],
+    "latency_ms": {
+      "mean": 445.2,
+      "p50": 435.1,
+      "p95": 751.4,
+      "max": 825.4
+    }
+  },
+  "post_extract_api_pods_mb": {
+    "docuflow-api-d7cf7cdd6-2xgvx": {
+      "cgroup_current_mb": 870.2,
+      "cgroup_peak_mb": 941.9,
+      "pid1_rss_mb": 1010.7
+    },
+    "docuflow-api-d7cf7cdd6-5zb52": {
+      "cgroup_current_mb": 432.1,
+      "cgroup_peak_mb": 459.3,
+      "pid1_rss_mb": 730.3
+    }
+  },
+  "concurrent_4w_mixed_20": {
+    "errors": 0,
+    "classify_latency_ms": {
+      "mean": 464.4,
+      "p50": 458.5,
+      "p95": 707.6,
+      "max": 1090.7
+    },
+    "extract_latency_ms": {
+      "mean": 883.9,
+      "p50": 771.5,
+      "p95": 1373.4,
+      "max": 1475.7
+    }
+  },
+  "post_concurrent_api_pods_mb": {
+    "docuflow-api-d7cf7cdd6-2xgvx": {
+      "cgroup_current_mb": 876.6,
+      "cgroup_peak_mb": 941.9,
+      "pid1_rss_mb": 1017.1
+    },
+    "docuflow-api-d7cf7cdd6-5zb52": {
+      "cgroup_current_mb": 431.6,
+      "cgroup_peak_mb": 459.3,
+      "pid1_rss_mb": 730.3
+    }
+  },
+  "post_concurrent_docker_stat": "docuflow-control-plane mem=3.045GiB / 7.594GiB cpu=14.34%",
+  "post_concurrent_host_free_m": "total        used        free      shared  buff/cache   available\nMem:            7775        3896         150          67        4087        3879\nSwap:           2048         143        1904",
+  "shared_review_queue_pending_seen_svc": 18,
+  "shared_review_queue_pending_per_pod": {
+    "docuflow-api-d7cf7cdd6-2xgvx": 18,
+    "docuflow-api-d7cf7cdd6-5zb52": 18
+  },
+  "rolling_update_test": {
+    "duration_s": 19.0,
+    "service_ready_ok": 120,
+    "service_ready_fail": 0,
+    "max_api_pods_during_surge": 4,
+    "max_combined_api_cgroup_current_mb": 1849.7,
+    "docker_stat_at_surge_peak": "docuflow-control-plane mem=3.012GiB / 7.594GiB cpu=193.50%",
+    "post_rollout_api_pods_mb": {
+      "docuflow-api-76b87f87b4-hnzk6": {
+        "cgroup_current_mb": 413.5,
+        "cgroup_peak_mb": 442.1,
+        "pid1_rss_mb": 731.6
+      },
+      "docuflow-api-76b87f87b4-l4dbd": {
+        "cgroup_current_mb": 398.1,
+        "cgroup_peak_mb": 425.2,
+        "pid1_rss_mb": 731.4
+      },
+      "docuflow-api-d7cf7cdd6-5zb52": {
+        "cgroup_current_mb": 428.6,
+        "cgroup_peak_mb": 459.3,
+        "pid1_rss_mb": 730.2
+      }
+    },
+    "post_rollout_host_free_m": "total        used        free      shared  buff/cache   available\nMem:            7775        3835         540          65        3736        3940\nSwap:           2048         150        1897"
+  },
+  "pod_delete_survival_test": {
+    "deleted_pod": "docuflow-api-76b87f87b4-hnzk6",
+    "service_ready_ok": 49,
+    "service_ready_fail": 0
+  },
+  "limits_locked": false
+}
