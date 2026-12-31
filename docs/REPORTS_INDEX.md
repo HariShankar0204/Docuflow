@@ -34,3 +34,8 @@ and are linked here from `docs/`.
 - End-to-end serving verification & CPU latency benchmark (proposed limits, not locked yet):
   - [../reports/phase3_serving_latency.md](../reports/phase3_serving_latency.md)
   - [../reports/phase3_serving_latency.json](../reports/phase3_serving_latency.json)
+
+## Phase 3b — OCR Comparison (`dev` Only) & Layout-Aware Extraction
+- Step 1 OCR comparison on `sroie_dev_split.csv` (`125` receipts, strict `+5.0 pt` weighted exact-alnum bar, no 3-of-4 route; `rapidocr_ppocr` passed at `+18.00 pts`, CPU `p95 = 3,206.2 ms` exceeds `2,500 ms` preference & Step 2 `3,000 ms` end-to-end bar):
+  - [../reports/phase3b_ocr_comparison_dev.md](../reports/phase3b_ocr_comparison_dev.md)
+  - [../reports/phase3b_ocr_comparison_dev.json](../reports/phase3b_ocr_comparison_dev.json)

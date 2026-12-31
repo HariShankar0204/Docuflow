@@ -1,0 +1,253 @@
+{
+  "phase": "3b_step1_ocr_comparison",
+  "split": "dev",
+  "dev_count": 125,
+  "dev_manifest_sha256": "f6cbfadee0ccc4ea7d8a4ad6fa42d74a7c8ea6b1a565b582d8e68f8403b2c39a",
+  "engine_order": [
+    "tesseract_raw",
+    "tesseract_cleanup",
+    "rapidocr_ppocr"
+  ],
+  "max_side": 2400,
+  "tesseract_psm": 6,
+  "preferred_cpu_p95_ms": 2500.0,
+  "winner_decision": {
+    "baseline_engine": "tesseract_raw",
+    "min_gain_pts": 5.0,
+    "allow_three_of_four_route": false,
+    "best_alternative": "rapidocr_ppocr",
+    "best_alternative_gain_pts": 18.0,
+    "bar_passed": true,
+    "selected_engine": "rapidocr_ppocr",
+    "candidates": {
+      "tesseract_raw": {
+        "weighted_exact_alnum_rate": 0.726,
+        "gain_vs_tesseract_raw_pts": 0.0,
+        "passes_bar": false
+      },
+      "tesseract_cleanup": {
+        "weighted_exact_alnum_rate": 0.522,
+        "gain_vs_tesseract_raw_pts": -20.4,
+        "passes_bar": false
+      },
+      "rapidocr_ppocr": {
+        "weighted_exact_alnum_rate": 0.906,
+        "gain_vs_tesseract_raw_pts": 18.0,
+        "passes_bar": true
+      }
+    }
+  },
+  "engines": {
+    "tesseract_raw": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 363,
+      "weighted_exact_alnum_rate": 0.726,
+      "weighted_normalized_presence_hits": 337,
+      "weighted_normalized_presence_rate": 0.674,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 77,
+          "exact_alnum_rate": 0.616,
+          "normalized_presence_hits": 74,
+          "normalized_presence_rate": 0.592,
+          "unchanged_rules_norm_hits": 55,
+          "unchanged_rules_norm_rate": 0.44
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 106,
+          "exact_alnum_rate": 0.848,
+          "normalized_presence_hits": 106,
+          "normalized_presence_rate": 0.848,
+          "unchanged_rules_norm_hits": 103,
+          "unchanged_rules_norm_rate": 0.824
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 70,
+          "exact_alnum_rate": 0.56,
+          "normalized_presence_hits": 48,
+          "normalized_presence_rate": 0.384,
+          "unchanged_rules_norm_hits": 36,
+          "unchanged_rules_norm_rate": 0.288
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 110,
+          "exact_alnum_rate": 0.88,
+          "normalized_presence_hits": 109,
+          "normalized_presence_rate": 0.872,
+          "unchanged_rules_norm_hits": 78,
+          "unchanged_rules_norm_rate": 0.624
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 92,
+        "all_4_found_rate": 0.736,
+        "all_4_norm_of_found_count": 17,
+        "all_4_norm_of_found_rate": 0.1848,
+        "all_4_norm_of_all_dev_rate": 0.136
+      },
+      "latency_ms": {
+        "mean": 428.1,
+        "p50": 414.2,
+        "p95": 677.3
+      },
+      "engine_init_ms": 0.0
+    },
+    "tesseract_cleanup": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 261,
+      "weighted_exact_alnum_rate": 0.522,
+      "weighted_normalized_presence_hits": 235,
+      "weighted_normalized_presence_rate": 0.47,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 45,
+          "exact_alnum_rate": 0.36,
+          "normalized_presence_hits": 42,
+          "normalized_presence_rate": 0.336,
+          "unchanged_rules_norm_hits": 33,
+          "unchanged_rules_norm_rate": 0.264
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 82,
+          "exact_alnum_rate": 0.656,
+          "normalized_presence_hits": 78,
+          "normalized_presence_rate": 0.624,
+          "unchanged_rules_norm_hits": 77,
+          "unchanged_rules_norm_rate": 0.616
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 40,
+          "exact_alnum_rate": 0.32,
+          "normalized_presence_hits": 24,
+          "normalized_presence_rate": 0.192,
+          "unchanged_rules_norm_hits": 20,
+          "unchanged_rules_norm_rate": 0.16
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 94,
+          "exact_alnum_rate": 0.752,
+          "normalized_presence_hits": 91,
+          "normalized_presence_rate": 0.728,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 70,
+        "all_4_found_rate": 0.56,
+        "all_4_norm_of_found_count": 3,
+        "all_4_norm_of_found_rate": 0.0429,
+        "all_4_norm_of_all_dev_rate": 0.024
+      },
+      "latency_ms": {
+        "mean": 398.0,
+        "p50": 382.5,
+        "p95": 604.2
+      },
+      "engine_init_ms": 0.0
+    },
+    "rapidocr_ppocr": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 453,
+      "weighted_exact_alnum_rate": 0.906,
+      "weighted_normalized_presence_hits": 408,
+      "weighted_normalized_presence_rate": 0.816,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 113,
+          "exact_alnum_rate": 0.904,
+          "normalized_presence_hits": 95,
+          "normalized_presence_rate": 0.76,
+          "unchanged_rules_norm_hits": 82,
+          "unchanged_rules_norm_rate": 0.656
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 125,
+          "exact_alnum_rate": 1.0,
+          "normalized_presence_hits": 114,
+          "normalized_presence_rate": 0.912,
+          "unchanged_rules_norm_hits": 112,
+          "unchanged_rules_norm_rate": 0.896
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 93,
+          "exact_alnum_rate": 0.744,
+          "normalized_presence_hits": 76,
+          "normalized_presence_rate": 0.608,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 123,
+          "normalized_presence_rate": 0.984,
+          "unchanged_rules_norm_hits": 98,
+          "unchanged_rules_norm_rate": 0.784
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 107,
+        "all_4_found_rate": 0.856,
+        "all_4_norm_of_found_count": 36,
+        "all_4_norm_of_found_rate": 0.3364,
+        "all_4_norm_of_all_dev_rate": 0.288
+      },
+      "latency_ms": {
+        "mean": 2143.0,
+        "p50": 2056.6,
+        "p95": 3206.2
+      },
+      "engine_init_ms": 11.2
+    }
+  },
+  "old_rules_dev_bias": "The old rules (sroie-tesseract-rules-v1) were tuned on all 626 sroie_train receipts, including dev, so dev favours them.",
+  "packages_verified_utc": "2026-12-31",
+  "package_info": {
+    "rapidocr": {
+      "version": "3.10.1",
+      "uploaded": "2026-12-08",
+      "license": "Apache-2.0",
+      "bundled_models": [
+        "PP-OCRv6_det_small.onnx (9.93 MB)",
+        "PP-OCRv6_rec_small.onnx (21.23 MB)",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx (0.59 MB)"
+      ],
+      "bundled_models_total_mb": 31.75,
+      "model_license": "Apache-2.0",
+      "note": "Replaces superseded rapidocr-onnxruntime==1.4.4 (last uploaded 2025-01-17)."
+    },
+    "onnxruntime": {
+      "version": "1.32.0",
+      "uploaded": "2026-11-13",
+      "license": "MIT"
+    },
+    "opencv_python_headless": {
+      "version": "5.1.0.95",
+      "uploaded": "2026-11-17",
+      "license": "Apache-2.0"
+    },
+    "pytesseract": {
+      "version": "0.3.13",
+      "uploaded": "2024-08-16",
+      "license": "Apache-2.0",
+      "system_binary": "tesseract 5.3.4"
+    }
+  },
+  "created_at_utc": "2026-12-31T06:30:31.822545+00:00"
+}
