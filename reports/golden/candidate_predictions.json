@@ -1,0 +1,3223 @@
+{
+  "schema_version": 1,
+  "role": "candidate",
+  "model_name": "docuflow-classifier",
+  "registry_version": 2,
+  "model_version": "phase4-worse-candidate-1ep-v2",
+  "mlflow_run_id": "7908dd8c460d44309302da024fd202e2",
+  "model_sha256": "a8d1314ff6e86d55f492cfc68eef1be14338ba653e1fdeb415e39f6d00779b92",
+  "image_size": 128,
+  "git_commit": "6e52d69de72f90fec68418db56aa46910de9175a",
+  "golden_csv_sha256": "c11f3e6eeca0d40b7f1e3063613d39c348da3784dfc6ffad6b80c0ff81a08093",
+  "total_predictions": 800,
+  "device": "cpu",
+  "latency_ms": {
+    "mean": 45.42,
+    "p50": 45.02,
+    "p95": 50.59
+  },
+  "trust_boundary_note": "CI cannot access the model weights or raw golden images. It validates prediction schema, 800-ID coverage, and SHA-256 hashes, and recomputes macro-F1 and per-class F1 directly from data/manifests/golden.csv. Therefore CI trusts that the local script actually generated the predictions using the claimed model_sha256.",
+  "scored_at_utc": "2026-12-31T07:02:46.569403+00:00",
+  "predictions": [
+    {
+      "sample_id": "advertisement__000015",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000025",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000057",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000066",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000077",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000098",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000109",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000183",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000184",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000203",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000213",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000233",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000237",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000283",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000312",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000317",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000337",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000346",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "advertisement__000394",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000484",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000524",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000598",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000640",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000642",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000657",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000662",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000678",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000699",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000736",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000756",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000775",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000793",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000809",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000823",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000827",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000840",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000841",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "advertisement__000850",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000908",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000909",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000957",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__000959",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001051",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001063",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001071",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001073",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001095",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001110",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001145",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "advertisement__001199",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000004",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000024",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000043",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000075",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000077",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000083",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000089",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000092",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000122",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000124",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000146",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000182",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000238",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000284",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000292",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000407",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000416",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000444",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000454",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000485",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000488",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000493",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000507",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000638",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000677",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000686",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000702",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000821",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000842",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000852",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000866",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000893",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000923",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000935",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000937",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000953",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__000961",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001018",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001037",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001048",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001055",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001059",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001082",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001085",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001096",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001113",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001140",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001146",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001148",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "budget__001169",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000024",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000030",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000031",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000048",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000058",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000108",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000112",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000113",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000147",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000151",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000171",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000199",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000204",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000209",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000210",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000218",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000231",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000233",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000294",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000379",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000417",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000437",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000454",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000459",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000466",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000485",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000521",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000523",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000555",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000602",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000661",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000703",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000787",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000789",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000808",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000850",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000853",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000867",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000877",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000909",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000917",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000985",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__000998",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001040",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001137",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001156",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001162",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001169",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001179",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "email__001198",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000029",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "file_folder__000063",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000084",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "file_folder__000086",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000101",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000103",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000115",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000172",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000195",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "file_folder__000203",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000226",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000273",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000312",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000381",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000385",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000386",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000428",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000429",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "file_folder__000516",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000545",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000562",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000612",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "file_folder__000628",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000631",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000667",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000674",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000685",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "file_folder__000704",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000713",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000745",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000748",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000834",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000867",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000893",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000895",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000901",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000908",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000927",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000972",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__000993",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001042",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001069",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001078",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001089",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "file_folder__001143",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001152",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001153",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001162",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001173",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "file_folder__001194",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000045",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000065",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000075",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000110",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000119",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000134",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000153",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000185",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000204",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000231",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000290",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000302",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000336",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000343",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000367",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000372",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000388",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000418",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000427",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000434",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000463",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000468",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000485",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000500",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000515",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000538",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000562",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000573",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000584",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000596",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000601",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000608",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000667",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000684",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000710",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000806",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000857",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000884",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000967",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000974",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__000975",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001004",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001020",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001039",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001041",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001044",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001100",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001133",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001146",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "form__001168",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000028",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000050",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000058",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000071",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000094",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000105",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000128",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000173",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000188",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000196",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000258",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000296",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000337",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000429",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000452",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000502",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000504",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000509",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000517",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000548",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000553",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000565",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000579",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000587",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000650",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000655",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000684",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000692",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000696",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000700",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000708",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000750",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000766",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000772",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000785",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000801",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000829",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000905",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000914",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000921",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000938",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "handwritten__000947",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000959",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000963",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__000991",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__001079",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__001099",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__001152",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__001165",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "handwritten__001166",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000029",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000047",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000050",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000074",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000107",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000127",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000184",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000224",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000257",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000343",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000366",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000370",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000372",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000380",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000400",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000425",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000438",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000495",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000531",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000536",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000614",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "invoice__000617",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000622",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000664",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000691",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000744",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000752",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000778",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000782",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000795",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000828",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000865",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000868",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000879",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000916",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000924",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000928",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__000990",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001053",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001059",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001100",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001118",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001121",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001133",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001140",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001145",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001157",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001172",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001177",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "invoice__001180",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000001",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000009",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000027",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000039",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000041",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000096",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000098",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000144",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000149",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000174",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000192",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000197",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000216",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000217",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000225",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000299",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000334",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000337",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000378",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000392",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000490",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000522",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000551",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000596",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000606",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000628",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000650",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000692",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000775",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000782",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000822",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000885",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000896",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000903",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000962",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000983",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__000984",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001003",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001015",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001036",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001068",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001075",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001078",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001083",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001093",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001106",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001131",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001140",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001164",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "letter__001196",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000000",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000005",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000019",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000045",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000094",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000098",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000109",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000114",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000144",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000150",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000152",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000184",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000195",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000203",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000204",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000297",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000338",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000355",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000388",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000397",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000398",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000474",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000516",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000533",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000554",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000573",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000619",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000690",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000691",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000702",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000751",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000753",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000790",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000798",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000806",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000826",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000853",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000856",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000912",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000924",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000949",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__000995",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001019",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001025",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001034",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001049",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001095",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001142",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001150",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "memo__001156",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000013",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000027",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000079",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000095",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000117",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000179",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000186",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000197",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000204",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000294",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000298",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000299",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000309",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000318",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000357",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000409",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000410",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000417",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000419",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000481",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000482",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000491",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000500",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000513",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000546",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000552",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000598",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000623",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000649",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000658",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000659",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000670",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000703",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000708",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000735",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000739",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000766",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000785",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000813",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000862",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000901",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000919",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__000981",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001018",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001020",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001028",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001046",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001128",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001194",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "news_article__001197",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000020",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000036",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000057",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000070",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000074",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000087",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000093",
+      "predicted_label": "email"
+    },
+    {
+      "sample_id": "presentation__000136",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000146",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000180",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000185",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000217",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000289",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000303",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000310",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000317",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000325",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000415",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000421",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000440",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000488",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000504",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000510",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000521",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000529",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000549",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000560",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000564",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000583",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000586",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000593",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000611",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000614",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000623",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000656",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000822",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000842",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000852",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000881",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000903",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000927",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__000987",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001003",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001020",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001057",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001061",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001081",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001083",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001097",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "presentation__001155",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000019",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000208",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000224",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000274",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000352",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000355",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000409",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000412",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000414",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000438",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000454",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000466",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000496",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000514",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000525",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000528",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000559",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000571",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000631",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000634",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000652",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000659",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000701",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000711",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000715",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000720",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000744",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "questionnaire__000745",
+      "predicted_label": "invoice"
+    },
+    {
+      "sample_id": "questionnaire__000796",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000820",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000821",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000851",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000858",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000876",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000891",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000946",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000968",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000975",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000980",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__000994",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001017",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001032",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001065",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001067",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001096",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001127",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001141",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001143",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001167",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "questionnaire__001180",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000047",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000095",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000125",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000128",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000130",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000131",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000146",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000158",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000166",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000178",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000207",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000270",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000311",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000344",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000371",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000373",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000396",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000401",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000422",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000431",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000448",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000451",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000467",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000505",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000530",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000557",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000661",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000673",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000678",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000748",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000761",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000786",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000848",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000862",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000898",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000978",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000985",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000992",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__000993",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001021",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001053",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001063",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001076",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001080",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001116",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001128",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001149",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001151",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001155",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "resume__001194",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000045",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000093",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000109",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000144",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000166",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000170",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000177",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000179",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000206",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000225",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000305",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000345",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000361",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000393",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000411",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000415",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000435",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000480",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000488",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000490",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000567",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000577",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000644",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000666",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000669",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000691",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000698",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000706",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000714",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000723",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000758",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000762",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000786",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000790",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000815",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000865",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000908",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000922",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000941",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000970",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__000997",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001016",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001024",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001069",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001079",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001084",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001086",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001107",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001152",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_publication__001179",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000019",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000052",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000077",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000108",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000124",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000134",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000171",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000222",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000229",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000234",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000270",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000282",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000299",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000326",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000327",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000332",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000402",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000418",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000436",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000437",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000445",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000452",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000459",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000463",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000482",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000502",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000508",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000525",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000569",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000575",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000591",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000622",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000682",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000705",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000742",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000749",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000764",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000803",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000809",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000819",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000830",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000929",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000934",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000949",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__000975",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__001001",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__001094",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__001141",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__001165",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "scientific_report__001175",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000008",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000026",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000028",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000033",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000038",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000053",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000090",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000145",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000150",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000162",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000167",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000178",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000181",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000205",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000208",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000258",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000276",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000294",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000301",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000313",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000377",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000384",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000451",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000486",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000492",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000516",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000569",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000582",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000626",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000628",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000641",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000661",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000670",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000702",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000719",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000726",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000735",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000809",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000812",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000831",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000848",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000931",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000974",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__000987",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001027",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001070",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001092",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001096",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001098",
+      "predicted_label": "specification"
+    },
+    {
+      "sample_id": "specification__001165",
+      "predicted_label": "specification"
+    }
+  ]
+}
