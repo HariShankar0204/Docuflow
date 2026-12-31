@@ -1,0 +1,65 @@
+# Phase 4 configuration: local MLflow registry (aliases), baked model image export,
+# golden-set CI gate (predictions + hashes), Docker, and kind Kubernetes manifests.
+#
+# Decisions:
+# - No cloud upload of data or models. MLflow stays local (`sqlite:///mlflow.db`).
+# - No GHCR push; CI builds the image without a model (`INCLUDE_MODEL=false`).
+# - No image vulnerability scanning (explicitly listed as a limit).
+# - One registered model version per Docker image; rollback = move alias back + redeploy old tag.
+# - Extraction stays Phase 3 Tesseract rules (`always_review`); Phase 3b is NOT included.
+
+phase2_config: configs/phase2.yaml
+phase3_config: configs/phase3.yaml
+gate_config: configs/gate.yaml
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  registered_model_name: docuflow-classifier
+  champion_alias: champion
+  candidate_alias: candidate
+  locked_champion_run_id: 89e72eb51c5f42adaafdc4ff099cec97
+  locked_champion_model_path: data/processed/phase2/effnetb0_stage_b_40ep_320/best.keras
+  locked_champion_model_sha256: b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541
+  locked_champion_version_label: phase2-effnetb0-320-v1
+
+export:
+  build_context_model_dir: .build_context/model
+  model_filename: best.keras
+  metadata_filename: model_meta.json
+
+docker:
+  image_repo: docuflow-api
+  tag_prefix: m
+  non_root_uid: 10001
+  image_scanning_enabled: false
+  image_scanning_note: "Skipped per Phase 4 decision; listed as a known limit."
+
+kubernetes:
+  cluster_name: docuflow
+  namespace: default
+  replicas: 2
+  kind_version: v0.33.0
+  kubectl_version: v1.38.0
+  # Limits stay null until in-pod memory and latency measurements are reviewed.
+  limits_locked: false
+
+golden:
+  predictions_dir: reports/golden
+  champion_predictions_file: reports/golden/champion_predictions.json
+  candidate_predictions_file: reports/golden/candidate_predictions.json
+  trust_boundary_note: >-
+    CI cannot access the model weights or raw golden images. It validates prediction schema,
+    800-ID coverage, and SHA-256 hashes, and recomputes macro-F1 and per-class F1 directly from
+    data/manifests/golden.csv. Therefore CI trusts that the local script actually generated the
+    predictions using the claimed model_sha256.
+
+worse_candidate_demo:
+  experiment_name: docuflow-phase4-gate-test
+  arch: small_cnn
+  resize_mode: stretch
+  image_size: 128
+  batch_size: 32
+  epochs: 1
+  learning_rate: 0.001
+  seed: 123
+  output_dir: data/processed/phase4/worse_candidate_1ep

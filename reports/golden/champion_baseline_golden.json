@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "golden_csv_sha256": "c11f3e6eeca0d40b7f1e3063613d39c348da3784dfc6ffad6b80c0ff81a08093",
+  "champion_version": "phase2-effnetb0-320-v1",
+  "champion_model_sha256": "b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541",
+  "candidate_version": "phase2-effnetb0-320-v1",
+  "candidate_model_sha256": "b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541",
+  "champion_macro_f1": 0.7521,
+  "candidate_macro_f1": 0.7521,
+  "macro_f1_delta": 0.0,
+  "worst_class": "advertisement",
+  "worst_class_delta": 0.0,
+  "min_macro_f1_delta_rule": 0.0,
+  "max_per_class_drop_rule": 0.05,
+  "max_cpu_p95_latency_ms_rule": null,
+  "candidate_cpu_p95_latency_ms": 100.65,
+  "per_class": {
+    "advertisement": {
+      "champion_f1": 0.8269,
+      "candidate_f1": 0.8269,
+      "delta": 0.0
+    },
+    "budget": {
+      "champion_f1": 0.5316,
+      "candidate_f1": 0.5316,
+      "delta": 0.0
+    },
+    "email": {
+      "champion_f1": 0.9485,
+      "candidate_f1": 0.9485,
+      "delta": 0.0
+    },
+    "file folder": {
+      "champion_f1": 0.8704,
+      "candidate_f1": 0.8704,
+      "delta": 0.0
+    },
+    "form": {
+      "champion_f1": 0.6552,
+      "candidate_f1": 0.6552,
+      "delta": 0.0
+    },
+    "handwritten": {
+      "champion_f1": 0.8478,
+      "candidate_f1": 0.8478,
+      "delta": 0.0
+    },
+    "invoice": {
+      "champion_f1": 0.717,
+      "candidate_f1": 0.717,
+      "delta": 0.0
+    },
+    "letter": {
+      "champion_f1": 0.7719,
+      "candidate_f1": 0.7719,
+      "delta": 0.0
+    },
+    "memo": {
+      "champion_f1": 0.7273,
+      "candidate_f1": 0.7273,
+      "delta": 0.0
+    },
+    "news article": {
+      "champion_f1": 0.8,
+      "candidate_f1": 0.8,
+      "delta": 0.0
+    },
+    "presentation": {
+      "champion_f1": 0.6281,
+      "candidate_f1": 0.6281,
+      "delta": 0.0
+    },
+    "questionnaire": {
+      "champion_f1": 0.7473,
+      "candidate_f1": 0.7473,
+      "delta": 0.0
+    },
+    "resume": {
+      "champion_f1": 0.8972,
+      "candidate_f1": 0.8972,
+      "delta": 0.0
+    },
+    "scientific publication": {
+      "champion_f1": 0.7647,
+      "candidate_f1": 0.7647,
+      "delta": 0.0
+    },
+    "scientific report": {
+      "champion_f1": 0.4706,
+      "candidate_f1": 0.4706,
+      "delta": 0.0
+    },
+    "specification": {
+      "champion_f1": 0.8298,
+      "candidate_f1": 0.8298,
+      "delta": 0.0
+    }
+  },
+  "failures": [],
+  "trust_boundary": "CI verifies golden/model hashes and IDs and recomputes F1 from golden.csv, but trusts that the local script produced predictions from the claimed model_sha256."
+}

@@ -1,0 +1,119 @@
+{
+  "passed": false,
+  "golden_csv_sha256": "c11f3e6eeca0d40b7f1e3063613d39c348da3784dfc6ffad6b80c0ff81a08093",
+  "champion_version": "phase2-effnetb0-320-v1",
+  "champion_model_sha256": "b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541",
+  "candidate_version": "phase4-worse-candidate-1ep-v2",
+  "candidate_model_sha256": "a8d1314ff6e86d55f492cfc68eef1be14338ba653e1fdeb415e39f6d00779b92",
+  "champion_macro_f1": 0.7521,
+  "candidate_macro_f1": 0.0075,
+  "macro_f1_delta": -0.7447,
+  "worst_class": "email",
+  "worst_class_delta": -0.9485,
+  "min_macro_f1_delta_rule": 0.0,
+  "max_per_class_drop_rule": 0.05,
+  "max_cpu_p95_latency_ms_rule": null,
+  "candidate_cpu_p95_latency_ms": 50.59,
+  "per_class": {
+    "advertisement": {
+      "champion_f1": 0.8269,
+      "candidate_f1": 0.0,
+      "delta": -0.8269
+    },
+    "budget": {
+      "champion_f1": 0.5316,
+      "candidate_f1": 0.0,
+      "delta": -0.5316
+    },
+    "email": {
+      "champion_f1": 0.9485,
+      "candidate_f1": 0.0,
+      "delta": -0.9485
+    },
+    "file folder": {
+      "champion_f1": 0.8704,
+      "candidate_f1": 0.0,
+      "delta": -0.8704
+    },
+    "form": {
+      "champion_f1": 0.6552,
+      "candidate_f1": 0.0,
+      "delta": -0.6552
+    },
+    "handwritten": {
+      "champion_f1": 0.8478,
+      "candidate_f1": 0.0,
+      "delta": -0.8478
+    },
+    "invoice": {
+      "champion_f1": 0.717,
+      "candidate_f1": 0.0,
+      "delta": -0.717
+    },
+    "letter": {
+      "champion_f1": 0.7719,
+      "candidate_f1": 0.0,
+      "delta": -0.7719
+    },
+    "memo": {
+      "champion_f1": 0.7273,
+      "candidate_f1": 0.0,
+      "delta": -0.7273
+    },
+    "news article": {
+      "champion_f1": 0.8,
+      "candidate_f1": 0.0,
+      "delta": -0.8
+    },
+    "presentation": {
+      "champion_f1": 0.6281,
+      "candidate_f1": 0.0,
+      "delta": -0.6281
+    },
+    "questionnaire": {
+      "champion_f1": 0.7473,
+      "candidate_f1": 0.0,
+      "delta": -0.7473
+    },
+    "resume": {
+      "champion_f1": 0.8972,
+      "candidate_f1": 0.0,
+      "delta": -0.8972
+    },
+    "scientific publication": {
+      "champion_f1": 0.7647,
+      "candidate_f1": 0.0,
+      "delta": -0.7647
+    },
+    "scientific report": {
+      "champion_f1": 0.4706,
+      "candidate_f1": 0.0,
+      "delta": -0.4706
+    },
+    "specification": {
+      "champion_f1": 0.8298,
+      "candidate_f1": 0.1196,
+      "delta": -0.7102
+    }
+  },
+  "failures": [
+    "macro-F1 regression: candidate=0.0075 < champion=0.7521 + 0.0000 (delta=-0.7447)",
+    "per-class F1 drop > 0.05 on 'advertisement': champion=0.8269, candidate=0.0000, delta=-0.8269",
+    "per-class F1 drop > 0.05 on 'budget': champion=0.5316, candidate=0.0000, delta=-0.5316",
+    "per-class F1 drop > 0.05 on 'email': champion=0.9485, candidate=0.0000, delta=-0.9485",
+    "per-class F1 drop > 0.05 on 'file folder': champion=0.8704, candidate=0.0000, delta=-0.8704",
+    "per-class F1 drop > 0.05 on 'form': champion=0.6552, candidate=0.0000, delta=-0.6552",
+    "per-class F1 drop > 0.05 on 'handwritten': champion=0.8478, candidate=0.0000, delta=-0.8478",
+    "per-class F1 drop > 0.05 on 'invoice': champion=0.7170, candidate=0.0000, delta=-0.7170",
+    "per-class F1 drop > 0.05 on 'letter': champion=0.7719, candidate=0.0000, delta=-0.7719",
+    "per-class F1 drop > 0.05 on 'memo': champion=0.7273, candidate=0.0000, delta=-0.7273",
+    "per-class F1 drop > 0.05 on 'news article': champion=0.8000, candidate=0.0000, delta=-0.8000",
+    "per-class F1 drop > 0.05 on 'presentation': champion=0.6281, candidate=0.0000, delta=-0.6281",
+    "per-class F1 drop > 0.05 on 'questionnaire': champion=0.7473, candidate=0.0000, delta=-0.7473",
+    "per-class F1 drop > 0.05 on 'resume': champion=0.8972, candidate=0.0000, delta=-0.8972",
+    "per-class F1 drop > 0.05 on 'scientific publication': champion=0.7647, candidate=0.0000, delta=-0.7647",
+    "per-class F1 drop > 0.05 on 'scientific report': champion=0.4706, candidate=0.0000, delta=-0.4706",
+    "per-class F1 drop > 0.05 on 'specification': champion=0.8298, candidate=0.1196, delta=-0.7102"
+  ],
+  "trust_boundary": "CI verifies golden/model hashes and IDs and recomputes F1 from golden.csv, but trusts that the local script produced predictions from the claimed model_sha256."
+}

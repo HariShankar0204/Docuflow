@@ -105,3 +105,75 @@ def test_rebuild_efficientnet_320_preserves_rescaling_and_save_load_parity(tmp_p
     loaded = keras.models.load_model(ckpt)
     after = loaded(x, training=False).numpy()
     np.testing.assert_allclose(before, after, atol=1e-4, rtol=1e-4)
+
+
+def test_tiny_synthetic_training_and_serving_smoke(tmp_path: Path) -> None:
+    """Train a tiny CNN on made-up images (zero dataset images) and verify reload/serving."""
+    import hashlib
+
+    from docuflow.serving.predictor import KerasClassifier
+
+    rng = np.random.default_rng(42)
+    num_classes = 16
+    image_size = 64
+    samples_per_class = 2
+    n_samples = num_classes * samples_per_class
+
+    paths: list[str] = []
+    labels: list[int] = []
+    for cls_idx in range(num_classes):
+        for s_idx in range(samples_per_class):
+            base = np.full((image_size, image_size), (cls_idx * 15) % 256, dtype=np.uint8)
+            noise = rng.integers(0, 20, size=(image_size, image_size), dtype=np.uint8)
+            arr = np.clip(base.astype(np.int16) + noise.astype(np.int16), 0, 255).astype(np.uint8)
+            img_path = tmp_path / f"synth_c{cls_idx:02d}_{s_idx}.png"
+            Image.fromarray(arr, mode="L").save(img_path)
+            paths.append(str(img_path))
+            labels.append(cls_idx)
+
+    imgs = np.stack(
+        [
+            np.repeat(
+                np.asarray(Image.open(p).convert("L"), dtype=np.float32)[:, :, None],
+                repeats=3,
+                axis=-1,
+            )
+            for p in paths
+        ],
+        axis=0,
+    )
+    y = np.asarray(labels, dtype=np.int32)
+    assert imgs.shape == (n_samples, image_size, image_size, 3)
+
+    keras.utils.set_random_seed(42)
+    model = build_small_cnn(num_classes=num_classes, image_size=image_size, channels=3, dropout=0.1)
+    model.compile(
+        optimizer=keras.optimizers.Adam(learning_rate=1e-3),
+        loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+        metrics=["accuracy"],
+    )
+    history = model.fit(imgs, y, batch_size=8, epochs=2, verbose=0)
+    losses = history.history["loss"]
+    assert len(losses) == 2
+    assert all(np.isfinite(loss) for loss in losses)
+
+    ckpt_path = tmp_path / "synth_smoke.keras"
+    model.save(ckpt_path)
+    before = model.predict(imgs[:2], verbose=0)
+    reloaded = keras.models.load_model(ckpt_path)
+    after = reloaded.predict(imgs[:2], verbose=0)
+    np.testing.assert_allclose(before, after, atol=1e-4, rtol=1e-4)
+
+    sha = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
+    clf = KerasClassifier(
+        model_path=ckpt_path,
+        expected_sha256=sha,
+        image_size=image_size,
+        resize_mode="stretch",
+        device="auto",
+    )
+    clf.load()
+    assert clf.is_loaded() is True
+    logits = clf.predict_logits(Image.open(paths[0]))
+    assert logits.shape == (num_classes,)
+    assert np.all(np.isfinite(logits))

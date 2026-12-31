@@ -1,0 +1,25 @@
+# Lean CPU-only serving dependencies for mlops/Dockerfile.
+# Keeps requirements.txt (fast TF-free CI) and requirements-gpu.txt (CUDA training) separate.
+# Phase 3b (RapidOCR / PyTorch / LiLT) is NOT included in Phase 4.
+tensorflow-cpu==2.22.1
+keras==3.16.0
+fastapi==0.169.1
+uvicorn==0.58.0
+python-multipart==0.0.37
+pydantic==2.14.4
+pydantic-settings==2.16.4
+starlette==1.11.2
+prometheus-client==0.27.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
+SQLAlchemy==2.1.10
+alembic==1.20.1
+pytesseract==0.3.13
+pillow==13.0.0
+numpy==2.5.5
+PyYAML==6.0.5
+python-dotenv==1.2.5
+ImageHash==5.0.3
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.10.0

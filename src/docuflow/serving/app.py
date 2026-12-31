@@ -111,12 +111,41 @@ def create_app(
     temperature = float(cal_cfg["temperature"])
     threshold = float(cal_cfg["chosen_threshold"])
     always_review_classes = [str(c) for c in (cal_cfg.get("always_review_predicted_classes") or [])]
+    model_path = str(serving_cfg["classifier_model_path"])
+    expected_sha256 = str(serving_cfg["classifier_model_sha256"])
+
+    # In Docker/Kubernetes, one registered model version + model_meta.json is baked per image.
+    # No live MLflow connection is made at runtime; rollback = redeploy old image tag.
+    meta_env = os.getenv("DOCUFLOW_MODEL_META_PATH", "").strip()
+    meta_load_error = False
+    if meta_env:
+        meta_path = Path(meta_env)
+        try:
+            baked_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            model_version = str(baked_meta["model_version"])
+            ocr_rules_version = str(baked_meta.get("ocr_rules_version", ocr_rules_version))
+            image_size = int(baked_meta["image_size"])
+            resize_mode = str(baked_meta["resize_mode"])
+            temperature = float(baked_meta["temperature"])
+            threshold = float(baked_meta["chosen_threshold"])
+            always_review_classes = [
+                str(c) for c in (baked_meta.get("always_review_predicted_classes") or [])
+            ]
+            model_path = str(meta_path.parent / "best.keras")
+            expected_sha256 = str(baked_meta["model_sha256"])
+        except Exception as exc:  # noqa: BLE001 — fail closed so /ready returns 503
+            logger.warning(
+                "Baked model metadata failed to load (%s); /ready will report 503.",
+                type(exc).__name__,
+            )
+            model_version = "unloaded"
+            meta_load_error = True
 
     active_classifier = classifier
-    if active_classifier is None and load_defaults:
+    if active_classifier is None and load_defaults and not meta_load_error:
         loader = KerasClassifier(
-            model_path=str(serving_cfg["classifier_model_path"]),
-            expected_sha256=str(serving_cfg["classifier_model_sha256"]),
+            model_path=model_path,
+            expected_sha256=expected_sha256,
             image_size=image_size,
             resize_mode=resize_mode,
             device=str(serving_cfg.get("device", "cpu")),

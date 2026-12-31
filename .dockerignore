@@ -1,0 +1,28 @@
+# Exclude everything sensitive, bulky, or non-runtime from Docker build context.
+.git
+.github
+.gitignore
+.venv
+.venv-3b
+.pytest_cache
+.ruff_cache
+.dvc
+.env
+.env.*
+mlruns
+mlartifacts
+mlflow.db*
+data
+docs
+reports
+tests
+scripts
+notebooks
+*.tar.gz
+*.zip
+*.joblib
+*.h5
+# Exclude all local model files EXCEPT the explicit exported single-model folder.
+.build_context/*
+!.build_context/model
+!.build_context/model/**

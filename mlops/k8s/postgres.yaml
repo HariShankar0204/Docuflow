@@ -1,0 +1,77 @@
+# Shared Postgres 16 review queue so both API replicas share one queue (Correction 1).
+# Local-demo credentials ONLY (never use in production; real deployments use external secrets).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: docuflow-db-secret
+type: Opaque
+stringData:
+  POSTGRES_DB: docuflow
+  POSTGRES_USER: docuflow
+  POSTGRES_PASSWORD: local-kind-demo-only
+  DATABASE_URL: postgresql+psycopg://docuflow:local-kind-demo-only@docuflow-postgres:5432/docuflow
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: docuflow-postgres-pvc
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docuflow-postgres
+  labels:
+    app: docuflow-postgres
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: docuflow-postgres
+  template:
+    metadata:
+      labels:
+        app: docuflow-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          envFrom:
+            - secretRef:
+                name: docuflow-db-secret
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "docuflow", "-d", "docuflow"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-U", "docuflow", "-d", "docuflow"]
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: pgdata
+          persistentVolumeClaim:
+            claimName: docuflow-postgres-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docuflow-postgres
+spec:
+  selector:
+    app: docuflow-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

@@ -1,0 +1,6 @@
+# Local single-node kind cluster (no cloud upload). Loopback-only access via port-forward.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: docuflow
+nodes:
+  - role: control-plane

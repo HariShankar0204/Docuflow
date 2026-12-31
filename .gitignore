@@ -79,3 +79,6 @@ docs/07_INTERVIEW_AND_RESUME_GUIDE.md
 Thumbs.db
 .vscode/
 .idea/
+
+# Phase 4 local Docker model build context (never commit model weights)
+.build_context/
