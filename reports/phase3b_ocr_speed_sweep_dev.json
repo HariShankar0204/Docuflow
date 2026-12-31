@@ -1,0 +1,663 @@
+{
+  "phase": "3b_step1b_rapidocr_speed_sweep",
+  "split": "dev",
+  "dev_count": 125,
+  "dev_manifest_sha256": "f6cbfadee0ccc4ea7d8a4ad6fa42d74a7c8ea6b1a565b582d8e68f8403b2c39a",
+  "config_order": [
+    "ppocrv6_small_2400_cls1",
+    "ppocrv6_small_2400_cls0",
+    "ppocrv6_small_1600_cls1",
+    "ppocrv6_small_1600_cls0",
+    "ppocrv6_tiny_2400_cls1",
+    "ppocrv6_tiny_2400_cls0",
+    "ppocrv6_tiny_1600_cls1",
+    "ppocrv6_tiny_1600_cls0"
+  ],
+  "tesseract_raw_baseline": {
+    "total_receipts": 125,
+    "total_field_support": 500,
+    "weighted_exact_alnum_hits": 363,
+    "weighted_exact_alnum_rate": 0.726,
+    "weighted_normalized_presence_hits": 337,
+    "weighted_normalized_presence_rate": 0.674,
+    "per_field": {
+      "company": {
+        "support": 125,
+        "exact_alnum_hits": 77,
+        "exact_alnum_rate": 0.616,
+        "normalized_presence_hits": 74,
+        "normalized_presence_rate": 0.592,
+        "unchanged_rules_norm_hits": 55,
+        "unchanged_rules_norm_rate": 0.44
+      },
+      "date": {
+        "support": 125,
+        "exact_alnum_hits": 106,
+        "exact_alnum_rate": 0.848,
+        "normalized_presence_hits": 106,
+        "normalized_presence_rate": 0.848,
+        "unchanged_rules_norm_hits": 103,
+        "unchanged_rules_norm_rate": 0.824
+      },
+      "address": {
+        "support": 125,
+        "exact_alnum_hits": 70,
+        "exact_alnum_rate": 0.56,
+        "normalized_presence_hits": 48,
+        "normalized_presence_rate": 0.384,
+        "unchanged_rules_norm_hits": 36,
+        "unchanged_rules_norm_rate": 0.288
+      },
+      "total": {
+        "support": 125,
+        "exact_alnum_hits": 110,
+        "exact_alnum_rate": 0.88,
+        "normalized_presence_hits": 109,
+        "normalized_presence_rate": 0.872,
+        "unchanged_rules_norm_hits": 78,
+        "unchanged_rules_norm_rate": 0.624
+      }
+    },
+    "unchanged_rules_context": {
+      "all_4_found_count": 92,
+      "all_4_found_rate": 0.736,
+      "all_4_norm_of_found_count": 17,
+      "all_4_norm_of_found_rate": 0.1848,
+      "all_4_norm_of_all_dev_rate": 0.136
+    },
+    "latency_ms": {
+      "mean": 428.1,
+      "p50": 414.2,
+      "p95": 677.3
+    }
+  },
+  "configs": {
+    "ppocrv6_small_2400_cls1": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 453,
+      "weighted_exact_alnum_rate": 0.906,
+      "weighted_normalized_presence_hits": 408,
+      "weighted_normalized_presence_rate": 0.816,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 113,
+          "exact_alnum_rate": 0.904,
+          "normalized_presence_hits": 95,
+          "normalized_presence_rate": 0.76,
+          "unchanged_rules_norm_hits": 82,
+          "unchanged_rules_norm_rate": 0.656
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 125,
+          "exact_alnum_rate": 1.0,
+          "normalized_presence_hits": 114,
+          "normalized_presence_rate": 0.912,
+          "unchanged_rules_norm_hits": 112,
+          "unchanged_rules_norm_rate": 0.896
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 93,
+          "exact_alnum_rate": 0.744,
+          "normalized_presence_hits": 76,
+          "normalized_presence_rate": 0.608,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 123,
+          "normalized_presence_rate": 0.984,
+          "unchanged_rules_norm_hits": 98,
+          "unchanged_rules_norm_rate": 0.784
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 107,
+        "all_4_found_rate": 0.856,
+        "all_4_norm_of_found_count": 36,
+        "all_4_norm_of_found_rate": 0.3364,
+        "all_4_norm_of_all_dev_rate": 0.288
+      },
+      "latency_ms": {
+        "mean": 2143.0,
+        "p50": 2056.6,
+        "p95": 3206.2
+      },
+      "model_type": "small",
+      "max_side": 2400,
+      "use_cls": true,
+      "warmup_init_ms": 11.2,
+      "source": "step1_cache"
+    },
+    "ppocrv6_small_2400_cls0": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 453,
+      "weighted_exact_alnum_rate": 0.906,
+      "weighted_normalized_presence_hits": 408,
+      "weighted_normalized_presence_rate": 0.816,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 113,
+          "exact_alnum_rate": 0.904,
+          "normalized_presence_hits": 95,
+          "normalized_presence_rate": 0.76,
+          "unchanged_rules_norm_hits": 82,
+          "unchanged_rules_norm_rate": 0.656
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 125,
+          "exact_alnum_rate": 1.0,
+          "normalized_presence_hits": 114,
+          "normalized_presence_rate": 0.912,
+          "unchanged_rules_norm_hits": 112,
+          "unchanged_rules_norm_rate": 0.896
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 93,
+          "exact_alnum_rate": 0.744,
+          "normalized_presence_hits": 76,
+          "normalized_presence_rate": 0.608,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 123,
+          "normalized_presence_rate": 0.984,
+          "unchanged_rules_norm_hits": 98,
+          "unchanged_rules_norm_rate": 0.784
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 107,
+        "all_4_found_rate": 0.856,
+        "all_4_norm_of_found_count": 36,
+        "all_4_norm_of_found_rate": 0.3364,
+        "all_4_norm_of_all_dev_rate": 0.288
+      },
+      "latency_ms": {
+        "mean": 1485.7,
+        "p50": 1364.4,
+        "p95": 2590.8
+      },
+      "model_type": "small",
+      "max_side": 2400,
+      "use_cls": false,
+      "warmup_init_ms": 902.3,
+      "source": "fresh_run"
+    },
+    "ppocrv6_small_1600_cls1": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 456,
+      "weighted_exact_alnum_rate": 0.912,
+      "weighted_normalized_presence_hits": 408,
+      "weighted_normalized_presence_rate": 0.816,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 111,
+          "exact_alnum_rate": 0.888,
+          "normalized_presence_hits": 94,
+          "normalized_presence_rate": 0.752,
+          "unchanged_rules_norm_hits": 79,
+          "unchanged_rules_norm_rate": 0.632
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 123,
+          "exact_alnum_rate": 0.984,
+          "normalized_presence_hits": 113,
+          "normalized_presence_rate": 0.904,
+          "unchanged_rules_norm_hits": 112,
+          "unchanged_rules_norm_rate": 0.896
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 98,
+          "exact_alnum_rate": 0.784,
+          "normalized_presence_hits": 77,
+          "normalized_presence_rate": 0.616,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 124,
+          "normalized_presence_rate": 0.992,
+          "unchanged_rules_norm_hits": 99,
+          "unchanged_rules_norm_rate": 0.792
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 108,
+        "all_4_found_rate": 0.864,
+        "all_4_norm_of_found_count": 36,
+        "all_4_norm_of_found_rate": 0.3333,
+        "all_4_norm_of_all_dev_rate": 0.288
+      },
+      "latency_ms": {
+        "mean": 1580.7,
+        "p50": 1570.9,
+        "p95": 2046.1
+      },
+      "model_type": "small",
+      "max_side": 1600,
+      "use_cls": true,
+      "warmup_init_ms": 934.4,
+      "source": "fresh_run"
+    },
+    "ppocrv6_small_1600_cls0": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 458,
+      "weighted_exact_alnum_rate": 0.916,
+      "weighted_normalized_presence_hits": 410,
+      "weighted_normalized_presence_rate": 0.82,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 112,
+          "exact_alnum_rate": 0.896,
+          "normalized_presence_hits": 95,
+          "normalized_presence_rate": 0.76,
+          "unchanged_rules_norm_hits": 79,
+          "unchanged_rules_norm_rate": 0.632
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 114,
+          "normalized_presence_rate": 0.912,
+          "unchanged_rules_norm_hits": 112,
+          "unchanged_rules_norm_rate": 0.896
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 98,
+          "exact_alnum_rate": 0.784,
+          "normalized_presence_hits": 77,
+          "normalized_presence_rate": 0.616,
+          "unchanged_rules_norm_hits": 61,
+          "unchanged_rules_norm_rate": 0.488
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 124,
+          "normalized_presence_rate": 0.992,
+          "unchanged_rules_norm_hits": 99,
+          "unchanged_rules_norm_rate": 0.792
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 108,
+        "all_4_found_rate": 0.864,
+        "all_4_norm_of_found_count": 36,
+        "all_4_norm_of_found_rate": 0.3333,
+        "all_4_norm_of_all_dev_rate": 0.288
+      },
+      "latency_ms": {
+        "mean": 1292.4,
+        "p50": 1261.0,
+        "p95": 1764.9
+      },
+      "model_type": "small",
+      "max_side": 1600,
+      "use_cls": false,
+      "warmup_init_ms": 869.4,
+      "source": "fresh_run"
+    },
+    "ppocrv6_tiny_2400_cls1": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 426,
+      "weighted_exact_alnum_rate": 0.852,
+      "weighted_normalized_presence_hits": 360,
+      "weighted_normalized_presence_rate": 0.72,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 96,
+          "exact_alnum_rate": 0.768,
+          "normalized_presence_hits": 73,
+          "normalized_presence_rate": 0.584,
+          "unchanged_rules_norm_hits": 59,
+          "unchanged_rules_norm_rate": 0.472
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 116,
+          "normalized_presence_rate": 0.928,
+          "unchanged_rules_norm_hits": 114,
+          "unchanged_rules_norm_rate": 0.912
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 84,
+          "exact_alnum_rate": 0.672,
+          "normalized_presence_hits": 50,
+          "normalized_presence_rate": 0.4,
+          "unchanged_rules_norm_hits": 41,
+          "unchanged_rules_norm_rate": 0.328
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 121,
+          "normalized_presence_rate": 0.968,
+          "unchanged_rules_norm_hits": 96,
+          "unchanged_rules_norm_rate": 0.768
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 109,
+        "all_4_found_rate": 0.872,
+        "all_4_norm_of_found_count": 22,
+        "all_4_norm_of_found_rate": 0.2018,
+        "all_4_norm_of_all_dev_rate": 0.176
+      },
+      "latency_ms": {
+        "mean": 648.4,
+        "p50": 603.1,
+        "p95": 1047.5
+      },
+      "model_type": "tiny",
+      "max_side": 2400,
+      "use_cls": true,
+      "warmup_init_ms": 2357.8,
+      "source": "fresh_run"
+    },
+    "ppocrv6_tiny_2400_cls0": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 427,
+      "weighted_exact_alnum_rate": 0.854,
+      "weighted_normalized_presence_hits": 361,
+      "weighted_normalized_presence_rate": 0.722,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 97,
+          "exact_alnum_rate": 0.776,
+          "normalized_presence_hits": 74,
+          "normalized_presence_rate": 0.592,
+          "unchanged_rules_norm_hits": 60,
+          "unchanged_rules_norm_rate": 0.48
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 116,
+          "normalized_presence_rate": 0.928,
+          "unchanged_rules_norm_hits": 114,
+          "unchanged_rules_norm_rate": 0.912
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 84,
+          "exact_alnum_rate": 0.672,
+          "normalized_presence_hits": 50,
+          "normalized_presence_rate": 0.4,
+          "unchanged_rules_norm_hits": 41,
+          "unchanged_rules_norm_rate": 0.328
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 121,
+          "normalized_presence_rate": 0.968,
+          "unchanged_rules_norm_hits": 97,
+          "unchanged_rules_norm_rate": 0.776
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 109,
+        "all_4_found_rate": 0.872,
+        "all_4_norm_of_found_count": 23,
+        "all_4_norm_of_found_rate": 0.211,
+        "all_4_norm_of_all_dev_rate": 0.184
+      },
+      "latency_ms": {
+        "mean": 417.0,
+        "p50": 358.1,
+        "p95": 845.5
+      },
+      "model_type": "tiny",
+      "max_side": 2400,
+      "use_cls": false,
+      "warmup_init_ms": 393.3,
+      "source": "fresh_run"
+    },
+    "ppocrv6_tiny_1600_cls1": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 413,
+      "weighted_exact_alnum_rate": 0.826,
+      "weighted_normalized_presence_hits": 346,
+      "weighted_normalized_presence_rate": 0.692,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 93,
+          "exact_alnum_rate": 0.744,
+          "normalized_presence_hits": 70,
+          "normalized_presence_rate": 0.56,
+          "unchanged_rules_norm_hits": 58,
+          "unchanged_rules_norm_rate": 0.464
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 108,
+          "normalized_presence_rate": 0.864,
+          "unchanged_rules_norm_hits": 107,
+          "unchanged_rules_norm_rate": 0.856
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 74,
+          "exact_alnum_rate": 0.592,
+          "normalized_presence_hits": 44,
+          "normalized_presence_rate": 0.352,
+          "unchanged_rules_norm_hits": 36,
+          "unchanged_rules_norm_rate": 0.288
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 124,
+          "normalized_presence_rate": 0.992,
+          "unchanged_rules_norm_hits": 97,
+          "unchanged_rules_norm_rate": 0.776
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 102,
+        "all_4_found_rate": 0.816,
+        "all_4_norm_of_found_count": 17,
+        "all_4_norm_of_found_rate": 0.1667,
+        "all_4_norm_of_all_dev_rate": 0.136
+      },
+      "latency_ms": {
+        "mean": 584.5,
+        "p50": 566.7,
+        "p95": 849.9
+      },
+      "model_type": "tiny",
+      "max_side": 1600,
+      "use_cls": true,
+      "warmup_init_ms": 365.1,
+      "source": "fresh_run"
+    },
+    "ppocrv6_tiny_1600_cls0": {
+      "total_receipts": 125,
+      "total_field_support": 500,
+      "weighted_exact_alnum_hits": 414,
+      "weighted_exact_alnum_rate": 0.828,
+      "weighted_normalized_presence_hits": 347,
+      "weighted_normalized_presence_rate": 0.694,
+      "per_field": {
+        "company": {
+          "support": 125,
+          "exact_alnum_hits": 94,
+          "exact_alnum_rate": 0.752,
+          "normalized_presence_hits": 71,
+          "normalized_presence_rate": 0.568,
+          "unchanged_rules_norm_hits": 58,
+          "unchanged_rules_norm_rate": 0.464
+        },
+        "date": {
+          "support": 125,
+          "exact_alnum_hits": 122,
+          "exact_alnum_rate": 0.976,
+          "normalized_presence_hits": 108,
+          "normalized_presence_rate": 0.864,
+          "unchanged_rules_norm_hits": 107,
+          "unchanged_rules_norm_rate": 0.856
+        },
+        "address": {
+          "support": 125,
+          "exact_alnum_hits": 74,
+          "exact_alnum_rate": 0.592,
+          "normalized_presence_hits": 44,
+          "normalized_presence_rate": 0.352,
+          "unchanged_rules_norm_hits": 36,
+          "unchanged_rules_norm_rate": 0.288
+        },
+        "total": {
+          "support": 125,
+          "exact_alnum_hits": 124,
+          "exact_alnum_rate": 0.992,
+          "normalized_presence_hits": 124,
+          "normalized_presence_rate": 0.992,
+          "unchanged_rules_norm_hits": 97,
+          "unchanged_rules_norm_rate": 0.776
+        }
+      },
+      "unchanged_rules_context": {
+        "all_4_found_count": 103,
+        "all_4_found_rate": 0.824,
+        "all_4_norm_of_found_count": 17,
+        "all_4_norm_of_found_rate": 0.165,
+        "all_4_norm_of_all_dev_rate": 0.136
+      },
+      "latency_ms": {
+        "mean": 353.5,
+        "p50": 327.0,
+        "p95": 560.8
+      },
+      "model_type": "tiny",
+      "max_side": 1600,
+      "use_cls": false,
+      "warmup_init_ms": 506.3,
+      "source": "fresh_run"
+    }
+  },
+  "winner_decision": {
+    "baseline_weighted_exact_alnum_rate": 0.726,
+    "min_gain_pts": 5.0,
+    "max_p95_ms_exclusive": 2500.0,
+    "allow_three_of_four_route": false,
+    "any_config_meets_both": true,
+    "selected_config": "ppocrv6_small_1600_cls0",
+    "candidates": {
+      "ppocrv6_small_2400_cls1": {
+        "weighted_exact_alnum_rate": 0.906,
+        "gain_vs_tesseract_raw_pts": 18.0,
+        "p95_ms": 3206.2,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": false,
+        "passes_both": false
+      },
+      "ppocrv6_small_2400_cls0": {
+        "weighted_exact_alnum_rate": 0.906,
+        "gain_vs_tesseract_raw_pts": 18.0,
+        "p95_ms": 2590.8,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": false,
+        "passes_both": false
+      },
+      "ppocrv6_small_1600_cls1": {
+        "weighted_exact_alnum_rate": 0.912,
+        "gain_vs_tesseract_raw_pts": 18.6,
+        "p95_ms": 2046.1,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      },
+      "ppocrv6_small_1600_cls0": {
+        "weighted_exact_alnum_rate": 0.916,
+        "gain_vs_tesseract_raw_pts": 19.0,
+        "p95_ms": 1764.9,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      },
+      "ppocrv6_tiny_2400_cls1": {
+        "weighted_exact_alnum_rate": 0.852,
+        "gain_vs_tesseract_raw_pts": 12.6,
+        "p95_ms": 1047.5,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      },
+      "ppocrv6_tiny_2400_cls0": {
+        "weighted_exact_alnum_rate": 0.854,
+        "gain_vs_tesseract_raw_pts": 12.8,
+        "p95_ms": 845.5,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      },
+      "ppocrv6_tiny_1600_cls1": {
+        "weighted_exact_alnum_rate": 0.826,
+        "gain_vs_tesseract_raw_pts": 10.0,
+        "p95_ms": 849.9,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      },
+      "ppocrv6_tiny_1600_cls0": {
+        "weighted_exact_alnum_rate": 0.828,
+        "gain_vs_tesseract_raw_pts": 10.2,
+        "p95_ms": 560.8,
+        "passes_accuracy_bar": true,
+        "passes_latency_limit": true,
+        "passes_both": true
+      }
+    }
+  },
+  "onnx_model_sizes_mb": {
+    "PP-OCRv6_det_small.onnx": 9.93,
+    "PP-OCRv6_det_tiny.onnx": 1.83,
+    "PP-OCRv6_rec_small.onnx": 21.23,
+    "PP-OCRv6_rec_tiny.onnx": 4.49,
+    "ch_ppocr_mobile_v2.0_cls_mobile.onnx": 0.59
+  },
+  "old_rules_dev_bias": "The old rules (sroie-tesseract-rules-v1) were tuned on all 626 sroie_train receipts, including dev, so dev favours them.",
+  "created_at_utc": "2026-12-31T06:51:49.055215+00:00"
+}

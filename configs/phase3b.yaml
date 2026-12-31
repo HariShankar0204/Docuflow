@@ -81,7 +81,19 @@ step2_layout_model:
   excluded_models:
     - "microsoft/layoutlmv2-base-uncased (CC BY-NC-SA 4.0)"
     - "microsoft/layoutlmv3-base (CC BY-NC-SA 4.0)"
-  input_text_source: winning_step1_ocr_only
+  selected_step1b_ocr:
+    config_name: ppocrv6_small_1600_cls0
+    model_type: small
+    ocr_version: PP-OCRv6
+    max_side: 1600
+    use_cls: false
+    weighted_exact_alnum_rate: 0.916
+    gain_vs_tesseract_raw_pts: 19.0
+    cpu_p50_ms: 1261.0
+    cpu_p95_ms: 1764.9
+    cache_path: data/processed/phase3b/dev_ocr_ppocrv6_small_1600_cls0.json
+  rules_baseline_ocr: ppocrv6_small_1600_cls0
+  input_text_source: ppocrv6_small_1600_cls0
   bars_vs_unchanged_rules_on_dev:
     min_all_4_normalized_correct_gain_pts: 15.0
     max_single_field_normalized_drop_pts: 2.0

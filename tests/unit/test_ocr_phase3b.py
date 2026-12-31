@@ -116,3 +116,45 @@ def test_rapidocr_engine_smoke() -> None:
     assert isinstance(boxes, list)
     assert isinstance(scores, list)
     assert lat >= 0.0
+
+
+def test_select_speed_accuracy_winner_strict_rules() -> None:
+    from docuflow.ocr.sweep_rapidocr_dev import select_speed_accuracy_winner
+
+    configs = {
+        "too_slow": {
+            "weighted_exact_alnum_rate": 0.9500,
+            "latency_ms": {"p95": 2500.0},
+        },
+        "too_weak": {
+            "weighted_exact_alnum_rate": 0.7759,
+            "latency_ms": {"p95": 500.0},
+        },
+        "good_fast": {
+            "weighted_exact_alnum_rate": 0.8500,
+            "latency_ms": {"p95": 900.0},
+        },
+        "best_qualifying": {
+            "weighted_exact_alnum_rate": 0.9160,
+            "latency_ms": {"p95": 1764.9},
+        },
+    }
+    res = select_speed_accuracy_winner(
+        configs,
+        baseline_rate=0.7260,
+        min_gain_pts=5.0,
+        max_p95_ms=2500.0,
+    )
+    assert res["any_config_meets_both"] is True
+    assert res["selected_config"] == "best_qualifying"
+    assert res["candidates"]["too_slow"]["passes_latency_limit"] is False
+    assert res["candidates"]["too_weak"]["passes_accuracy_bar"] is False
+
+    none_pass = select_speed_accuracy_winner(
+        {"slow": {"weighted_exact_alnum_rate": 0.92, "latency_ms": {"p95": 2600.0}}},
+        baseline_rate=0.7260,
+        min_gain_pts=5.0,
+        max_p95_ms=2500.0,
+    )
+    assert none_pass["any_config_meets_both"] is False
+    assert none_pass["selected_config"] is None

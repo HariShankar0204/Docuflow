@@ -94,7 +94,7 @@ personal identifiers, or personal text are recorded here.**
 Record only `sample_id`, action (`corrected` or `replaced`), old/new label, and brief
 non-PII reason (never copy personal names, addresses, numbers, or images).
 
-**Review scope performed:** thumbnail sheets (all 16 classes, 50 images/class), plus full-size checks of golden resumes.
+**Review scope performed:** thumbnail sheets (all 16 classes, 50 images/class), plus full-size checks confirmed only for the replacement resumes (not all 50 golden resumes).
 
 | Date | Sample ID | Action | Original Label | Final Label | Reason |
 |---|---|---|---|---|---|

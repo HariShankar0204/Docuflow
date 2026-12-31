@@ -39,3 +39,6 @@ and are linked here from `docs/`.
 - Step 1 OCR comparison on `sroie_dev_split.csv` (`125` receipts, strict `+5.0 pt` weighted exact-alnum bar, no 3-of-4 route; `rapidocr_ppocr` passed at `+18.00 pts`, CPU `p95 = 3,206.2 ms` exceeds `2,500 ms` preference & Step 2 `3,000 ms` end-to-end bar):
   - [../reports/phase3b_ocr_comparison_dev.md](../reports/phase3b_ocr_comparison_dev.md)
   - [../reports/phase3b_ocr_comparison_dev.json](../reports/phase3b_ocr_comparison_dev.json)
+- Step 1b bounded `PP-OCRv6` speed/accuracy sweep on `sroie_dev_split.csv` (`small`/`tiny` × `2400`/`1600` × `use_cls` on/off; strict `+5.0 pt` bar AND CPU `p95 < 2,500 ms`; winner `ppocrv6_small_1600_cls0` at `+19.00 pts`, `p95 = 1,764.9 ms`):
+  - [../reports/phase3b_ocr_speed_sweep_dev.md](../reports/phase3b_ocr_speed_sweep_dev.md)
+  - [../reports/phase3b_ocr_speed_sweep_dev.json](../reports/phase3b_ocr_speed_sweep_dev.json)
