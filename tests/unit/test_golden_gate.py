@@ -143,3 +143,80 @@ def test_golden_gate_pass_and_failure_cases(tmp_path: Path) -> None:
     )
     assert bad_lat["passed"] is False
     assert any("latency" in f for f in bad_lat["failures"])
+
+
+def test_golden_gate_slightly_over_and_under_five_point_single_class_drop(
+    tmp_path: Path,
+) -> None:
+    """Verify exact boundary: 1-class drop just > 5 pts FAILS; < 5 pts PASSES (macro-F1 >=)."""
+    golden_csv = REPO_ROOT / "data/manifests/golden.csv"
+    golden_lock = REPO_ROOT / "data/manifests/golden_lock.json"
+    gate_cfg = REPO_ROOT / "configs/gate.yaml"
+    data_cfg = REPO_ROOT / "configs/data.yaml"
+    golden_df = pd.read_csv(golden_csv, dtype=str)
+    gsha = _file_sha256(golden_csv)
+
+    form_ids = golden_df[golden_df["label"] == "form"]["sample_id"].tolist()
+    memo_ids = golden_df[golden_df["label"] == "memo"]["sample_id"].tolist()
+    letter_ids = golden_df[golden_df["label"] == "letter"]["sample_id"].tolist()
+    email_ids = golden_df[golden_df["label"] == "email"]["sample_id"].tolist()
+
+    # Champion makes 10 errors on form (predicted letter), 10 on memo (email),
+    # and 10 on letter (memo). Each affected class has room for clean +/- swaps.
+    # For a single class with 50 true samples:
+    # - Base form: TP=40, FN=10, FP=0 -> F1 = 80/90 = 0.8889
+    # - Flip 4 more form -> letter (FP on letter): TP=36, FN=14 -> F1 = 72/86 = 0.8372 (-0.0517!)
+    # - Flip 3 more form -> letter (FP on letter): TP=37, FN=13 -> F1 = 74/87 = 0.8506 (-0.0383!)
+    # Fix all 10 memo errors and 6 email errors so macro-F1 is STRICTLY HIGHER in both candidates.
+    champ_overrides = {
+        **{i: "letter" for i in form_ids[:10]},
+        **{i: "email" for i in memo_ids[:10]},
+        **{i: "memo" for i in letter_ids[:10]},
+        **{i: "budget" for i in email_ids[:10]},
+    }
+    champ = tmp_path / "champ_boundary.json"
+    cand_over = tmp_path / "cand_just_over_5pts.json"
+    cand_under = tmp_path / "cand_under_5pts.json"
+
+    _write_pred(champ, golden_df, gsha, "a" * 64, champ_overrides)
+
+    # Just over 5 pts drop on `form` (delta = -0.0517), macro-F1 strictly higher.
+    over_overrides = {
+        **{i: "letter" for i in form_ids[:14]},
+        **{i: "memo" for i in letter_ids[:10]},
+    }
+    _write_pred(cand_over, golden_df, gsha, "b" * 64, over_overrides)
+
+    # Under 5 pts drop on `form` (delta = -0.0383), macro-F1 strictly higher.
+    under_overrides = {
+        **{i: "letter" for i in form_ids[:13]},
+        **{i: "memo" for i in letter_ids[:10]},
+    }
+    _write_pred(cand_under, golden_df, gsha, "c" * 64, under_overrides)
+
+    res_over = evaluate_golden_gate(
+        champion_path=champ,
+        candidate_path=cand_over,
+        golden_csv=golden_csv,
+        golden_lock=golden_lock,
+        gate_config=gate_cfg,
+        data_config=data_cfg,
+    )
+    form_delta_over = res_over["per_class"]["form"]["delta"]
+    assert res_over["candidate_macro_f1"] >= res_over["champion_macro_f1"]
+    assert -0.06 < form_delta_over < -0.05, f"Expected just over 5pt drop, got {form_delta_over}"
+    assert res_over["passed"] is False
+    assert any("form" in f for f in res_over["failures"])
+
+    res_under = evaluate_golden_gate(
+        champion_path=champ,
+        candidate_path=cand_under,
+        golden_csv=golden_csv,
+        golden_lock=golden_lock,
+        gate_config=gate_cfg,
+        data_config=data_cfg,
+    )
+    form_delta_under = res_under["per_class"]["form"]["delta"]
+    assert res_under["candidate_macro_f1"] >= res_under["champion_macro_f1"]
+    assert -0.05 < form_delta_under < 0.0, f"Expected under 5pt drop, got {form_delta_under}"
+    assert res_under["passed"] is True, f"Unexpected failures: {res_under['failures']}"

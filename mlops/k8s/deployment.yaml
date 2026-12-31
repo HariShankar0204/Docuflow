@@ -1,6 +1,5 @@
 # 2-replica API Deployment with zero-downtime RollingUpdate (Correction 9).
-# NOTE: `resources.requests` / `resources.limits` are intentionally UNSET during the
-# Phase 4 measurement run. Lock them only after reviewing measured in-pod RSS and latency.
+# Phase 4 limits: cpu 500m req / 2 limit, memory 1280Mi req / 2Gi limit; TF/OMP threads=2.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -67,6 +66,13 @@ spec:
             preStop:
               exec:
                 command: ["python", "-c", "import time; time.sleep(3)"]
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1280Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

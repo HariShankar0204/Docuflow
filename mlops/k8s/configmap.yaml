@@ -5,6 +5,9 @@ metadata:
 data:
   DOCUFLOW_MODEL_META_PATH: /app/model/model_meta.json
   TF_CPP_MIN_LOG_LEVEL: "2"
+  OMP_NUM_THREADS: "2"
+  TF_NUM_INTRAOP_THREADS: "2"
+  TF_NUM_INTEROP_THREADS: "2"
   MPLCONFIGDIR: /tmp/matplotlib
   KERAS_HOME: /tmp/keras
   XDG_CACHE_HOME: /tmp/.cache

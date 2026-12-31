@@ -35,7 +35,7 @@ and are linked here from `docs/`.
   - [../reports/phase3_serving_latency.md](../reports/phase3_serving_latency.md)
   - [../reports/phase3_serving_latency.json](../reports/phase3_serving_latency.json)
 
-## Phase 3b — OCR Comparison (`dev` Only) & Layout-Aware Extraction
+## Phase 3b — OCR Comparison (`dev` Only) & Layout-Aware Extraction — closed (`FAIL_KEEP_RULES`, no follow-up run; app keeps Phase 3 Tesseract rules)
 - Step 1 OCR comparison on `sroie_dev_split.csv` (`125` receipts, strict `+5.0 pt` weighted exact-alnum bar, no 3-of-4 route; `rapidocr_ppocr` passed at `+18.00 pts`, CPU `p95 = 3,206.2 ms` exceeds `2,500 ms` preference & Step 2 `3,000 ms` end-to-end bar):
   - [../reports/phase3b_ocr_comparison_dev.md](../reports/phase3b_ocr_comparison_dev.md)
   - [../reports/phase3b_ocr_comparison_dev.json](../reports/phase3b_ocr_comparison_dev.json)
@@ -54,3 +54,7 @@ and are linked here from `docs/`.
 - Step 2 LiLT fine-tuning (`SCUT-DLVCLab/lilt-roberta-en-base`, MIT) on `sroie_train_split.csv` (501 receipts, `ppocrv6_small_1600_cls0` OCR output) judged on `sroie_dev_split.csv` (125 receipts): **`FAIL_KEEP_RULES`** (`+9.60 pts` all-4-norm vs `+15.0` bar; `date` `-13.60 pts` vs `-2.0` bar; size `524.29 MB`, e2e CPU `p95 = 2,485.9 ms`, train `21.75 min`).
   - [../reports/phase3b_lilt_dev.md](../reports/phase3b_lilt_dev.md)
   - [../reports/phase3b_lilt_dev.json](../reports/phase3b_lilt_dev.json)
+- Final locked limits (`cpu: "2"`, `1280Mi`/`2Gi`, `OMP=2`, `INTRA=2`, `INTER=2`, `max_cpu_p95_latency_ms = 250.0`), `4×40MP` stress tests, real-traffic rolling restart, warmup, and Tesseract `5.3.4` vs `5.5.0` audit:
+  - [../reports/phase4_limits_and_checks.md](../reports/phase4_limits_and_checks.md)
+  - [../reports/phase4_limits_and_checks.json](../reports/phase4_limits_and_checks.json)
+  - [../reports/phase4_checks12_threads2_2gi.json](../reports/phase4_checks12_threads2_2gi.json)

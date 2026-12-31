@@ -1,0 +1,262 @@
+{
+  "cold_start_warmup_ready_s": 30,
+  "applied_limits": {
+    "docuflow_api": {
+      "requests": {
+        "cpu": "500m",
+        "memory": "1Gi"
+      },
+      "limits": {
+        "cpu": "2",
+        "memory": "1536Mi"
+      }
+    },
+    "docuflow_postgres": {
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+      }
+    },
+    "gate_max_cpu_p95_latency_ms": 250.0
+  },
+  "idle_api_pods_mb": {
+    "docuflow-api-9c449b64c-5btjk": {
+      "cgroup_current_mb": 917.7,
+      "cgroup_peak_mb": 955.7,
+      "pid1_rss_mb": 1057.2
+    },
+    "docuflow-api-9c449b64c-n8kpr": {
+      "cgroup_current_mb": 1117.8,
+      "cgroup_peak_mb": 1367.6,
+      "pid1_rss_mb": 930.8
+    }
+  },
+  "idle_postgres_pod_mb": {
+    "docuflow-postgres-79976d688c-b6hmj": {
+      "cgroup_current_mb": 41.0,
+      "cgroup_peak_mb": 46.3,
+      "pid1_rss_mb": 19.2
+    }
+  },
+  "idle_host_free_m": "total        used        free      shared  buff/cache   available\nMem:            7775        4249          87          52        3683        3526\nSwap:           2048         219        1828",
+  "max_size_png_info": {
+    "width": 5000,
+    "height": 8000,
+    "pixels": 40000000,
+    "bytes": 216092,
+    "mb": 0.206
+  },
+  "check1_seq_classify_30": {
+    "statuses": {
+      "200": 30
+    },
+    "latency_ms": {
+      "mean": 280.0,
+      "p50": 276.7,
+      "p95": 376.5,
+      "max": 403.7,
+      "first": 187.1
+    }
+  },
+  "check1_seq_extract_15": {
+    "statuses": {
+      "200": 15
+    },
+    "latency_ms": {
+      "mean": 757.2,
+      "p50": 735.7,
+      "p95": 1347.7,
+      "max": 1565.7,
+      "first": 495.4
+    }
+  },
+  "check1_post_seq_api_pods_mb": {
+    "docuflow-api-9c449b64c-5btjk": {
+      "cgroup_current_mb": 895.4,
+      "cgroup_peak_mb": 955.7,
+      "pid1_rss_mb": 1053.1
+    },
+    "docuflow-api-9c449b64c-n8kpr": {
+      "cgroup_current_mb": 1055.1,
+      "cgroup_peak_mb": 1367.6,
+      "pid1_rss_mb": 864.4
+    }
+  },
+  "check2_max_size_4x_classify": {
+    "status_codes": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "latency_ms": {
+      "mean": 2900.5,
+      "p50": 2874.4,
+      "p95": 4312.1,
+      "max": 4480.7,
+      "first": 2392.5
+    },
+    "peak_cgroup_current_mb": 1456.2,
+    "peak_cgroup_peak_mb": 1514.4,
+    "peak_pid1_rss_mb": 1300.1,
+    "pods_after": {
+      "docuflow-api-9c449b64c-5btjk": {
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "last_terminated_reason": null
+      },
+      "docuflow-api-9c449b64c-n8kpr": {
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "last_terminated_reason": null
+      }
+    },
+    "post_mem_mb": {
+      "docuflow-api-9c449b64c-5btjk": {
+        "cgroup_current_mb": 869.5,
+        "cgroup_peak_mb": 955.7,
+        "pid1_rss_mb": 1047.3
+      },
+      "docuflow-api-9c449b64c-n8kpr": {
+        "cgroup_current_mb": 1012.9,
+        "cgroup_peak_mb": 1514.4,
+        "pid1_rss_mb": 856.5
+      }
+    },
+    "all_200": true
+  },
+  "check2_max_size_4x_extract": {
+    "status_codes": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "latency_ms": {
+      "mean": 2725.1,
+      "p50": 2721.1,
+      "p95": 4150.4,
+      "max": 4307.0,
+      "first": 1151.2
+    },
+    "peak_cgroup_current_mb": 1401.4,
+    "peak_cgroup_peak_mb": 1514.4,
+    "peak_pid1_rss_mb": 1246.7,
+    "pods_after": {
+      "docuflow-api-9c449b64c-5btjk": {
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "last_terminated_reason": null
+      },
+      "docuflow-api-9c449b64c-n8kpr": {
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "last_terminated_reason": null
+      }
+    },
+    "post_mem_mb": {
+      "docuflow-api-9c449b64c-5btjk": {
+        "cgroup_current_mb": 863.1,
+        "cgroup_peak_mb": 955.7,
+        "pid1_rss_mb": 1046.6
+      },
+      "docuflow-api-9c449b64c-n8kpr": {
+        "cgroup_current_mb": 1009.2,
+        "cgroup_peak_mb": 1514.4,
+        "pid1_rss_mb": 856.1
+      }
+    },
+    "all_200": true
+  },
+  "check3_rollout_real_traffic": {
+    "duration_s": 28.1,
+    "probe": {
+      "cls_ok": 41,
+      "cls_fail": 0,
+      "ext_ok": 40,
+      "ext_fail": 0
+    },
+    "stderr_tail": "All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.\nIf you don't see a command prompt, try pressing enter.\n"
+  },
+  "check6_tesseract_version_comparison": {
+    "n_receipts": 100,
+    "laptop_version": "tesseract 5.3.4",
+    "pod_version": "tesseract 5.5.0",
+    "receipts_with_any_field_diff": 9,
+    "diff_value_counts": {
+      "company": 9,
+      "date": 0,
+      "address": 2,
+      "total": 0
+    },
+    "diff_found_counts": {
+      "company": 1,
+      "date": 0,
+      "address": 1,
+      "total": 0
+    },
+    "per_field_norm_accuracy": {
+      "company": {
+        "support": 100,
+        "laptop": 0.43,
+        "pod": 0.47,
+        "delta_pod_minus_laptop_pts": 4.0
+      },
+      "date": {
+        "support": 100,
+        "laptop": 0.83,
+        "pod": 0.83,
+        "delta_pod_minus_laptop_pts": 0.0
+      },
+      "address": {
+        "support": 100,
+        "laptop": 0.14,
+        "pod": 0.14,
+        "delta_pod_minus_laptop_pts": 0.0
+      },
+      "total": {
+        "support": 99,
+        "laptop": 0.6364,
+        "pod": 0.6364,
+        "delta_pod_minus_laptop_pts": 0.0
+      }
+    },
+    "all_4_norm_of_all_100": {
+      "laptop_count": 2,
+      "pod_count": 2,
+      "delta_pts": 0.0
+    }
+  },
+  "final_api_pods": {
+    "docuflow-api-7cdc559647-7r5pm": {
+      "phase": "Running",
+      "ready": true,
+      "restart_count": 0,
+      "last_terminated_reason": null
+    },
+    "docuflow-api-7cdc559647-kknq2": {
+      "phase": "Running",
+      "ready": true,
+      "restart_count": 0,
+      "last_terminated_reason": null
+    }
+  },
+  "final_postgres_pods": {
+    "docuflow-postgres-79976d688c-b6hmj": {
+      "phase": "Running",
+      "ready": true,
+      "restart_count": 0,
+      "last_terminated_reason": null
+    }
+  },
+  "final_host_free_m": "total        used        free      shared  buff/cache   available\nMem:            7775        3938         551          48        3554        3837\nSwap:           2048         230        1817",
+  "all_checks_passed": true
+}

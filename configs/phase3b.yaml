@@ -73,7 +73,14 @@ step1_ocr:
       system_binary: "tesseract 5.3.4"
 
 step2_layout_model:
-  status: pending_step1_signoff
+  status: closed_fail_keep_rules
+  verdict: FAIL_KEEP_RULES
+  follow_up_training_run: false
+  closed_reason: >-
+    LiLT on dev (125 receipts, ppocrv6_small_1600_cls0) scored +9.60 pts all-4-norm
+    (38.40% vs 28.80%; bar >= +15.0 pts) and date dropped -13.60 pts (76.00% vs 89.60%;
+    bar >= -2.0 pts). Phase 3b is closed with no follow-up training run; the app keeps
+    Phase 3 Tesseract rules and sroie_test was not touched.
   primary_model: "SCUT-DLVCLab/lilt-roberta-en-base"
   primary_license: "MIT"
   backup_model: "microsoft/layoutlm-base-uncased"

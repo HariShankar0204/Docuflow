@@ -11,5 +11,6 @@ gate:
   min_macro_f1_delta: 0.0
   # No single class F1 may drop by more than 0.05 (5 percentage points).
   max_per_class_drop: 0.05
-  # Deferred until real CPU latency is measured in Phase 2/3.
-  max_cpu_p95_latency_ms: null
+  # Approved for testing after Phase 4 in-pod measurement (warm /classify p95 = 135.2 ms;
+  # local golden CPU p95 = 100.65 ms).
+  max_cpu_p95_latency_ms: 250.0

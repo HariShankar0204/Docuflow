@@ -53,11 +53,22 @@ class KerasClassifier:
 
         if self.device == "cpu":
             tf.config.set_visible_devices([], "GPU")
-        self._model = keras.models.load_model(self.model_path)
-        if int(self._model.input_shape[1]) != self.image_size:
+        intra = os.getenv("TF_NUM_INTRAOP_THREADS", "").strip()
+        inter = os.getenv("TF_NUM_INTEROP_THREADS", "").strip()
+        if intra:
+            tf.config.threading.set_intra_op_parallelism_threads(int(intra))
+        if inter:
+            tf.config.threading.set_inter_op_parallelism_threads(int(inter))
+        loaded = keras.models.load_model(self.model_path)
+        if int(loaded.input_shape[1]) != self.image_size:
             raise RuntimeError(
-                f"Loaded model input_shape {self._model.input_shape} != {self.image_size}"
+                f"Loaded model input_shape {loaded.input_shape} != {self.image_size}"
             )
+        # Run one dummy warmup prediction BEFORE exposing the model so TF graph tracing
+        # completes prior to /ready returning 200 (avoids multi-second first-request spike).
+        dummy = np.zeros((1, self.image_size, self.image_size, 3), dtype=np.float32)
+        loaded.predict(dummy, verbose=0)
+        self._model = loaded
 
     def is_loaded(self) -> bool:
         return self._model is not None

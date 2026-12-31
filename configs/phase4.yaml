@@ -40,8 +40,23 @@ kubernetes:
   replicas: 2
   kind_version: v0.33.0
   kubectl_version: v1.38.0
-  # Limits stay null until in-pod memory and latency measurements are reviewed.
-  limits_locked: false
+  limits_locked: true
+  api_requests:
+    cpu: 500m
+    memory: 1280Mi
+  api_limits:
+    cpu: "2"
+    memory: 2Gi
+  postgres_requests:
+    cpu: 100m
+    memory: 128Mi
+  postgres_limits:
+    cpu: 500m
+    memory: 512Mi
+  env_threads:
+    OMP_NUM_THREADS: 2
+    TF_NUM_INTRAOP_THREADS: 2
+    TF_NUM_INTEROP_THREADS: 2
 
 golden:
   predictions_dir: reports/golden
