@@ -41,6 +41,13 @@ kubernetes:
   kind_version: v0.33.0
   kubectl_version: v1.38.0
   limits_locked: true
+  max_concurrent_images_per_pod: 1
+  omp_thread_limit: 1
+  ocr_timeout_seconds: 30
+  concurrency_limits_note: >-
+    max_concurrent_images=1 per pod keeps peak 40MP memory under 80% of 2Gi, but causes
+    long queueing waits on bursts (up to 8x OCR time on a single pod) and shares one slot
+    between /classify and /extract (a slow dense /extract blocks /classify on that pod).
   api_requests:
     cpu: 500m
     memory: 1280Mi

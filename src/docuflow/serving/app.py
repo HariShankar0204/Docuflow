@@ -10,11 +10,13 @@ Hard rules enforced:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
 import time
 import uuid
+import weakref
 from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
@@ -25,6 +27,7 @@ from fastapi.responses import JSONResponse, Response
 from PIL import Image
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from sqlalchemy import Engine
+from starlette.concurrency import run_in_threadpool
 
 from docuflow.data.quality import (
     ImageValidationError,
@@ -58,6 +61,11 @@ from docuflow.serving.schemas import (
 from docuflow.utils.config import load_env_file, load_yaml
 
 logger = logging.getLogger("docuflow.serving")
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.addHandler(_handler)
+    logger.setLevel(logging.INFO)
 
 OcrFn = Callable[[Image.Image], tuple[list[str], float]]
 
@@ -106,6 +114,7 @@ def create_app(
 
     model_version = str(serving_cfg["model_version"])
     ocr_rules_version = str(serving_cfg["ocr_rules_version"])
+    pod_name = os.getenv("HOSTNAME", "unknown")
     image_size = int(prep_cfg.get("winner_image_size", prep_cfg["image_size"]))
     resize_mode = str(prep_cfg["winner_resize_mode"])
     temperature = float(cal_cfg["temperature"])
@@ -169,8 +178,29 @@ def create_app(
     app = FastAPI(title="DocuFlow API", version="0.1.0")
     app.state.classifier = active_classifier
     app.state.engine = active_engine
+    max_concurrent_images = int(
+        os.getenv(
+            "DOCUFLOW_MAX_CONCURRENT_IMAGES",
+            str(serving_cfg.get("max_concurrent_images", 1)),
+        )
+    )
+    if max_concurrent_images < 1:
+        raise ValueError(f"max_concurrent_images must be >= 1, got {max_concurrent_images}")
+    semaphores_by_loop: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore] = (
+        weakref.WeakKeyDictionary()
+    )
+
+    def _image_semaphore() -> asyncio.Semaphore:
+        loop = asyncio.get_running_loop()
+        sem = semaphores_by_loop.get(loop)
+        if sem is None:
+            sem = asyncio.Semaphore(max_concurrent_images)
+            semaphores_by_loop[loop] = sem
+        return sem
+
     app.state.metrics = metrics
     app.state.classes = classes
+    app.state.max_concurrent_images = max_concurrent_images
 
     def _record_http_metric(endpoint: str, status_code: int, elapsed_s: float) -> None:
         metrics.requests_total.labels(endpoint=endpoint, status_code=str(status_code)).inc()
@@ -220,7 +250,9 @@ def create_app(
     @app.get("/ready", response_model=ReadyResponse)
     async def ready() -> JSONResponse:
         model_ok = app.state.classifier is not None and app.state.classifier.is_loaded()
-        db_ok = app.state.engine is not None and ping_database(app.state.engine)
+        db_ok = app.state.engine is not None and await run_in_threadpool(
+            ping_database, app.state.engine
+        )
         is_ready = model_ok and db_ok
         code = 200 if is_ready else 503
         payload = ReadyResponse(
@@ -243,17 +275,24 @@ def create_app(
         t0 = time.perf_counter()
         request_id = str(uuid.uuid4())
         raw_bytes = await _read_upload_bounded(image, float(upload_cfg["max_upload_mb"]))
-        img = _decode_request_image(raw_bytes)
 
         clf = app.state.classifier
         if clf is None or not clf.is_loaded():
             _record_http_metric("/classify", 503, time.perf_counter() - t0)
             raise HTTPException(status_code=503, detail="Classifier model is not loaded.")
 
-        stats = compute_extended_quality_stats(img)
-        quality_flags = evaluate_quality_gate(stats, qg_cfg)
+        def _decode_and_classify() -> tuple[list[str], np.ndarray]:
+            img = _decode_request_image(raw_bytes)
+            try:
+                stats = compute_extended_quality_stats(img)
+                flags = evaluate_quality_gate(stats, qg_cfg)
+                raw_logits = clf.predict_logits(img).reshape(1, -1)
+                return flags, raw_logits
+            finally:
+                img.close()
 
-        logits = clf.predict_logits(img).reshape(1, -1)
+        async with _image_semaphore():
+            quality_flags, logits = await run_in_threadpool(_decode_and_classify)
         probs = softmax(logits, temperature=temperature)
         probs_row = probs[0]
         top_idx = np.argsort(-probs_row)[:3]
@@ -307,6 +346,7 @@ def create_app(
         _log_event(
             {
                 "event": "classify",
+                "pod_name": pod_name,
                 "request_id": request_id,
                 "status_code": 200,
                 "label": pred_label,
@@ -337,16 +377,41 @@ def create_app(
         t0 = time.perf_counter()
         request_id = str(uuid.uuid4())
         raw_bytes = await _read_upload_bounded(image, float(upload_cfg["max_upload_mb"]))
-        img = _decode_request_image(raw_bytes)
 
         if ocr_fn is None and not is_tesseract_available():
             _record_http_metric("/extract", 503, time.perf_counter() - t0)
             raise HTTPException(status_code=503, detail="OCR engine is not available.")
 
-        stats = compute_extended_quality_stats(img)
-        quality_flags = evaluate_quality_gate(stats, qg_cfg)
+        def _decode_and_extract() -> tuple[list[str], list[str]]:
+            img = _decode_request_image(raw_bytes)
+            try:
+                stats = compute_extended_quality_stats(img)
+                flags = evaluate_quality_gate(stats, qg_cfg)
+                ocr_lines, _ = active_ocr(img)
+                return flags, ocr_lines
+            finally:
+                img.close()
 
-        lines, _ = active_ocr(img)
+        try:
+            async with _image_semaphore():
+                quality_flags, lines = await run_in_threadpool(_decode_and_extract)
+        except RuntimeError as exc:
+            if "timeout" not in str(exc).lower():
+                raise
+            elapsed_s = time.perf_counter() - t0
+            _record_http_metric("/extract", 504, elapsed_s)
+            _log_event(
+                {
+                    "event": "extract",
+                    "pod_name": pod_name,
+                    "request_id": request_id,
+                    "status_code": 504,
+                    "error": "ocr_timeout",
+                    "model_version": ocr_rules_version,
+                    "latency_ms": round(elapsed_s * 1000.0, 2),
+                }
+            )
+            raise HTTPException(status_code=504, detail="OCR processing timed out.") from exc
         extracted = extract_receipt_fields(lines)
         fields = [
             ExtractedField(
@@ -375,6 +440,7 @@ def create_app(
         _log_event(
             {
                 "event": "extract",
+                "pod_name": pod_name,
                 "request_id": request_id,
                 "status_code": 200,
                 "decision": "review",

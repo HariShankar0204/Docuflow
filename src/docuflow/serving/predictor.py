@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Protocol
 
@@ -36,6 +37,7 @@ class KerasClassifier:
         self.resize_mode = resize_mode
         self.device = device
         self._model = None
+        self._infer_lock = threading.Lock()
 
     def load(self) -> None:
         if not self.model_path.exists():
@@ -83,5 +85,6 @@ class KerasClassifier:
         resized = gray.resize((self.image_size, self.image_size), Image.Resampling.BILINEAR)
         arr = np.asarray(resized, dtype=np.float32)
         batch = np.repeat(arr[None, :, :, None], repeats=3, axis=-1)
-        logits = self._model.predict(batch, verbose=0)
+        with self._infer_lock:
+            logits = self._model.predict(batch, verbose=0)
         return np.asarray(logits[0], dtype=np.float32)

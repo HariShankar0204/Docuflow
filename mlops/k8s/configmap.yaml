@@ -4,8 +4,10 @@ metadata:
   name: docuflow-config
 data:
   DOCUFLOW_MODEL_META_PATH: /app/model/model_meta.json
+  DOCUFLOW_MAX_CONCURRENT_IMAGES: "1"
   TF_CPP_MIN_LOG_LEVEL: "2"
   OMP_NUM_THREADS: "2"
+  OMP_THREAD_LIMIT: "1"
   TF_NUM_INTRAOP_THREADS: "2"
   TF_NUM_INTEROP_THREADS: "2"
   MPLCONFIGDIR: /tmp/matplotlib

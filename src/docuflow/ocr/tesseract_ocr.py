@@ -20,7 +20,7 @@ def run_ocr(
     psm: int = 6,
     max_side: int = 2400,
     lang: str = "eng",
-    timeout_seconds: int = 15,
+    timeout_seconds: int = 30,
 ) -> tuple[list[str], float]:
     """Run Tesseract OCR in memory on a PIL image; return (non-empty lines, latency_ms).
 

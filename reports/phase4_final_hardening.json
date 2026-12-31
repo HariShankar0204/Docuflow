@@ -1,0 +1,222 @@
+{
+  "settings": {
+    "max_concurrent_images_per_pod": 1,
+    "omp_thread_limit": 1,
+    "omp_num_threads": 2,
+    "tf_intra_threads": 2,
+    "tf_inter_threads": 2,
+    "ocr_timeout_seconds": 30,
+    "api_requests": {
+      "cpu": "500m",
+      "memory": "1280Mi"
+    },
+    "api_limits": {
+      "cpu": "2",
+      "memory": "2Gi"
+    },
+    "mem_pass_threshold_80pct_mib": 1638.4,
+    "client_timeout_s": 240.0
+  },
+  "single_pod_classify_8x40mp": {
+    "mode": "single_pod",
+    "target_pod": "docuflow-api-d4fbd59b4-jgxr8",
+    "endpoint": "/classify",
+    "passed": true,
+    "status_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "pod_request_counts": {
+      "docuflow-api-d4fbd59b4-jgxr8": 0,
+      "docuflow-api-d4fbd59b4-zvmw4": 0
+    },
+    "restarts_ok": true,
+    "mem_under_80pct_2gi": true,
+    "peak_cgroup_peak_mib": 1446.6,
+    "peak_cgroup_pct_of_2gi": 70.63,
+    "peak_pid1_rss_mib": 1535.0,
+    "latency_ms": {
+      "mean": 4272.7,
+      "p50": 4236.3,
+      "p95": 6855.7,
+      "max": 7177.0,
+      "min": 1462.0
+    },
+    "longest_wait_ms": 7177.0,
+    "probes_ok": true,
+    "health_max_ms": 38.6,
+    "ready_max_ms": 14.1
+  },
+  "single_pod_extract_8x40mp": {
+    "mode": "single_pod",
+    "target_pod": "docuflow-api-745fbddf9f-jjl52",
+    "endpoint": "/extract",
+    "passed": true,
+    "status_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "pod_request_counts": {
+      "docuflow-api-745fbddf9f-jjl52": 0,
+      "docuflow-api-745fbddf9f-z7l72": 0
+    },
+    "restarts_ok": true,
+    "mem_under_80pct_2gi": true,
+    "peak_cgroup_peak_mib": 1354.0,
+    "peak_cgroup_pct_of_2gi": 66.11,
+    "peak_pid1_rss_mib": 1664.6,
+    "latency_ms": {
+      "mean": 58130.9,
+      "p50": 57493.6,
+      "p95": 100445.3,
+      "max": 105166.3,
+      "min": 12627.8
+    },
+    "longest_wait_ms": 105166.3,
+    "probes_ok": true,
+    "health_max_ms": 11.2,
+    "ready_max_ms": 21.5
+  },
+  "service_classify_8x40mp": {
+    "mode": "service_connection_close",
+    "endpoint": "/classify",
+    "passed": true,
+    "status_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "pod_request_counts": {
+      "docuflow-api-9464489c6-2mgqt": 0,
+      "docuflow-api-9464489c6-6n2nn": 0
+    },
+    "restarts_ok": true,
+    "mem_under_80pct_2gi": true,
+    "peak_cgroup_peak_mib": 1284.8,
+    "peak_cgroup_pct_of_2gi": 62.73,
+    "peak_pid1_rss_mib": 1610.1,
+    "latency_ms": {
+      "mean": 3787.0,
+      "p50": 3528.3,
+      "p95": 6084.6,
+      "max": 6364.9,
+      "min": 1744.8
+    },
+    "longest_wait_ms": 6364.9,
+    "after_api_pods_mib": {
+      "docuflow-api-9464489c6-2mgqt": {
+        "cgroup_current_mib": 749.9,
+        "cgroup_peak_mib": 1226.9,
+        "pid1_rss_mib": 1119.6
+      },
+      "docuflow-api-9464489c6-6n2nn": {
+        "cgroup_current_mib": 657.7,
+        "cgroup_peak_mib": 1284.8,
+        "pid1_rss_mib": 1027.4
+      }
+    }
+  },
+  "service_extract_8x40mp": {
+    "mode": "service_connection_close",
+    "endpoint": "/extract",
+    "passed": true,
+    "status_codes": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "pod_request_counts": {
+      "docuflow-api-568f898f9c-4t7mx": 0,
+      "docuflow-api-568f898f9c-l2m6d": 0
+    },
+    "restarts_ok": true,
+    "mem_under_80pct_2gi": true,
+    "peak_cgroup_peak_mib": 1320.6,
+    "peak_cgroup_pct_of_2gi": 64.48,
+    "peak_pid1_rss_mib": 1505.3,
+    "latency_ms": {
+      "mean": 37619.5,
+      "p50": 36297.4,
+      "p95": 65529.3,
+      "max": 70260.6,
+      "min": 14407.9
+    },
+    "longest_wait_ms": 70260.6,
+    "after_api_pods_mib": {
+      "docuflow-api-568f898f9c-4t7mx": {
+        "cgroup_current_mib": 790.5,
+        "cgroup_peak_mib": 1320.6,
+        "pid1_rss_mib": 1113.8
+      },
+      "docuflow-api-568f898f9c-l2m6d": {
+        "cgroup_current_mib": 787.2,
+        "cgroup_peak_mib": 1273.5,
+        "pid1_rss_mib": 1177.8
+      }
+    }
+  },
+  "normal_latency": {
+    "passed": true,
+    "classify_30": {
+      "all_200": true,
+      "latency_ms": {
+        "mean": 167.3,
+        "p50": 163.3,
+        "p95": 194.6,
+        "max": 224.3,
+        "min": 158.3
+      },
+      "p95_under_250ms": true
+    },
+    "extract_15": {
+      "all_200": true,
+      "latency_ms": {
+        "mean": 441.9,
+        "p50": 432.4,
+        "p95": 723.8,
+        "max": 829.8,
+        "min": 222.6
+      }
+    }
+  },
+  "rolling_restart_real_uploads": {
+    "passed": true,
+    "duration_s": 25.1,
+    "probe": {
+      "cls_ok": 46,
+      "cls_fail": 0,
+      "ext_ok": 46,
+      "ext_fail": 0
+    },
+    "memory": {
+      "max_api_pods_seen": 3,
+      "peak_combined_api_mib": 1928.3,
+      "peak_total_app_plus_pg_mib": 1973.0,
+      "docker_stat_at_peak": "docuflow-control-plane mem=3.779GiB / 7.594GiB cpu=85.58%",
+      "host_free_at_peak": "total        used        free      shared  buff/cache   available\nMem:            7775        4605         297          46        3110        3169\nSwap:           2048         323        1724"
+    }
+  },
+  "all_passed": true
+}

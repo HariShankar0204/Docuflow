@@ -18,6 +18,8 @@ serving:
   classifier_model_path: data/processed/phase2/effnetb0_stage_b_40ep_320/best.keras
   classifier_model_sha256: b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541
   device: cpu
+  # Per-pod semaphore limiting simultaneous image decode/inference; extra requests wait.
+  max_concurrent_images: 1
 
 upload_limits:
   max_upload_mb: 10

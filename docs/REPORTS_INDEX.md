@@ -58,3 +58,7 @@ and are linked here from `docs/`.
   - [../reports/phase4_limits_and_checks.md](../reports/phase4_limits_and_checks.md)
   - [../reports/phase4_limits_and_checks.json](../reports/phase4_limits_and_checks.json)
   - [../reports/phase4_checks12_threads2_2gi.json](../reports/phase4_checks12_threads2_2gi.json)
+- Final hardening (`max_concurrent_images=1`, `OMP_THREAD_LIMIT=1`, `timeout=30s`, `504` on OCR timeout, `pod_name` JSON logs, `4/4` Service pod split, `8×40MP` tests, rolling restart `46/0` & `46/0`, documented limits):
+  - [../reports/phase4_final_hardening.md](../reports/phase4_final_hardening.md)
+  - [../reports/phase4_final_hardening.json](../reports/phase4_final_hardening.json)
+  - Superseded failed `max=2` diagnostic run: [../reports/phase4_concurrency_followup.json](../reports/phase4_concurrency_followup.json)
