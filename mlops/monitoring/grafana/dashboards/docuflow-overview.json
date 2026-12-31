@@ -1,0 +1,110 @@
+{
+  "uid": "docuflow-overview",
+  "title": "DocuFlow Overview (Phase 5)",
+  "tags": ["docuflow", "mlops"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Scraped API Pods (Up)",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [{ "expr": "count(up{job=\"docuflow-api\"} == 1)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 2 }] } } }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Requests (/classify + /extract)",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [{ "expr": "sum(docuflow_requests_total)", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Quality-Gate Rejections (count)",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [{ "expr": "sum(docuflow_classify_decisions_total{reason=\"low_image_quality\"}) or vector(0)", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Live Model Version (per pod)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "options": { "textMode": "name", "colorMode": "value" },
+      "targets": [{ "expr": "docuflow_model_info", "legendFormat": "{{pod}}: {{model_version}}", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Request Rate & 5xx Error Rate (req/s)",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [
+        { "expr": "sum by (endpoint) (rate(docuflow_requests_total[1m]))", "legendFormat": "{{endpoint}} req/s", "refId": "A" },
+        { "expr": "sum by (endpoint) (rate(docuflow_errors_total{status_code=~\"5..\"}[1m]))", "legendFormat": "{{endpoint}} 5xx/s", "refId": "B" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Latency p50 / p95 (seconds)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 4 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le, endpoint) (rate(docuflow_request_latency_seconds_bucket[2m])))", "legendFormat": "{{endpoint}} p50", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(docuflow_request_latency_seconds_bucket[2m])))", "legendFormat": "{{endpoint}} p95", "refId": "B" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Review-Queue Rate & Quality-Gate Reject Rate",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 11 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [
+        { "expr": "sum(rate(docuflow_classify_decisions_total{decision=\"review\"}[2m])) / clamp_min(sum(rate(docuflow_classify_decisions_total[2m])), 1e-9)", "legendFormat": "review_rate", "refId": "A" },
+        { "expr": "sum(rate(docuflow_classify_decisions_total{reason=\"low_image_quality\"}[2m])) / clamp_min(sum(rate(docuflow_classify_decisions_total[2m])), 1e-9)", "legendFormat": "quality_gate_reject_rate", "refId": "B" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Calibrated Confidence Quantiles (/classify)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 11 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(docuflow_classify_confidence_bucket[2m])))", "legendFormat": "median", "refId": "A" },
+        { "expr": "histogram_quantile(0.10, sum by (le) (rate(docuflow_classify_confidence_bucket[2m])))", "legendFormat": "p10", "refId": "B" },
+        { "expr": "histogram_quantile(0.90, sum by (le) (rate(docuflow_classify_confidence_bucket[2m])))", "legendFormat": "p90", "refId": "C" }
+      ],
+      "fieldConfig": { "defaults": { "min": 0, "max": 1 } }
+    },
+    {
+      "id": 9,
+      "type": "barchart",
+      "title": "Predicted Class Counts (/classify)",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [{ "expr": "sum by (label) (docuflow_classify_predictions_total)", "legendFormat": "{{label}}", "instant": true, "refId": "A" }]
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "OCR Field Found Rate (/extract, suggestions only)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "docuflow-prom" },
+      "targets": [{ "expr": "sum by (field) (docuflow_ocr_fields_total{found=\"true\"}) / clamp_min(sum by (field) (docuflow_ocr_fields_total), 1e-9)", "legendFormat": "{{field}}", "instant": true, "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1 } }
+    }
+  ]
+}

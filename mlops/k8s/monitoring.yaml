@@ -1,0 +1,192 @@
+# Prometheus (v3.17.0, Apache-2.0) + Grafana (12.4.18, AGPL-3.0) inside kind.
+# Least-privilege RBAC discovers every docuflow-api pod individually by IP.
+# Local-demo credentials ONLY; access via kubectl port-forward bound to 127.0.0.1.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: docuflow-prometheus
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: docuflow-prometheus-pod-reader
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: docuflow-prometheus-pod-reader
+subjects:
+  - kind: ServiceAccount
+    name: docuflow-prometheus
+roleRef:
+  kind: Role
+  apiGroup: rbac.authorization.k8s.io
+  name: docuflow-prometheus-pod-reader
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docuflow-prometheus
+  labels:
+    app: docuflow-prometheus
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: docuflow-prometheus
+  template:
+    metadata:
+      labels:
+        app: docuflow-prometheus
+    spec:
+      serviceAccountName: docuflow-prometheus
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.17.0
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=6h
+          ports:
+            - name: http
+              containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+              readOnly: true
+            - name: tsdb
+              mountPath: /prometheus
+      volumes:
+        - name: config
+          configMap:
+            name: docuflow-prometheus-config
+        - name: tsdb
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docuflow-prometheus
+spec:
+  type: ClusterIP
+  selector:
+    app: docuflow-prometheus
+  ports:
+    - name: http
+      port: 9090
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docuflow-grafana
+  labels:
+    app: docuflow-grafana
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: docuflow-grafana
+  template:
+    metadata:
+      labels:
+        app: docuflow-grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:12.4.18
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: GF_SECURITY_ADMIN_USER
+              value: admin
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: local-kind-demo-only
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "false"
+            - name: GF_USERS_ALLOW_SIGN_UP
+              value: "false"
+            - name: GF_ANALYTICS_REPORTING_ENABLED
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+              value: "false"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          volumeMounts:
+            - name: datasources
+              mountPath: /etc/grafana/provisioning/datasources
+              readOnly: true
+            - name: dashboards-prov
+              mountPath: /etc/grafana/provisioning/dashboards
+              readOnly: true
+            - name: dashboards
+              mountPath: /var/lib/grafana/dashboards
+              readOnly: true
+      volumes:
+        - name: datasources
+          configMap:
+            name: docuflow-grafana-datasources
+        - name: dashboards-prov
+          configMap:
+            name: docuflow-grafana-dashboards-prov
+        - name: dashboards
+          configMap:
+            name: docuflow-grafana-dashboards
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docuflow-grafana
+spec:
+  type: ClusterIP
+  selector:
+    app: docuflow-grafana
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

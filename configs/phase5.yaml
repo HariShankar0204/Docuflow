@@ -1,0 +1,135 @@
+# Phase 5 configuration — LOCKED BEFORE running drift, shadow, or rollback evaluations.
+# Rules:
+# - Never use `test` or `golden` for drift reference, clean checks, or shadow replay.
+# - Image-statistic drift reference uses `train` (all 10,640 images).
+# - Confidence & class-mix reference uses a fixed, seeded stratified half of `val` (1,144 rows).
+# - Clean drift check uses the disjoint other half of `val` (1,144 rows).
+# - Damaged checks apply mild/medium/heavy transforms to `val_check_half` (1,144 rows).
+# - Candidate uses saved 224px EfficientNetB0 (`effnetb0_stage_b_40ep`). Compare TOP CLASS
+#   ONLY for flips because T=1.163965 and threshold=0.84 were set for the champion (`v1`).
+# - Shadow mode replays all 2,288 `val` images (no real live traffic; `val` was used to
+#   choose the champion).
+
+phase2_config: configs/phase2.yaml
+phase3_config: configs/phase3.yaml
+phase4_config: configs/phase4.yaml
+
+monitoring:
+  namespace: default
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    license: Apache-2.0
+    scrape_interval: 5s
+    evaluation_interval: 10s
+    retention: 6h
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+  grafana:
+    image: grafana/grafana:12.4.18
+    license: AGPL-3.0
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+  alerts:
+    expected_api_replicas: 2
+    classify_p95_max_seconds: 0.25
+    error_rate_5xx_max: 0.05
+    review_rate_max: 0.80
+    quality_gate_reject_rate_max: 0.05
+    confidence_median_min: 0.70
+
+drift:
+  locked_before_results: true
+  seed: 42
+  image_ref_split: train
+  image_ref_expected_rows: 10640
+  pred_ref_split: val_ref_half
+  clean_check_split: val_check_half
+  val_half_expected_rows: 1144
+  forbidden_splits:
+    - test
+    - golden
+  image_columns:
+    - width
+    - height
+    - brightness_mean
+    - brightness_std
+    - blur_laplacian_var
+    - near_white_ratio
+    - near_black_ratio
+  # Locked Evidently 0.7.23 thresholds (Wasserstein normed for numeric, Jensen-Shannon for label).
+  evidently_version: 0.7.23
+  evidently_image_drift_share_threshold: 0.30
+  evidently_column_drift_threshold: 0.10
+  # Locked quality-gate rejection alert threshold (matches Prometheus alert rule).
+  quality_gate_reject_rate_alert_threshold: 0.05
+  overall_alert_rule: >-
+    Fire if ANY of: (1) image dataset drifted_share >= 0.30, (2) confidence drift >= 0.10,
+    (3) pred_label drift >= 0.10, or (4) quality_gate_reject_rate > 0.05.
+  damages:
+    gaussian_blur:
+      unit: radius_px
+      mild: 0.75
+      medium: 1.5
+      heavy: 3.0
+    darken:
+      unit: multiplier
+      mild: 0.85
+      medium: 0.60
+      heavy: 0.30
+    gaussian_noise:
+      unit: sigma
+      mild: 10.0
+      medium: 25.0
+      heavy: 50.0
+    rotation:
+      unit: degrees_abs
+      mild: 2.0
+      medium: 8.0
+      heavy: 20.0
+
+candidate:
+  source_model_path: data/processed/phase2/effnetb0_stage_b_40ep/best.keras
+  expected_sha256: f29999c69876bd1a06cf33d5a8c8752a7088b6cc8deea3c1e09421444e7a52f9
+  mlflow_run_id: e7ff18eb311445c3bbd4d2513a73c39e
+  image_size: 224
+  resize_mode: stretch
+  temperature: 1.0
+  chosen_threshold: 0.84
+  version_label: phase2-effnetb0-224-v3
+  registry_alias: candidate
+  docker_tag: docuflow-api:m3
+  selection_note: >-
+    Saved 224px EfficientNetB0 (`effnetb0_stage_b_40ep`, matching the 40-epoch recipe of the
+    320px champion `v1`). Registered as v3 so Phase 4's worse-candidate v2 record stays intact.
+    Compare top class only for flips because T=1.163965 and threshold=0.84 were set for v1.
+
+shadow:
+  replay_split: val
+  expected_rows: 2288
+  extract_traffic_sample_count: 40
+  compare_flips_on: top_class_only
+  disclosure_note: >-
+    No real live traffic exists. Fixed replay of all 2,288 `val` images (and 40 `sroie_train`
+    receipts for `/extract` monitoring panels). IMPORTANT: `val` was used to select champion
+    v1, temperature T=1.163965, threshold=0.84, and `always_review_predicted_classes`.
+    Candidate v3 (`docuflow-api:m3`) runs sequentially/offline as a shadow mirror; only
+    champion v1 responses are returned by the live service.
+
+rollback_drill:
+  max_elapsed_seconds: 300.0
+  from_image_tag: docuflow-api:m3
+  from_registry_version: 3
+  to_image_tag: docuflow-api:m1
+  to_registry_version: 1
+  clock_rule: >-
+    Start clock when the simulated alert fires; stop clock only after `/ready` is 200 on both
+    replicas, `docuflow_model_info` reports v1 on both scraped pods, and a live `/classify`
+    call returns `model_version == "phase2-effnetb0-320-v1"`.

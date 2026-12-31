@@ -28,11 +28,23 @@ def build_model_metadata(
     phase2_cfg: dict[str, object],
     phase3_cfg: dict[str, object],
     alias: str | None = None,
+    image_size: int | None = None,
+    temperature: float | None = None,
+    chosen_threshold: float | None = None,
 ) -> dict[str, object]:
     """Create the immutable JSON metadata baked alongside `best.keras` in a release image."""
     prep = phase2_cfg["preprocessing"]  # type: ignore[index]
     cal = phase2_cfg["calibration"]  # type: ignore[index]
     serving = phase3_cfg["serving"]  # type: ignore[index]
+    resolved_size = (
+        int(image_size)
+        if image_size is not None
+        else int(prep.get("winner_image_size", prep["image_size"]))
+    )
+    resolved_temp = float(temperature) if temperature is not None else float(cal["temperature"])
+    resolved_thr = (
+        float(chosen_threshold) if chosen_threshold is not None else float(cal["chosen_threshold"])
+    )
     return {
         "model_name": model_name,
         "registry_version": int(registry_version),
@@ -40,10 +52,10 @@ def build_model_metadata(
         "alias_at_export": alias,
         "mlflow_run_id": mlflow_run_id,
         "model_sha256": model_sha256,
-        "image_size": int(prep.get("winner_image_size", prep["image_size"])),
+        "image_size": resolved_size,
         "resize_mode": str(prep["winner_resize_mode"]),
-        "temperature": float(cal["temperature"]),
-        "chosen_threshold": float(cal["chosen_threshold"]),
+        "temperature": resolved_temp,
+        "chosen_threshold": resolved_thr,
         "always_review_predicted_classes": [
             str(c) for c in (cal.get("always_review_predicted_classes") or [])
         ],
@@ -68,6 +80,9 @@ def register_run_model(
     alias: str | None = None,
     version_label: str | None = None,
     description: str = "",
+    image_size: int | None = None,
+    temperature: float | None = None,
+    chosen_threshold: float | None = None,
 ) -> dict[str, object]:
     """Upload `model_path` to an existing MLflow run, register a version, and optionally alias."""
 
@@ -90,7 +105,6 @@ def register_run_model(
     if run.info.status != "FINISHED":
         raise ValueError(f"MLflow run {run_id} status is {run.info.status}, expected FINISHED")
 
-    # Ensure registered model container exists.
     existing = [m.name for m in client.search_registered_models()]
     if model_name not in existing:
         client.create_registered_model(
@@ -98,7 +112,6 @@ def register_run_model(
             description="DocuFlow 16-class RVL-CDIP classifier (local registry, aliases only).",
         )
 
-    # Check whether this exact run_id + sha256 is already registered (idempotent).
     for mv in client.search_model_versions(f"name='{model_name}'"):
         if mv.run_id == run_id and mv.tags.get("model_sha256") == sha:
             version = int(mv.version)
@@ -113,7 +126,6 @@ def register_run_model(
                 "reused_existing_version": True,
             }
 
-    # Log raw Keras checkpoint under `model/best.keras` inside the run's artifact dir.
     model_filename = str(cfg4["export"]["model_filename"])
     existing_model_artifacts = [a.path for a in client.list_artifacts(run_id, path="model")]
     if f"model/{model_filename}" not in existing_model_artifacts:
@@ -124,8 +136,6 @@ def register_run_model(
             shutil.copy2(src_path, tmp_model)
             client.log_artifact(run_id, str(tmp_model), artifact_path="model")
 
-    # MLflow 3.x `register_model("runs:/...")` expects a LoggedModel flavor; for plain file
-    # artifacts (`model/best.keras`), use `create_model_version` pointing at the run's artifact URI.
     source_uri = f"{run.info.artifact_uri}/model"
     mv = client.create_model_version(name=model_name, source=source_uri, run_id=run_id)
     version = int(mv.version)
@@ -133,6 +143,12 @@ def register_run_model(
 
     client.set_model_version_tag(model_name, str(version), "model_sha256", sha)
     client.set_model_version_tag(model_name, str(version), "model_version_label", label)
+    if image_size is not None:
+        client.set_model_version_tag(model_name, str(version), "image_size", str(int(image_size)))
+    if temperature is not None:
+        client.set_model_version_tag(
+            model_name, str(version), "temperature", str(float(temperature))
+        )
     if description:
         client.update_model_version(model_name, str(version), description=description)
 
@@ -145,6 +161,9 @@ def register_run_model(
         phase2_cfg=cfg2,
         phase3_cfg=cfg3,
         alias=alias,
+        image_size=image_size,
+        temperature=temperature,
+        chosen_threshold=chosen_threshold,
     )
     import tempfile
 
@@ -176,7 +195,6 @@ def set_model_alias(config_path: str | Path, alias: str, version: int) -> dict[s
         raise ValueError(f"Unsupported alias {alias!r}; expected one of {sorted(allowed)}")
     client = _client(str(m_cfg["tracking_uri"]))
     model_name = str(m_cfg["registered_model_name"])
-    # Verify target version exists.
     mv = client.get_model_version(model_name, str(int(version)))
     client.set_registered_model_alias(model_name, alias, str(int(version)))
     return {
@@ -193,8 +211,8 @@ def resolve_model_version(
     *,
     version: int | None = None,
     alias: str | None = None,
-) -> tuple[int, str, str, str]:
-    """Return `(version, run_id, model_sha256, model_version_label)` by version or alias."""
+) -> tuple[int, str, str, str, dict[str, str]]:
+    """Return `(version, run_id, model_sha256, label, tags)` by version or alias."""
     if (version is None) == (alias is None):
         raise ValueError("Specify exactly one of `version` or `alias`.")
     cfg4 = load_yaml(config_path)
@@ -206,9 +224,10 @@ def resolve_model_version(
         if alias is not None
         else client.get_model_version(model_name, str(int(version)))
     )
-    sha = mv.tags.get("model_sha256", "")
-    label = mv.tags.get("model_version_label", f"{model_name}-m{mv.version}")
-    return int(mv.version), str(mv.run_id), str(sha), str(label)
+    tags = dict(mv.tags or {})
+    sha = tags.get("model_sha256", "")
+    label = tags.get("model_version_label", f"{model_name}-m{mv.version}")
+    return int(mv.version), str(mv.run_id), str(sha), str(label), tags
 
 
 def export_model_version(
@@ -217,6 +236,9 @@ def export_model_version(
     version: int | None = None,
     alias: str | None = None,
     out_dir: str | Path | None = None,
+    image_size: int | None = None,
+    temperature: float | None = None,
+    chosen_threshold: float | None = None,
 ) -> dict[str, object]:
     """Export exactly one registered model version + `model_meta.json` for Docker build."""
     import mlflow
@@ -227,7 +249,7 @@ def export_model_version(
     m_cfg = cfg4["mlflow"]
     exp_cfg = cfg4["export"]
 
-    ver, run_id, expected_sha, label = resolve_model_version(
+    ver, run_id, expected_sha, label, tags = resolve_model_version(
         config_path, version=version, alias=alias
     )
     mlflow.set_tracking_uri(str(m_cfg["tracking_uri"]))
@@ -258,6 +280,16 @@ def export_model_version(
             f"Exported model SHA-256 mismatch: expected {expected_sha}, got {actual_sha}"
         )
 
+    eff_size = (
+        image_size
+        if image_size is not None
+        else (int(tags["image_size"]) if "image_size" in tags else None)
+    )
+    eff_temp = (
+        temperature
+        if temperature is not None
+        else (float(tags["temperature"]) if "temperature" in tags else None)
+    )
     meta = build_model_metadata(
         model_name=str(m_cfg["registered_model_name"]),
         registry_version=ver,
@@ -267,6 +299,9 @@ def export_model_version(
         phase2_cfg=cfg2,
         phase3_cfg=cfg3,
         alias=alias,
+        image_size=eff_size,
+        temperature=eff_temp,
+        chosen_threshold=chosen_threshold,
     )
     dest_meta = target_dir / meta_filename
     dest_meta.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -286,6 +321,8 @@ def main() -> None:
     g.add_argument("--version", type=int)
     g.add_argument("--alias")
     p_exp.add_argument("--out-dir", type=Path, default=None)
+    p_exp.add_argument("--image-size", type=int, default=None)
+    p_exp.add_argument("--temperature", type=float, default=None)
 
     p_al = sub.add_parser("set-alias")
     p_al.add_argument("--alias", required=True)
@@ -310,6 +347,8 @@ def main() -> None:
             version=args.version,
             alias=args.alias,
             out_dir=args.out_dir,
+            image_size=args.image_size,
+            temperature=args.temperature,
         )
     else:
         res = set_model_alias(args.config, args.alias, args.version)

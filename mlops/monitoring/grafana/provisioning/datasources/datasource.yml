@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: docuflow-prom
+    type: prometheus
+    access: proxy
+    url: http://docuflow-prometheus:9090
+    isDefault: true
+    editable: false

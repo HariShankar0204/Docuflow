@@ -1,0 +1,12 @@
+# Isolated Phase 5 drift-report environment (.venv-5).
+# Kept separate from requirements.txt because evidently==0.7.23 requires pandas<3
+# (pandas 3.x removed `pandas.core.dtypes.common.infer_dtype_from_object`).
+# Licenses: evidently (Apache-2.0), pandas/numpy/scipy/scikit-learn (BSD-3),
+# Pillow (MIT-CMU), PyYAML (MIT).
+evidently==0.7.23
+pandas==2.3.3
+numpy==2.4.6
+scipy==1.18.1
+scikit-learn==1.10.0
+pillow==13.0.0
+PyYAML==6.0.5

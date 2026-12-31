@@ -1,0 +1,74 @@
+groups:
+  - name: docuflow-serving-alerts
+    interval: 10s
+    rules:
+      - alert: DocuFlowApiReplicaDown
+        expr: count(up{job="docuflow-api"} == 1) < 2
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Fewer than 2 DocuFlow API pods are up and scraped."
+          description: "Expected 2 healthy pods scraped individually by Prometheus."
+
+      - alert: DocuFlowClassifyP95High
+        expr: >-
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(docuflow_request_latency_seconds_bucket{endpoint="/classify"}[5m]))
+          ) > 0.25
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "/classify p95 latency exceeded 250 ms."
+          description: "Locked Phase 4 CPU p95 bar is 250 ms."
+
+      - alert: DocuFlowErrorRateHigh
+        expr: >-
+          (
+            sum(rate(docuflow_errors_total{status_code=~"5.."}[5m]))
+            / clamp_min(sum(rate(docuflow_requests_total[5m])), 1e-9)
+          ) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HTTP 5xx error rate exceeded 5%."
+
+      - alert: DocuFlowReviewRateHigh
+        expr: >-
+          (
+            sum(rate(docuflow_classify_decisions_total{decision="review"}[5m]))
+            / clamp_min(sum(rate(docuflow_classify_decisions_total[5m])), 1e-9)
+          ) > 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "/classify human-review rate exceeded 80%."
+
+      - alert: DocuFlowQualityGateRejectRateHigh
+        expr: >-
+          (
+            sum(rate(docuflow_classify_decisions_total{reason="low_image_quality"}[5m]))
+            / clamp_min(sum(rate(docuflow_classify_decisions_total[5m])), 1e-9)
+          ) > 0.05
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Quality-gate rejection rate exceeded 5%."
+          description: "Input scans are failing Phase 3 unusable-input checks (blur/dark/blank/size)."
+
+      - alert: DocuFlowConfidenceMedianLow
+        expr: >-
+          histogram_quantile(
+            0.50,
+            sum by (le) (rate(docuflow_classify_confidence_bucket[5m]))
+          ) < 0.70
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Median calibrated /classify confidence dropped below 0.70."
