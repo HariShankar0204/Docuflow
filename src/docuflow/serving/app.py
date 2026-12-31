@@ -277,13 +277,12 @@ def create_app(
         raw_bytes = await _read_upload_bounded(image, float(upload_cfg["max_upload_mb"]))
 
         clf = app.state.classifier
-        if clf is None or not clf.is_loaded():
-            _record_http_metric("/classify", 503, time.perf_counter() - t0)
-            raise HTTPException(status_code=503, detail="Classifier model is not loaded.")
 
-        def _decode_and_classify() -> tuple[list[str], np.ndarray]:
+        def _decode_and_classify() -> tuple[list[str], np.ndarray] | None:
             img = _decode_request_image(raw_bytes)
             try:
+                if clf is None or not clf.is_loaded():
+                    return None
                 stats = compute_extended_quality_stats(img)
                 flags = evaluate_quality_gate(stats, qg_cfg)
                 raw_logits = clf.predict_logits(img).reshape(1, -1)
@@ -292,7 +291,11 @@ def create_app(
                 img.close()
 
         async with _image_semaphore():
-            quality_flags, logits = await run_in_threadpool(_decode_and_classify)
+            cls_result = await run_in_threadpool(_decode_and_classify)
+        if cls_result is None:
+            _record_http_metric("/classify", 503, time.perf_counter() - t0)
+            raise HTTPException(status_code=503, detail="Classifier model is not loaded.")
+        quality_flags, logits = cls_result
         probs = softmax(logits, temperature=temperature)
         probs_row = probs[0]
         top_idx = np.argsort(-probs_row)[:3]
@@ -378,13 +381,11 @@ def create_app(
         request_id = str(uuid.uuid4())
         raw_bytes = await _read_upload_bounded(image, float(upload_cfg["max_upload_mb"]))
 
-        if ocr_fn is None and not is_tesseract_available():
-            _record_http_metric("/extract", 503, time.perf_counter() - t0)
-            raise HTTPException(status_code=503, detail="OCR engine is not available.")
-
-        def _decode_and_extract() -> tuple[list[str], list[str]]:
+        def _decode_and_extract() -> tuple[list[str], list[str]] | None:
             img = _decode_request_image(raw_bytes)
             try:
+                if ocr_fn is None and not is_tesseract_available():
+                    return None
                 stats = compute_extended_quality_stats(img)
                 flags = evaluate_quality_gate(stats, qg_cfg)
                 ocr_lines, _ = active_ocr(img)
@@ -394,7 +395,7 @@ def create_app(
 
         try:
             async with _image_semaphore():
-                quality_flags, lines = await run_in_threadpool(_decode_and_extract)
+                ext_result = await run_in_threadpool(_decode_and_extract)
         except RuntimeError as exc:
             if "timeout" not in str(exc).lower():
                 raise
@@ -412,6 +413,10 @@ def create_app(
                 }
             )
             raise HTTPException(status_code=504, detail="OCR processing timed out.") from exc
+        if ext_result is None:
+            _record_http_metric("/extract", 503, time.perf_counter() - t0)
+            raise HTTPException(status_code=503, detail="OCR engine is not available.")
+        quality_flags, lines = ext_result
         extracted = extract_receipt_fields(lines)
         fields = [
             ExtractedField(
