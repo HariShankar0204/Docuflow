@@ -61,3 +61,44 @@ def compute_phash_hex(img: Image.Image, hash_size: int = 8) -> str:
 def compute_sha256(path: str | Path) -> str:
     """Compute SHA-256 hex digest of raw file bytes."""
     return file_sha256(path)
+
+
+DEFAULT_RESIZE_BACKEND = "pil_bilinear"
+LEGACY_PHASE2_RESIZE_BACKEND = "tf_bilinear_no_aa"
+VALID_RESIZE_BACKENDS: tuple[str, ...] = (DEFAULT_RESIZE_BACKEND, LEGACY_PHASE2_RESIZE_BACKEND)
+
+
+def preprocess_pil_for_model(
+    img: Image.Image,
+    image_size: int,
+    channels: int = 3,
+    resize_mode: str = "stretch",
+) -> np.ndarray:
+    """Canonical resize shared by serving, golden evaluation, and training/eval.
+
+    Uses Pillow `BILINEAR` (anti-aliased on downscale, preserving thin scanned text strokes)
+    and returns float32 in [0, 255] with shape `(image_size, image_size, channels)`.
+    """
+    gray = img if img.mode == "L" else img.convert("L")
+    size = int(image_size)
+    if resize_mode == "stretch":
+        resized = gray.resize((size, size), Image.Resampling.BILINEAR)
+    elif resize_mode == "pad_to_square":
+        w, h = gray.size
+        scale = size / float(max(w, h))
+        new_w = max(1, int(round(w * scale)))
+        new_h = max(1, int(round(h * scale)))
+        scaled = gray.resize((new_w, new_h), Image.Resampling.BILINEAR)
+        canvas = Image.new("L", (size, size), color=255)
+        canvas.paste(scaled, ((size - new_w) // 2, (size - new_h) // 2))
+        resized = canvas
+    else:
+        raise ValueError(
+            f"Unknown resize_mode {resize_mode!r}; expected 'stretch' or 'pad_to_square'"
+        )
+    arr = np.asarray(resized, dtype=np.float32)
+    if channels == 3:
+        return np.repeat(arr[:, :, None], repeats=3, axis=-1)
+    if channels == 1:
+        return arr[:, :, None]
+    raise ValueError(f"Unsupported channels={channels}; expected 1 or 3")

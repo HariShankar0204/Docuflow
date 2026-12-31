@@ -1,0 +1,50 @@
+{
+  "api_targets_count": 2,
+  "api_targets": [
+    {
+      "pod": "docuflow-api-5d67f6cc8f-gb2fl",
+      "instance": "10.244.0.9:8000",
+      "model_tag": "m1",
+      "health": "up",
+      "last_scrape": "2026-12-31T14:32:45.974101685Z",
+      "last_error": ""
+    },
+    {
+      "pod": "docuflow-api-5d67f6cc8f-pkmfl",
+      "instance": "10.244.0.10:8000",
+      "model_tag": "m1",
+      "health": "up",
+      "last_scrape": "2026-12-31T14:32:46.947105339Z",
+      "last_error": ""
+    }
+  ],
+  "promql_up_count": [
+    {
+      "metric": {},
+      "value": [
+        1798727568.801,
+        "2"
+      ]
+    }
+  ],
+  "promql_model_info": [
+    {
+      "pod": "docuflow-api-5d67f6cc8f-pkmfl",
+      "model_version": "phase2-effnetb0-320-v1",
+      "value": "1"
+    },
+    {
+      "pod": "docuflow-api-5d67f6cc8f-gb2fl",
+      "model_version": "phase2-effnetb0-320-v1",
+      "value": "1"
+    }
+  ],
+  "loaded_alert_rules": [
+    "DocuFlowApiReplicaDown",
+    "DocuFlowClassifyP95High",
+    "DocuFlowErrorRateHigh",
+    "DocuFlowReviewRateHigh",
+    "DocuFlowQualityGateRejectRateHigh",
+    "DocuFlowConfidenceMedianLow"
+  ]
+}

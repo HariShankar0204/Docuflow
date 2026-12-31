@@ -13,6 +13,8 @@
 phase2_config: configs/phase2.yaml
 phase3_config: configs/phase3.yaml
 phase4_config: configs/phase4.yaml
+resize_backend: pil_bilinear
+legacy_phase2_resize_backend: tf_bilinear_no_aa
 
 monitoring:
   namespace: default

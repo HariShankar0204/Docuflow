@@ -177,3 +177,53 @@ def test_tiny_synthetic_training_and_serving_smoke(tmp_path: Path) -> None:
     logits = clf.predict_logits(Image.open(paths[0]))
     assert logits.shape == (num_classes,)
     assert np.all(np.isfinite(logits))
+
+
+def test_training_eval_and_serving_share_pil_resize_parity(tmp_path: Path) -> None:
+    """Confirm tf.data default `pil_bilinear` matches serving preprocessing identically."""
+    import pandas as pd
+    from PIL import ImageDraw
+
+    from docuflow.data.preprocessing import (
+        DEFAULT_RESIZE_BACKEND,
+        LEGACY_PHASE2_RESIZE_BACKEND,
+        load_grayscale_image,
+        preprocess_pil_for_model,
+    )
+    from docuflow.models.dataset_tf import make_manifest_dataset
+
+    # High-res synthetic page with thin 1px black lines where AA vs non-AA differs sharply.
+    im = Image.fromarray(np.full((1200, 900), 255, dtype=np.uint8), mode="L")
+    draw = ImageDraw.Draw(im)
+    for y in range(25, 1180, 19):
+        draw.line([(40, y), (860, y)], fill=0, width=1)
+    img_path = tmp_path / "thin_lines.png"
+    im.save(img_path)
+
+    df = pd.DataFrame([{"rel_path": "thin_lines.png", "label": "letter"}])
+    ds_pil = make_manifest_dataset(
+        df,
+        raw_dir=tmp_path,
+        class_to_idx={"letter": 0},
+        image_size=320,
+        resize_mode="stretch",
+        batch_size=1,
+        resize_backend=DEFAULT_RESIZE_BACKEND,
+    )
+    ds_tf_legacy = make_manifest_dataset(
+        df,
+        raw_dir=tmp_path,
+        class_to_idx={"letter": 0},
+        image_size=320,
+        resize_mode="stretch",
+        batch_size=1,
+        resize_backend=LEGACY_PHASE2_RESIZE_BACKEND,
+    )
+    from_ds_pil = next(iter(ds_pil))[0].numpy()[0]
+    from_ds_legacy = next(iter(ds_tf_legacy))[0].numpy()[0]
+    from_serving = preprocess_pil_for_model(
+        load_grayscale_image(img_path), image_size=320, channels=3, resize_mode="stretch"
+    )
+
+    np.testing.assert_array_equal(from_ds_pil, from_serving)
+    assert float(np.max(np.abs(from_ds_pil - from_ds_legacy))) > 1.0

@@ -1,0 +1,28 @@
+{
+  "pods": {
+    "docuflow-api-5d67f6cc8f-gb2fl": {
+      "cgroup_current_mib": 893.3,
+      "cgroup_peak_mib": 915.2
+    },
+    "docuflow-api-5d67f6cc8f-pkmfl": {
+      "cgroup_current_mib": 939.3,
+      "cgroup_peak_mib": 966.9
+    },
+    "docuflow-grafana-6869b98574-2kvhg": {
+      "cgroup_current_mib": 366.2,
+      "cgroup_peak_mib": 384.4
+    },
+    "docuflow-postgres-79976d688c-v88cj": {
+      "cgroup_current_mib": 45.9,
+      "cgroup_peak_mib": 84.5
+    },
+    "docuflow-prometheus-56ffddf798-rwwx7": {
+      "cgroup_current_mib": 86.0,
+      "cgroup_peak_mib": 86.0
+    }
+  },
+  "total_app_pg_prom_grafana_current_mib": 2330.6,
+  "total_app_pg_prom_grafana_peak_mib": 2436.9,
+  "host_free": "               total        used        free      shared  buff/cache   available\nMem:           7.6Gi       3.8Gi       110Mi        71Mi       3.9Gi       3.8Gi\nSwap:          2.0Gi       118Mi       1.9Gi\n",
+  "docker_stats": "docuflow-control-plane mem=3.553GiB / 7.594GiB (46.79%) cpu=18.93%\nkind-cloud-provider mem=54.86MiB / 7.594GiB (0.71%) cpu=0.06%\nkind-registry-mirror mem=12.64MiB / 7.594GiB (0.16%) cpu=0.00%\ndesktop-control-plane mem=810.9MiB / 7.594GiB (10.43%) cpu=11.70%\ndesktop-worker2 mem=158.6MiB / 7.594GiB (2.04%) cpu=1.63%\ndesktop-worker3 mem=169.4MiB / 7.594GiB (2.18%) cpu=1.42%\ndesktop-worker mem=167.7MiB / 7.594GiB (2.16%) cpu=1.43%\n"
+}

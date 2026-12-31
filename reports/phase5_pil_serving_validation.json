@@ -1,0 +1,150 @@
+{
+  "locked_settings": {
+    "resize_backend": "pil_bilinear",
+    "model": "effnetb0_stage_b_40ep_320",
+    "model_sha256": "b7c79318fba6a140783f2ebf883988ce50c5ac8a983049f23a2efc8de5ae2541",
+    "temperature": 1.163965,
+    "threshold": 0.84,
+    "always_review_predicted_classes": [
+      "form",
+      "invoice",
+      "budget"
+    ],
+    "val_auto_acc_pass_bar": 0.95
+  },
+  "val_old_tf_resize": {
+    "n": 2288,
+    "accuracy": 0.7308,
+    "macro_f1": 0.7311,
+    "nll_before_T": 0.9422,
+    "nll_after_T": 0.9299,
+    "ece_before_T": 0.0319,
+    "ece_after_T": 0.0354,
+    "auto_count": 853,
+    "coverage": 0.3728,
+    "review_count": 1435,
+    "review_always_class_count": 446,
+    "review_low_confidence_count": 989,
+    "wrong_auto_count": 33,
+    "auto_accuracy": 0.9613,
+    "threshold_only_auto_count": 970,
+    "threshold_only_coverage": 0.424,
+    "threshold_only_wrong_auto_count": 48,
+    "threshold_only_auto_accuracy": 0.9505
+  },
+  "val_new_pil_resize": {
+    "n": 2288,
+    "accuracy": 0.7622,
+    "macro_f1": 0.7614,
+    "nll_before_T": 0.8536,
+    "nll_after_T": 0.8381,
+    "ece_before_T": 0.0327,
+    "ece_after_T": 0.028,
+    "auto_count": 969,
+    "coverage": 0.4235,
+    "review_count": 1319,
+    "review_always_class_count": 433,
+    "review_low_confidence_count": 886,
+    "wrong_auto_count": 36,
+    "auto_accuracy": 0.9628,
+    "threshold_only_auto_count": 1104,
+    "threshold_only_coverage": 0.4825,
+    "threshold_only_wrong_auto_count": 52,
+    "threshold_only_auto_accuracy": 0.9529,
+    "quality_gate_rejected_count": 27
+  },
+  "val_95_gate_passed": true,
+  "test_scored_this_run": true,
+  "second_look_disclosure": "This is a SECOND LOOK at `test` (plus SROIE test and synthetic OOD) strictly to measure the real PIL serving path after discovering the TF-vs-PIL resize preprocessing bug. Nothing (model, T=1.163965, threshold=0.84, always-review classes) was changed.",
+  "test_old_tf_resize_phase2": {
+    "n": 2272,
+    "accuracy": 0.7359,
+    "macro_f1": 0.7362,
+    "nll_before_T": 0.8913,
+    "nll_after_T": 0.886,
+    "ece_before_T": 0.0339,
+    "ece_after_T": 0.0409,
+    "auto_count": 815,
+    "coverage": 0.3587,
+    "wrong_auto_count": 25,
+    "auto_accuracy": 0.9693,
+    "threshold_only_auto_count": 934,
+    "threshold_only_coverage": 0.4111,
+    "threshold_only_auto_accuracy": 0.9636
+  },
+  "test_new_pil_resize": {
+    "n": 2272,
+    "accuracy": 0.7584,
+    "macro_f1": 0.7588,
+    "nll_before_T": 0.8056,
+    "nll_after_T": 0.7954,
+    "ece_before_T": 0.0342,
+    "ece_after_T": 0.0278,
+    "auto_count": 959,
+    "coverage": 0.4221,
+    "review_count": 1313,
+    "review_always_class_count": 419,
+    "review_low_confidence_count": 894,
+    "wrong_auto_count": 35,
+    "auto_accuracy": 0.9635,
+    "threshold_only_auto_count": 1084,
+    "threshold_only_coverage": 0.4771,
+    "threshold_only_wrong_auto_count": 40,
+    "threshold_only_auto_accuracy": 0.9631,
+    "quality_gate_rejected_count": 29,
+    "auto_count_with_qg": 940,
+    "coverage_with_qg": 0.4137,
+    "auto_accuracy_with_qg": 0.9638
+  },
+  "ood_old_tf_resize_phase2": {
+    "sroie_receipts": {
+      "total": 347,
+      "auto_processed_count": 4,
+      "auto_processed_rate": 0.0115,
+      "mean_confidence": 0.403,
+      "p90_confidence": 0.6284
+    },
+    "synthetic_nondocs": {
+      "total": 200,
+      "auto_processed_count": 7,
+      "auto_processed_rate": 0.035,
+      "mean_confidence": 0.3923,
+      "p90_confidence": 0.6118
+    }
+  },
+  "ood_new_pil_resize": {
+    "sroie_receipts": {
+      "total": 347,
+      "auto_processed_no_qg_count": 4,
+      "auto_processed_no_qg_rate": 0.0115,
+      "quality_gate_rejected_count": 3,
+      "auto_processed_with_qg_count": 4,
+      "auto_processed_with_qg_rate": 0.0115,
+      "review_always_review_class_count": 75,
+      "review_low_confidence_count": 268,
+      "mean_confidence": 0.3856,
+      "median_confidence": 0.3478,
+      "p90_confidence": 0.5683,
+      "auto_predicted_class_counts_no_qg": {
+        "specification": 4
+      }
+    },
+    "synthetic_nondocs": {
+      "total": 200,
+      "auto_processed_no_qg_count": 7,
+      "auto_processed_no_qg_rate": 0.035,
+      "quality_gate_rejected_count": 120,
+      "auto_processed_with_qg_count": 7,
+      "auto_processed_with_qg_rate": 0.035,
+      "review_always_review_class_count": 13,
+      "review_low_confidence_count": 180,
+      "mean_confidence": 0.4111,
+      "median_confidence": 0.3667,
+      "p90_confidence": 0.607,
+      "auto_predicted_class_counts_no_qg": {
+        "resume": 2,
+        "file folder": 5
+      }
+    }
+  }
+}

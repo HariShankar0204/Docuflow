@@ -1,0 +1,13 @@
+{
+  "model_path": "data/processed/phase2/effnetb0_stage_b_40ep/best.keras",
+  "model_sha256": "f29999c69876bd1a06cf33d5a8c8752a7088b6cc8deea3c1e09421444e7a52f9",
+  "image_size": 224,
+  "reload_subset_n": 64,
+  "reload_max_abs_logit_diff": 0.0,
+  "reload_top_class_match_rate": 1.0,
+  "vs_phase2_saved_val_logits": {
+    "max_abs_diff_vs_saved_gpu_logits": 6.169209,
+    "mean_abs_diff_vs_saved_gpu_logits": 0.797152,
+    "top_class_agreement_vs_saved": 0.801573
+  }
+}

@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
+from docuflow.data.preprocessing import preprocess_pil_for_model
 from docuflow.models.registry import export_model_version
 from docuflow.utils.config import file_sha256, load_yaml
 
@@ -99,10 +100,10 @@ def score_golden(
         img_path = raw_root / str(row["rel_path"])
         with Image.open(img_path) as im:
             im.load()
-            gray = im if im.mode == "L" else im.convert("L")
-            resized = gray.resize((image_size, image_size), Image.Resampling.BILINEAR)
-            arr = np.asarray(resized, dtype=np.float32)
-            batch = np.repeat(arr[None, :, :, None], repeats=3, axis=-1)
+            arr = preprocess_pil_for_model(
+                im, image_size=image_size, channels=3, resize_mode=str(meta["resize_mode"])
+            )
+            batch = arr[None, :, :, :]
 
         t0 = time.perf_counter()
         logits = model.predict(batch, verbose=0)[0]

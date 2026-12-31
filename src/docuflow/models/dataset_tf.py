@@ -1,7 +1,8 @@
 """Streaming tf.data input pipeline for grayscale documents in [0, 255] float32.
 
-Supports `stretch` and `pad_to_square` (white 255 padding to match paper background)
-without caching all decoded images in RAM (WSL has ~5.7 GiB free RAM).
+Canonical backend (`pil_bilinear`, default) calls `preprocess_pil_for_model` so training,
+evaluation, golden scoring, and live serving share identical anti-aliased Pillow resizing.
+Legacy backend (`tf_bilinear_no_aa`) is kept ONLY to reproduce historical Phase 2 numbers.
 """
 
 from __future__ import annotations
@@ -9,10 +10,35 @@ from __future__ import annotations
 from pathlib import Path
 
 import keras
+import numpy as np
 import pandas as pd
 import tensorflow as tf
 
+from docuflow.data.preprocessing import (
+    DEFAULT_RESIZE_BACKEND,
+    LEGACY_PHASE2_RESIZE_BACKEND,
+    VALID_RESIZE_BACKENDS,
+    load_grayscale_image,
+    preprocess_pil_for_model,
+)
+
 VALID_RESIZE_MODES = ("stretch", "pad_to_square")
+
+
+def _pil_decode_and_resize_np(
+    path_bytes: bytes,
+    image_size: int,
+    channels: int,
+    resize_mode: str,
+) -> np.ndarray:
+    path_str = path_bytes.decode("utf-8") if isinstance(path_bytes, bytes) else str(path_bytes)
+    img = load_grayscale_image(path_str)
+    try:
+        return preprocess_pil_for_model(
+            img, image_size=int(image_size), channels=int(channels), resize_mode=str(resize_mode)
+        )
+    finally:
+        img.close()
 
 
 def _decode_and_resize(
@@ -20,7 +46,23 @@ def _decode_and_resize(
     image_size: int,
     channels: int,
     resize_mode: str,
+    resize_backend: str = LEGACY_PHASE2_RESIZE_BACKEND,
 ) -> tf.Tensor:
+    if resize_backend == DEFAULT_RESIZE_BACKEND:
+        img = tf.numpy_function(
+            lambda p: _pil_decode_and_resize_np(p, image_size, channels, resize_mode),
+            inp=[path],
+            Tout=tf.float32,
+        )
+        img.set_shape((image_size, image_size, channels))
+        return img
+
+    if resize_backend != LEGACY_PHASE2_RESIZE_BACKEND:
+        raise ValueError(
+            f"Unknown resize_backend {resize_backend!r}; expected {VALID_RESIZE_BACKENDS}"
+        )
+
+    # Legacy Phase 2 path (`tf.image.resize` defaults to antialias=False).
     raw = tf.io.read_file(path)
     img = tf.io.decode_image(raw, channels=1, expand_animations=False)
     img = tf.cast(img, tf.float32)  # range [0, 255]
@@ -84,10 +126,15 @@ def make_manifest_dataset(
     shuffle: bool = False,
     seed: int = 42,
     augmentation: keras.Sequential | None = None,
+    resize_backend: str = DEFAULT_RESIZE_BACKEND,
 ) -> tf.data.Dataset:
     """Build a streaming tf.data.Dataset yielding (image_batch [0, 255], int32_label)."""
     if resize_mode not in VALID_RESIZE_MODES:
         raise ValueError(f"Unknown resize_mode {resize_mode!r}; expected {VALID_RESIZE_MODES}")
+    if resize_backend not in VALID_RESIZE_BACKENDS:
+        raise ValueError(
+            f"Unknown resize_backend {resize_backend!r}; expected {VALID_RESIZE_BACKENDS}"
+        )
 
     paths = [str(raw_dir / str(rel)) for rel in manifest_df["rel_path"].tolist()]
     labels = [int(class_to_idx[str(lbl)]) for lbl in manifest_df["label"].tolist()]
@@ -98,7 +145,11 @@ def make_manifest_dataset(
 
     def _load(p: tf.Tensor, y: tf.Tensor) -> tuple[tf.Tensor, tf.Tensor]:
         img = _decode_and_resize(
-            p, image_size=image_size, channels=channels, resize_mode=resize_mode
+            p,
+            image_size=image_size,
+            channels=channels,
+            resize_mode=resize_mode,
+            resize_backend=resize_backend,
         )
         return img, tf.cast(y, tf.int32)
 
@@ -118,13 +169,22 @@ def make_folder_dataset(
     channels: int = 3,
     resize_mode: str = "stretch",
     batch_size: int = 32,
+    resize_backend: str = DEFAULT_RESIZE_BACKEND,
 ) -> tf.data.Dataset:
     """Build a streaming tf.data.Dataset yielding unlabeled image batches for OOD scoring."""
+    if resize_backend not in VALID_RESIZE_BACKENDS:
+        raise ValueError(
+            f"Unknown resize_backend {resize_backend!r}; expected {VALID_RESIZE_BACKENDS}"
+        )
     str_paths = [str(p) for p in image_paths]
     ds = tf.data.Dataset.from_tensor_slices(str_paths)
     ds = ds.map(
         lambda p: _decode_and_resize(
-            p, image_size=image_size, channels=channels, resize_mode=resize_mode
+            p,
+            image_size=image_size,
+            channels=channels,
+            resize_mode=resize_mode,
+            resize_backend=resize_backend,
         ),
         num_parallel_calls=tf.data.AUTOTUNE,
     )

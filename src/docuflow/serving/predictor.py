@@ -9,6 +9,7 @@ from typing import Protocol
 import numpy as np
 from PIL import Image
 
+from docuflow.data.preprocessing import preprocess_pil_for_model
 from docuflow.utils.config import file_sha256
 
 
@@ -78,13 +79,13 @@ class KerasClassifier:
     def predict_logits(self, img: Image.Image) -> np.ndarray:
         if self._model is None:
             raise RuntimeError("Classifier model is not loaded.")
-        gray = img if img.mode == "L" else img.convert("L")
         if self.resize_mode != "stretch":
             raise ValueError(f"Unsupported serving resize_mode: {self.resize_mode!r}")
-        # Match dataset_tf.py stretch preprocessing: [0, 255] float32, 3 channels.
-        resized = gray.resize((self.image_size, self.image_size), Image.Resampling.BILINEAR)
-        arr = np.asarray(resized, dtype=np.float32)
-        batch = np.repeat(arr[None, :, :, None], repeats=3, axis=-1)
+        # Canonical PIL BILINEAR (anti-aliased) path shared with dataset_tf.py & golden scoring.
+        arr = preprocess_pil_for_model(
+            img, image_size=self.image_size, channels=3, resize_mode=self.resize_mode
+        )
+        batch = arr[None, :, :, :]
         with self._infer_lock:
             logits = self._model.predict(batch, verbose=0)
         return np.asarray(logits[0], dtype=np.float32)
