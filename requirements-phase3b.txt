@@ -1,0 +1,23 @@
+# Phase 3b Step 1 OCR comparison dependencies (installed in isolated .venv-3b).
+# Keeps .venv (TensorFlow GPU) and requirements.txt (CPU CI) unchanged.
+#
+# Package maintenance verified against PyPI on 2026-12-31:
+# - rapidocr==3.10.1 (Apache-2.0; replaces superseded rapidocr-onnxruntime==1.4.4 from 2025-01-17)
+# - onnxruntime==1.32.0 (MIT)
+# - opencv-python-headless==5.1.0.95 (Apache-2.0)
+# - pytesseract==0.3.13 (Apache-2.0)
+#
+# Step 2 packages (NOT installed yet; install only after Step 1 dev table sign-off):
+# - torch==2.16.0 (BSD-3/Apache-2.0/MIT)
+# - transformers==5.27.1 (Apache-2.0)
+# - seqeval==1.2.2 (MIT)
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pytesseract==0.3.13
+numpy==2.5.5
+pillow==13.0.0
+pandas==3.1.2
+PyYAML==6.0.5
+ImageHash==5.0.3
+pytest==9.2.0

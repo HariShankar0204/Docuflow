@@ -1,0 +1,109 @@
+# Phase 3b configuration: OCR comparison (Step 1) and layout-aware receipt extraction (Step 2).
+# Pre-registered BEFORE running Step 1 OCR comparison or Step 2 training. Do NOT loosen bars.
+#
+# Guardrails:
+# - RVL-CDIP classifier (effnetb0_stage_b_40ep_320, T=1.163965, thr=0.84, always-review
+#   [form, invoice, budget]) and quality gate (conservative_p0.5_p99.5_blur75) stay UNCHANGED.
+# - /extract stays decision="review" (suggestions only).
+# - All choices are made on `dev` ONLY. Do NOT inspect `sroie_test` errors.
+
+phase3_config: configs/phase3.yaml
+
+sroie_split:
+  train_dir: data/raw/sroie_train
+  train_manifest: data/manifests/sroie_train_split.csv
+  train_manifest_sha256: 27798fc626e9db5af02142bbc3776c9ac4dcba2e673172d8de5749d28be8eb83
+  train_count: 501
+  dev_manifest: data/manifests/sroie_dev_split.csv
+  dev_manifest_sha256: f6cbfadee0ccc4ea7d8a4ad6fa42d74a7c8ea6b1a565b582d8e68f8403b2c39a
+  dev_count: 125
+  seed: 42
+  dev_fraction_target: 0.2
+  total_groups: 618
+  multi_item_groups: 8
+  exact_sha_dup_pairs: 5
+  same_txn_dup_pairs: 8
+  grouping_note: >-
+    Grouped exact SHA-256 duplicates (5 pairs), identical normalized (company, date, total)
+    transactions (8 pairs incl. the 5 SHA pairs), and near-identical rescans (pHash <= 6 and
+    64x64 NCC >= 0.98; 0 extra pairs). Merchant chains are NOT grouped (235 unique normalized
+    companies; largest chain has 45 receipts), so store templates can appear in both train and dev.
+
+step1_ocr:
+  engines:
+    - tesseract_raw
+    - tesseract_cleanup
+    - rapidocr_ppocr
+  max_side: 2400
+  tesseract_psm: 6
+  tesseract_lang: eng
+  cache_dir: data/processed/phase3b
+  doctr_note: "Backup option only if needed after Step 1; not run in Step 1."
+  winner_bar:
+    metric: weighted_mean_exact_alnum_substring_presence
+    min_gain_over_tesseract_raw_pts: 5.0
+    allow_three_of_four_route: false
+    preferred_cpu_p95_ms: 2500.0
+    do_not_loosen: true
+  packages_verified_utc: "2026-12-31"
+  packages:
+    rapidocr:
+      version: "3.10.1"
+      uploaded: "2026-12-08"
+      license: "Apache-2.0"
+      bundled_models:
+        - "PP-OCRv6_det_small.onnx (9.93 MB)"
+        - "PP-OCRv6_rec_small.onnx (21.23 MB)"
+        - "ch_ppocr_mobile_v2.0_cls_mobile.onnx (0.59 MB)"
+      bundled_models_total_mb: 31.75
+      model_license: "Apache-2.0"
+      note: "Replaces superseded rapidocr-onnxruntime==1.4.4 (last uploaded 2025-01-17)."
+    onnxruntime:
+      version: "1.32.0"
+      uploaded: "2026-11-13"
+      license: "MIT"
+    opencv_python_headless:
+      version: "5.1.0.95"
+      uploaded: "2026-11-17"
+      license: "Apache-2.0"
+    pytesseract:
+      version: "0.3.13"
+      uploaded: "2024-08-16"
+      license: "Apache-2.0"
+      system_binary: "tesseract 5.3.4"
+
+step2_layout_model:
+  status: pending_step1_signoff
+  primary_model: "SCUT-DLVCLab/lilt-roberta-en-base"
+  primary_license: "MIT"
+  backup_model: "microsoft/layoutlm-base-uncased"
+  backup_license: "MIT"
+  excluded_models:
+    - "microsoft/layoutlmv2-base-uncased (CC BY-NC-SA 4.0)"
+    - "microsoft/layoutlmv3-base (CC BY-NC-SA 4.0)"
+  input_text_source: winning_step1_ocr_only
+  bars_vs_unchanged_rules_on_dev:
+    min_all_4_normalized_correct_gain_pts: 15.0
+    max_single_field_normalized_drop_pts: 2.0
+    max_model_size_mb: 600.0
+    max_end_to_end_cpu_p95_ms: 3000.0
+    max_finetune_minutes: 45
+    max_epochs: 30
+    early_stopping_patience: 5
+    fallback_if_missed: keep_rules
+    do_not_loosen: true
+
+honesty_notes:
+  old_rules_dev_bias: >-
+    The old rules (sroie-tesseract-rules-v1) were tuned on all 626 sroie_train receipts,
+    including dev, so dev favours them.
+  sroie_test_policy: >-
+    Do NOT inspect sroie_test errors. Score sroie_test only once more at the end of Phase 3b,
+    beside the Phase 3 result, labelled as the second use.
+  sroie_test_do_not_inspect_errors: true
+  extract_stays_always_review: true
+  classifier_and_gate_unchanged: true
+
+paths:
+  report_json: reports/phase3b_ocr_comparison_dev.json
+  report_md: reports/phase3b_ocr_comparison_dev.md
